@@ -7,6 +7,8 @@ const LABELS: Record<string, string> = {
   contacted: "Contacted",
   "in-progress": "In progress",
   closed: "Closed",
+  draft: "Draft",
+  published: "Published",
 };
 
 /** Coloured status pill in the lead lists. */

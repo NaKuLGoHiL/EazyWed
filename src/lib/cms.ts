@@ -2,8 +2,10 @@ import "server-only";
 import config from "@payload-config";
 import { cacheLife, cacheTag } from "next/cache";
 import { getPayload } from "payload";
+import type { SerializedEditorState } from "@payloadcms/richtext-lexical/lexical";
 import type { Faq, Service, Stat, Testimonial } from "@/content/site";
-import { TAGS } from "@/payload/hooks/revalidate";
+import type { Category, Media, Post } from "@/payload-types";
+import { TAGS, postTag } from "@/payload/hooks/revalidate";
 
 /**
  * The website's read path for content managed in the admin (/admin).
@@ -126,5 +128,99 @@ export async function getHomepage(): Promise<HomepageContent> {
       href: s.href ?? undefined,
     })),
     founderParagraphs: h.founderParagraphs.map((p) => p.text),
+  };
+}
+
+// ---------------------------------------------------------------- blog
+
+export type BlogImage = { url: string; width: number; height: number; alt: string };
+export type BlogCategory = { title: string; slug: string };
+
+export type PostCard = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  publishedAt: string;
+  author: string;
+  categories: BlogCategory[];
+  cover?: BlogImage;
+  featured: boolean;
+  readingMinutes: number;
+};
+
+export type FullPost = PostCard & {
+  content: SerializedEditorState;
+  seoTitle?: string;
+  seoDescription?: string;
+};
+
+function toImage(media: number | Media | null | undefined, size?: "card" | "wide"): BlogImage | undefined {
+  if (!media || typeof media === "number" || !media.url) return undefined;
+  const sized = size ? media.sizes?.[size] : undefined;
+  if (sized?.url && sized.width && sized.height) {
+    return { url: sized.url, width: sized.width, height: sized.height, alt: media.alt };
+  }
+  return { url: media.url, width: media.width ?? 1600, height: media.height ?? 900, alt: media.alt };
+}
+
+/** Plain text of a rich-text document (for reading time). */
+function plainText(node: unknown): string {
+  if (!node || typeof node !== "object") return "";
+  const n = node as { text?: string; children?: unknown[]; root?: unknown };
+  if (n.root) return plainText(n.root);
+  return (n.text ?? "") + " " + (n.children ?? []).map(plainText).join(" ");
+}
+
+function toCard(p: Post, size: "card" | "wide" = "card"): PostCard {
+  const words = plainText(p.content).split(/\s+/).filter(Boolean).length;
+  return {
+    slug: p.slug,
+    title: p.title,
+    excerpt: p.excerpt,
+    publishedAt: p.publishedAt ?? p.createdAt,
+    author: p.author || "EazyWed",
+    categories: (p.categories ?? [])
+      .filter((c): c is Category => typeof c === "object" && c !== null)
+      .map((c) => ({ title: c.title, slug: c.slug })),
+    cover: toImage(p.coverImage, size),
+    featured: Boolean(p.featured),
+    readingMinutes: Math.max(1, Math.round(words / 220)),
+  };
+}
+
+/** Published posts, newest first. */
+export async function getPosts(): Promise<PostCard[]> {
+  "use cache";
+  cacheLife("days");
+  cacheTag(TAGS.posts);
+  // overrideAccess false: only published posts are returned.
+  const { docs } = await (await cms()).find({
+    collection: "posts",
+    overrideAccess: false,
+    sort: "-publishedAt",
+    limit: 200,
+    depth: 1,
+  });
+  return docs.map((p) => toCard(p));
+}
+
+export async function getPost(slug: string): Promise<FullPost | null> {
+  "use cache";
+  cacheLife("days");
+  cacheTag(TAGS.posts, postTag(slug));
+  const { docs } = await (await cms()).find({
+    collection: "posts",
+    overrideAccess: false,
+    where: { slug: { equals: slug } },
+    limit: 1,
+    depth: 2,
+  });
+  const p = docs[0];
+  if (!p) return null;
+  return {
+    ...toCard(p, "wide"),
+    content: p.content as unknown as SerializedEditorState,
+    seoTitle: p.seo?.title || undefined,
+    seoDescription: p.seo?.description || undefined,
   };
 }

@@ -433,6 +433,16 @@ a {
     background: #e3efe3;
     color: #2f6b3a;
   }
+
+  &--draft {
+    background: #efe8de;
+    color: #6b5646;
+  }
+
+  &--published {
+    background: #e3efe3;
+    color: #2f6b3a;
+  }
 }
 
 .ew-price {
@@ -917,4 +927,43 @@ a {
 .login__form .btn--style-primary,
 .form-submit .btn {
   width: 100%;
+}
+
+// ---------------------------------------------------------------- blog editor
+// Write in the same type as the published article: sans body, serif headings.
+.rich-text-lexical .editor-container {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.75;
+  color: $cocoa;
+  background: $ivory;
+  border: 1px solid rgb(43 29 20 / 0.14);
+  border-radius: 16px;
+  padding: 8px 4px;
+  transition: border-color 0.2s $ease, box-shadow 0.2s $ease;
+
+  &:focus-within {
+    border-color: $bronze;
+    box-shadow: 0 0 0 4px rgb(143 96 48 / 0.14);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+  }
+
+  blockquote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.25em;
+    border-left-color: $gold;
+  }
+
+  a {
+    color: $bronze;
+  }
 }

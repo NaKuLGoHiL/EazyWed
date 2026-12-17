@@ -1,11 +1,14 @@
 import path from "path";
 import { fileURLToPath } from "url";
 import { sqliteAdapter } from "@payloadcms/db-sqlite";
+import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { buildConfig } from "payload";
 import sharp from "sharp";
+import { Categories } from "./payload/collections/Categories";
 import { Enquiries } from "./payload/collections/Enquiries";
 import { Faqs } from "./payload/collections/Faqs";
 import { Media } from "./payload/collections/Media";
+import { Posts } from "./payload/collections/Posts";
 import { Registrations } from "./payload/collections/Registrations";
 import { Services } from "./payload/collections/Services";
 import { Testimonials } from "./payload/collections/Testimonials";
@@ -43,7 +46,8 @@ export default buildConfig({
       afterNavLinks: ["/payload/components/ViewWebsite"],
     },
   },
-  collections: [Services, Faqs, Testimonials, Media, Registrations, Enquiries, Users],
+  collections: [Services, Faqs, Testimonials, Media, Posts, Categories, Registrations, Enquiries, Users],
+  editor: lexicalEditor(),
   globals: [Homepage, SiteSettings],
   graphQL: { disable: true },
   secret: process.env.PAYLOAD_SECRET,

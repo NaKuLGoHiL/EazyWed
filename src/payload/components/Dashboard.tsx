@@ -175,6 +175,9 @@ export default async function Dashboard({ payload, user }: ServerProps) {
             <h2>Quick actions</h2>
             <ul className="ew-actions">
               <li>
+                <Link href="/admin/collections/posts/create">Write a blog post</Link>
+              </li>
+              <li>
                 <Link href="/admin/globals/homepage">Edit home page text</Link>
               </li>
               <li>

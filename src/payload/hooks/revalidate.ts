@@ -12,9 +12,14 @@ export const TAGS = {
   testimonials: "cms:testimonials",
   siteSettings: "cms:site-settings",
   homepage: "cms:homepage",
+  posts: "cms:posts",
+  categories: "cms:categories",
 } as const;
 
-function revalidate(tag: string, context: Record<string, unknown>) {
+/** Tag for a single blog post page. */
+export const postTag = (slug: string) => `cms:post:${slug}`;
+
+export function revalidate(tag: string, context: Record<string, unknown>) {
   // Seeding runs outside a Next.js request, where revalidation is unavailable.
   if (context.disableRevalidate) return;
   try {

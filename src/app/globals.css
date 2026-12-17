@@ -207,3 +207,170 @@ body {
     animation: none !important;
   }
 }
+
+/* ---------------------------------------------------------------- blog article body */
+@layer components {
+  .prose-ew {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--color-cocoa);
+  }
+
+  .prose-ew > * + * {
+    margin-top: 1.35em;
+  }
+
+  .prose-ew p {
+    color: rgb(43 29 20 / 0.86);
+  }
+
+  /* Opening paragraph: a larger first line with a serif drop cap */
+  .prose-ew > p:first-child::first-letter {
+    float: left;
+    margin: 0.08em 0.12em 0 0;
+    font-family: var(--font-serif);
+    font-size: 4.4em;
+    font-weight: 600;
+    line-height: 0.8;
+    color: var(--color-bronze);
+  }
+
+  .prose-ew h2,
+  .prose-ew h3,
+  .prose-ew h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.12;
+    color: var(--color-cocoa);
+    scroll-margin-top: 7rem;
+  }
+
+  .prose-ew h2 {
+    margin-top: 2.2em;
+    font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.6rem);
+  }
+
+  .prose-ew h3 {
+    margin-top: 1.8em;
+    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.9rem);
+  }
+
+  .prose-ew h4 {
+    margin-top: 1.6em;
+    font-size: 1.3rem;
+  }
+
+  .prose-ew a {
+    color: var(--color-bronze);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgb(201 162 94 / 0.6);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.25s;
+  }
+
+  .prose-ew a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .prose-ew strong {
+    font-weight: 700;
+    color: var(--color-cocoa);
+  }
+
+  .prose-ew ul,
+  .prose-ew ol {
+    padding-left: 1.4em;
+  }
+
+  .prose-ew ul {
+    list-style: none;
+  }
+
+  .prose-ew ul > li {
+    position: relative;
+  }
+
+  .prose-ew ul > li::before {
+    content: "";
+    position: absolute;
+    left: -1.1em;
+    top: 0.72em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-gold);
+  }
+
+  .prose-ew ol {
+    list-style: decimal;
+  }
+
+  .prose-ew ol > li::marker {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    color: var(--color-bronze);
+  }
+
+  .prose-ew li + li {
+    margin-top: 0.5em;
+  }
+
+  .prose-ew blockquote {
+    position: relative;
+    margin: 2.2em 0;
+    padding: 0.1em 0 0.1em 24px;
+    border-left: 2px solid var(--color-gold);
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--color-cocoa);
+  }
+
+  .prose-ew figure {
+    margin: 2.4em 0;
+  }
+
+  .prose-ew figure img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-card);
+  }
+
+  .prose-ew figcaption {
+    margin-top: 0.8em;
+    font-size: 14px;
+    text-align: center;
+    color: var(--color-cocoa-soft);
+  }
+
+  .prose-ew hr {
+    margin: 3em auto;
+    width: 80px;
+    border: 0;
+    border-top: 1px solid var(--color-gold);
+  }
+
+  .prose-ew code {
+    padding: 0.1em 0.35em;
+    border-radius: 6px;
+    background: var(--color-sand);
+    font-size: 0.9em;
+  }
+
+  .prose-ew table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+  }
+
+  .prose-ew th,
+  .prose-ew td {
+    padding: 0.7em 0.8em;
+    border-bottom: 1px solid var(--color-hairline);
+    text-align: left;
+  }
+}

@@ -49,6 +49,7 @@ src/
   components/sections/ Hero, MatchFinder, Stats, Intro, Founder, Services, Steps, …
   components/forms/    fields, Listbox, RegisterForm, ContactForm, SubmitButton, PetalBurst
   components/layout/   Navbar, MobileMenu, LanguageChip, Footer, WhatsAppFab
+  components/blog/     PostCard, BlogIndex (topic filter), PostBody (rich text), ShareBar, CoverArt
   content/             copy that is not in the admin yet, legal text, and the seed for the admin
   lib/                 cms.ts (cached CMS reads), leads.ts (save form leads), motion, text, validation
 ```
@@ -91,6 +92,8 @@ Everything is at `/admin`.
 | **Content → Testimonials** | Hidden until *Published* is ticked. Until at least one is published, the home page shows the "Your story could be next" card. |
 | **Content → Home page** | Hero label, headline (wrap a word in `*asterisks*` for italics), paragraph, stat cards and the founder's paragraphs. |
 | **Content → Media** | Image uploads (stored in `/media` locally). |
+| **Blog → Posts** | Articles for `/blog`: title, excerpt, cover photo, rich-text body (headings, lists, quotes, links, images), categories, author, *Featured*, and optional search/sharing text. Nothing is public until **Status** is *Published*; the publish date is set automatically the first time. |
+| **Blog → Categories** | Topics. The blog shows a filter chip for every topic that has a published post. |
 | **Leads → Registrations / Enquiries** | Everything submitted through the Register and Contact forms. Submitted values are read-only; set a **status** (New, Contacted, In progress, Closed) and add internal **notes**. |
 | **Settings → Contact & social** | Phone, WhatsApp number and pre-filled message, email, address, map search, office hours (shown on Contact once filled in) and social links. Used site-wide. |
 | **Settings → Team** | Admin accounts. |
@@ -125,6 +128,7 @@ npm run generate:types   # refreshes src/payload-types.ts
   - No email provider is configured, so new leads don't notify anyone and "Forgot password" emails are only printed to the server console.
   - Add an email adapter (for example `@payloadcms/email-resend`) before launch.
 - **Known log noise:** with Cache Components on, a signed-in admin page load can log "Next.js encountered the unstable value `new Date()`" from Payload's authentication. The pages still render correctly; this comes from Payload itself, not this project.
+- **Blog and 404s:** with Cache Components the page shell streams before the post is looked up. So the *first* visit to a missing or unpublished article returns HTTP 200 with the "Article not found" page and a `noindex` tag; later visits return a real 404. This is documented Next.js behaviour and is safe for search engines. `generateStaticParams` returns a `__placeholder__` slug when no posts exist, because Cache Components needs at least one.
 - The admin uses Payload's built-in avatar instead of Gravatar, so admin emails are not sent to a third party.
 
 ## Roadmap
@@ -132,6 +136,6 @@ npm run generate:types   # refreshes src/payload-types.ts
 1. Phase 0: clone the current site
 2. **Phase 1: UI revamp** (this version)
 3. **Admin panel (this version):** manage prices, services, testimonials, FAQs, home page copy and contact details, and see form leads in an inbox. Still to do: email notifications for new leads.
-4. Blog (categories, SEO, RSS)
+4. **Blog (this version):** `/blog` (featured post, topic filter, animated grid), `/blog/[slug]` (article, share, related posts, BlogPosting JSON-LD), `/blog/rss.xml`, posts in the sitemap
 5. SEO, accessibility and performance checks, plus analytics
 6. Deploy to Vercel and switch the domain
