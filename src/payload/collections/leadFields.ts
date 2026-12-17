@@ -13,7 +13,7 @@ export const leadWorkflowFields: Field[] = [
       { label: "In progress", value: "in-progress" },
       { label: "Closed", value: "closed" },
     ],
-    admin: { position: "sidebar" },
+    admin: { position: "sidebar", components: { Cell: "/payload/components/StatusCell" } },
   },
   {
     name: "notes",

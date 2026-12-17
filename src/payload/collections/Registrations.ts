@@ -78,7 +78,7 @@ export const Registrations: CollectionConfig = {
           fields: [
             submitted({ name: "lookingFor", type: "text", required: true }),
             submitted({ name: "cityCommunity", label: "City / community", type: "text" }),
-            submitted({ name: "service", type: "text" }),
+            submitted({ name: "service", type: "text", admin: { components: { Cell: "/payload/components/ServiceCell" } } }),
           ],
         },
         submitted({ name: "preferences", type: "textarea", required: true }),

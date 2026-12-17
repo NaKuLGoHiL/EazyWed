@@ -42,7 +42,13 @@ export const Services: CollectionConfig = {
     {
       type: "row",
       fields: [
-        { name: "price", type: "number", required: true, min: 0, admin: { description: "In rupees, e.g. 14999." } },
+        {
+          name: "price",
+          type: "number",
+          required: true,
+          min: 0,
+          admin: { description: "In rupees, e.g. 14999.", components: { Cell: "/payload/components/PriceCell" } },
+        },
         { name: "priceUnit", type: "text", required: true, admin: { description: "e.g. “one-time registration”." } },
       ],
     },

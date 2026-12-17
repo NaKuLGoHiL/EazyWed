@@ -29,11 +29,18 @@ export default buildConfig({
     meta: { titleSuffix: " · EazyWed Admin" },
     // Built-in avatar instead of Gravatar (which sends a hash of the admin email to a third party)
     avatar: "default",
+    // Always the light, brand-themed look (src/app/(payload)/custom.scss)
+    theme: "light",
+    dateFormat: "d MMM yyyy, h:mm a",
     components: {
       graphics: {
         Logo: "/payload/components/Logo",
         Icon: "/payload/components/Icon",
       },
+      providers: ["/payload/components/AdminFonts"],
+      beforeLogin: ["/payload/components/BeforeLogin"],
+      beforeDashboard: ["/payload/components/Dashboard"],
+      afterNavLinks: ["/payload/components/ViewWebsite"],
     },
   },
   collections: [Services, Faqs, Testimonials, Media, Registrations, Enquiries, Users],

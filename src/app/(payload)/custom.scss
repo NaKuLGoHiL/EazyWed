@@ -1,9 +1,920 @@
-// Light touch of EazyWed branding in the admin.
-:root {
-  --theme-success-500: #8f6030;
+// EazyWed admin theme — matches the website (src/app/globals.css).
+// Payload's own styles live in a lower cascade layer, so these win.
+
+$cream: #f6efe6;
+$ivory: #fffcf8;
+$sand: #eadfcf;
+$bronze: #8f6030;
+$bronze-dark: #744b22;
+$gold: #c9a25e;
+$cocoa: #2b1d14;
+$cocoa-soft: #6b5646;
+$hairline: rgb(43 29 20 / 0.09);
+$shadow: 0 1px 2px rgb(43 29 20 / 0.04), 0 12px 32px -12px rgb(43 29 20 / 0.12);
+$shadow-lg: 0 2px 4px rgb(43 29 20 / 0.05), 0 24px 48px -16px rgb(43 29 20 / 0.22);
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+// ---------------------------------------------------------------- tokens
+:root,
+html[data-theme='light'] {
+  // Warm neutral scale (ivory → cocoa) replacing Payload's greys
+  --color-base-0: #{$ivory};
+  --color-base-50: #f8f2ea;
+  --color-base-100: #f1e8dc;
+  --color-base-150: #e8dccd;
+  --color-base-200: #ddcfbd;
+  --color-base-250: #d0c0ac;
+  --color-base-300: #c2b09b;
+  --color-base-350: #b3a08a;
+  --color-base-400: #a28e79;
+  --color-base-450: #917d68;
+  --color-base-500: #806c59;
+  --color-base-550: #6f5d4c;
+  --color-base-600: #5f4f40;
+  --color-base-650: #514235;
+  --color-base-700: #45372b;
+  --color-base-750: #3b2e23;
+  --color-base-800: #33261c;
+  --color-base-850: #2b1d14;
+  --color-base-900: #22170f;
+  --color-base-950: #1a110b;
+  --color-base-1000: #120b07;
+
+  --theme-bg: #{$cream};
+  --theme-input-bg: #{$ivory};
+  --theme-text: #{$cocoa};
+  --theme-border-color: #{$hairline};
+
+  --theme-success-50: #f7efe4;
+  --theme-success-100: #f0e2cf;
+  --theme-success-150: #e7d2b5;
+  --theme-success-200: #dcc09a;
+  --theme-success-250: #cfac7e;
+  --theme-success-500: #{$bronze};
+  --theme-success-750: #{$bronze-dark};
+
+  --ew-serif-fallback: 'Cormorant Garamond', Georgia, serif;
+  --font-body: var(--ew-sans, 'Manrope'), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: var(--ew-serif, var(--ew-serif-fallback));
+
+  --style-radius-s: 8px;
+  --style-radius-m: 12px;
+  --style-radius-l: 20px;
 }
 
-.template-default .nav__brand,
+body {
+  -webkit-font-smoothing: antialiased;
+  background: var(--theme-bg);
+}
+
+::selection {
+  background: rgb(201 162 94 / 0.35);
+}
+
+// Cormorant's default old-style figures look tiny in counts and prices
+.ew-stat__value,
+.ew-prices__value,
+.ew-price,
+.ew-lead__avatar {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ew-muted {
+  color: rgb(107 86 70 / 0.6);
+}
+
+// Headings in the website's serif
+h1,
+h2,
+h3,
+.doc-header__title,
+.list-header__title,
+.collections__label,
+.render-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: $cocoa;
+}
+
+.doc-header__title,
+.list-header__title {
+  font-size: clamp(2rem, 1.4rem + 1.6vw, 2.75rem);
+  line-height: 1.05;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+// ---------------------------------------------------------------- header + nav
+.app-header__bg {
+  background: rgb(246 239 230 / 0.82);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid $hairline;
+}
+
+.nav {
+  background: $ivory;
+  border-right: 1px solid $hairline;
+}
+
+.nav-group__label,
+.nav-group__toggle {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: $bronze;
+}
+
+.nav__link {
+  border-radius: 10px;
+  padding: 7px 12px;
+  margin: 1px -12px;
+  color: $cocoa-soft;
+  transition: background 0.25s $ease, color 0.25s $ease;
+
+  &:hover {
+    background: rgb(201 162 94 / 0.12);
+    color: $cocoa;
+  }
+
+  // Payload marks the current page with an indicator element; style the whole row
+  &:has(.nav__link-indicator),
+  &.active {
+    background: rgb(143 96 48 / 0.1);
+    color: $cocoa;
+    font-weight: 600;
+  }
+}
+
+.nav__link-indicator {
+  background: $bronze;
+  border-radius: 2px;
+}
+
+.ew-view-site {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  padding: 9px 14px;
+  border: 1px solid $hairline;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: $cocoa;
+  text-decoration: none;
+  transition: background 0.25s $ease, border-color 0.25s $ease;
+
+  &:hover {
+    background: $cocoa;
+    border-color: $cocoa;
+    color: $ivory;
+  }
+}
+
+.ew-icon {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: $cocoa;
+  color: $gold;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1;
+}
+
+// ---------------------------------------------------------------- buttons
+.btn--style-primary {
+  background: $bronze;
+  color: $ivory;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px -10px rgb(143 96 48 / 0.6);
+  transition: background 0.25s $ease, transform 0.25s $ease, box-shadow 0.25s $ease;
+
+  &:hover:not(:disabled) {
+    background: $bronze-dark;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px -10px rgb(116 75 34 / 0.6);
+  }
+
+  &:disabled,
+  &.btn--disabled {
+    background: $sand;
+    color: $cocoa-soft;
+    box-shadow: none;
+  }
+}
+
+.btn--style-secondary {
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px $hairline;
+  background: $ivory;
+  color: $cocoa;
+
+  &:hover {
+    box-shadow: inset 0 0 0 1px $cocoa;
+  }
+}
+
+.btn--style-pill,
+.pill {
+  border-radius: 999px;
+}
+
+// ---------------------------------------------------------------- form fields
+.field-type input:not([type='checkbox']):not([type='radio']),
+.field-type textarea,
+.field-type .react-select .rs__control,
+.search-filter__input {
+  border-radius: 12px;
+  border: 1px solid rgb(43 29 20 / 0.14);
+  background: $ivory;
+  box-shadow: none;
+  transition: border-color 0.2s $ease, box-shadow 0.2s $ease;
+
+  &:hover {
+    border-color: rgb(43 29 20 / 0.28);
+  }
+
+  &:focus,
+  &:focus-within {
+    border-color: $bronze;
+    box-shadow: 0 0 0 4px rgb(143 96 48 / 0.14);
+    outline: none;
+  }
+}
+
+.field-type .react-select .rs__control--is-focused {
+  border-color: $bronze;
+  box-shadow: 0 0 0 4px rgb(143 96 48 / 0.14);
+}
+
+// Submitted lead values are read-only: show them as calm text, not disabled grey boxes
+.field-type.read-only input:not([type='checkbox']):not([type='radio']),
+.field-type.read-only textarea,
+.field-type input:disabled:not([type='checkbox']):not([type='radio']),
+.field-type textarea:disabled {
+  &,
+  &:hover {
+    background: rgb(234 223 207 / 0.45);
+    color: $cocoa;
+    -webkit-text-fill-color: $cocoa;
+    border-color: transparent;
+    box-shadow: none;
+    cursor: default;
+    opacity: 1;
+  }
+}
+
+.field-label {
+  font-weight: 600;
+  color: $cocoa;
+}
+
+.field-description {
+  color: $cocoa-soft;
+}
+
+.collapsible {
+  border-radius: 18px;
+  border: 1px solid $hairline;
+  background: $ivory;
+  overflow: hidden;
+}
+
+.collapsible__toggle-wrap {
+  background: transparent;
+}
+
+.collapsible__header-wrap {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.array-field__row,
+.array-field .collapsible {
+  border-radius: 14px;
+}
+
+// Document header + controls
+.doc-header {
+  padding-top: 8px;
+}
+
+.doc-controls {
+  background: rgb(246 239 230 / 0.88);
+  backdrop-filter: blur(12px);
+  border-color: $hairline;
+}
+
+.doc-tab {
+  border-radius: 999px;
+
+  &--active {
+    background: $cocoa;
+    color: $ivory;
+  }
+}
+
+// Sidebar fields (status + notes on leads)
+.document-fields__sidebar-wrap,
+.document-fields__sidebar {
+  background: transparent;
+}
+
+// ---------------------------------------------------------------- lists
+.list-header__title-actions .btn,
+.list-create-new-doc__create-new-button {
+  border-radius: 999px;
+}
+
+.search-bar,
+.list-controls__wrap {
+  border-radius: 16px;
+}
+
+.list-controls .search-bar {
+  background: $ivory;
+  border: 1px solid $hairline;
+}
+
+.table {
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+    background: $ivory;
+    border: 1px solid $hairline;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: $shadow;
+  }
+
+  thead th {
+    background: transparent;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $cocoa-soft;
+    border-bottom: 1px solid $hairline;
+  }
+
+  tbody tr {
+    background: transparent !important;
+    transition: background 0.2s $ease;
+
+    &:hover {
+      background: rgb(201 162 94 / 0.08) !important;
+    }
+
+    td {
+      border-bottom: 1px solid $hairline;
+    }
+
+    &:last-child td {
+      border-bottom: 0;
+    }
+  }
+
+  a {
+    color: $cocoa;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      color: $bronze;
+    }
+  }
+}
+
+// Status pills (lead lists + dashboard)
+.ew-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  &--new {
+    background: #fbe3e9;
+    color: #b0244a;
+  }
+
+  &--contacted {
+    background: #f6ead3;
+    color: #8a5a12;
+  }
+
+  &--in-progress {
+    background: #e4ecf6;
+    color: #2d5684;
+  }
+
+  &--closed {
+    background: #e3efe3;
+    color: #2f6b3a;
+  }
+}
+
+.ew-price {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+// ---------------------------------------------------------------- dashboard
+.dashboard {
+  padding-bottom: 64px;
+}
+
+.ew-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: $bronze;
+}
+
+.ew-dash {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: 12px;
+
+  &__hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(28px, 4vw, 48px);
+    border-radius: 28px;
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgb(201 162 94 / 0.35), transparent 55%),
+      linear-gradient(135deg, #a9743a 0%, #6e4524 48%, $cocoa 100%);
+    color: $ivory;
+    box-shadow: $shadow-lg;
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: -120px;
+      top: -120px;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      border: 1px solid rgb(255 252 248 / 0.14);
+      box-shadow:
+        0 0 0 60px rgb(255 252 248 / 0.03),
+        0 0 0 120px rgb(255 252 248 / 0.02);
+      pointer-events: none;
+    }
+
+    .ew-eyebrow {
+      color: $gold;
+    }
+  }
+
+  &__title {
+    margin: 10px 0 0;
+    font-size: clamp(2.4rem, 1.6rem + 2.6vw, 3.75rem);
+    line-height: 1;
+    color: $ivory;
+
+    em {
+      color: #e8c98f;
+      font-weight: 500;
+    }
+  }
+
+  &__lede {
+    margin: 14px 0 0;
+    max-width: 52ch;
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgb(255 252 248 / 0.78);
+  }
+
+  &__stats {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+    @media (max-width: 640px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+
+      .ew-stat {
+        padding: 18px;
+      }
+
+      .ew-stat__value {
+        font-size: 2.4rem;
+      }
+    }
+  }
+
+  &__grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: start;
+
+    &--single {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media (max-width: 1024px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__side {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__all {
+    margin: 12px 0 -8px;
+    font-size: 1.6rem;
+  }
+}
+
+.ew-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: $ivory;
+  border: 1px solid $hairline;
+  color: $cocoa;
+  text-decoration: none;
+  box-shadow: $shadow;
+  transition: transform 0.35s $ease, box-shadow 0.35s $ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: $shadow-lg;
+
+    .ew-stat__hint {
+      color: $bronze;
+    }
+  }
+
+  &__label {
+    font-size: 13px;
+    font-weight: 600;
+    color: $cocoa-soft;
+  }
+
+  &__value {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  &__hint {
+    font-size: 12px;
+    font-weight: 600;
+    color: rgb(107 86 70 / 0.7);
+    transition: color 0.25s $ease;
+  }
+
+  &--accent {
+    background: $cocoa;
+    border-color: $cocoa;
+    color: $ivory;
+
+    .ew-stat__label {
+      color: rgb(255 252 248 / 0.7);
+    }
+
+    .ew-stat__value {
+      color: #e8c98f;
+    }
+
+    .ew-stat__hint {
+      color: rgb(255 252 248 / 0.55);
+    }
+
+    &:hover .ew-stat__hint {
+      color: $gold;
+    }
+  }
+}
+
+.ew-panel {
+  padding: 24px;
+  border-radius: 22px;
+  background: $ivory;
+  border: 1px solid $hairline;
+  box-shadow: $shadow;
+
+  h2 {
+    margin: 0;
+    font-size: 1.6rem;
+  }
+
+  &__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 14px;
+
+    a {
+      font-size: 13px;
+      font-weight: 600;
+      color: $bronze;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &--dark {
+    background: $cocoa;
+    border-color: $cocoa;
+    color: $ivory;
+
+    h2 {
+      color: $ivory;
+    }
+  }
+}
+
+.ew-empty {
+  margin: 8px 0 0;
+  padding: 28px;
+  border: 1px dashed rgb(43 29 20 / 0.18);
+  border-radius: 16px;
+  color: $cocoa-soft;
+  text-align: center;
+}
+
+.ew-leads {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li + li {
+    border-top: 1px solid $hairline;
+  }
+}
+
+.ew-lead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 8px;
+  margin: 0 -8px;
+  border-radius: 14px;
+  color: $cocoa;
+  text-decoration: none;
+  transition: background 0.2s $ease;
+
+  &:hover {
+    background: rgb(201 162 94 / 0.1);
+  }
+
+  &__avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f1e4d0, #e6d3b8);
+    color: $bronze-dark;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  &__main {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+  }
+
+  &__name {
+    font-weight: 600;
+  }
+
+  &__meta {
+    overflow: hidden;
+    font-size: 13px;
+    color: $cocoa-soft;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  &__time {
+    font-size: 12px;
+    color: rgb(107 86 70 / 0.75);
+  }
+}
+
+.ew-prices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li + li {
+    border-top: 1px solid $hairline;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    color: $cocoa;
+    text-decoration: none;
+
+    &:hover .ew-prices__value {
+      color: $bronze;
+    }
+  }
+
+  &__name {
+    display: block;
+    font-weight: 600;
+  }
+
+  &__unit {
+    display: block;
+    font-size: 12px;
+    color: $cocoa-soft;
+  }
+
+  &__value {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    transition: color 0.2s $ease;
+  }
+}
+
+.ew-actions {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+
+  a {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-top: 1px solid rgb(255 252 248 / 0.1);
+    color: rgb(255 252 248 / 0.85);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s $ease, padding 0.3s $ease;
+
+    &::after {
+      content: '→';
+      color: $gold;
+    }
+
+    &:hover {
+      color: $ivory;
+      padding-left: 4px;
+    }
+  }
+
+  li:last-child a::after {
+    content: '';
+  }
+}
+
+// Payload's own collection cards ("All sections")
+.collections__label {
+  font-size: 1.15rem;
+}
+
+.card {
+  background: $ivory;
+  border: 1px solid $hairline;
+  border-radius: 18px;
+  box-shadow: none;
+  transition: transform 0.35s $ease, box-shadow 0.35s $ease, border-color 0.35s $ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgb(143 96 48 / 0.3);
+    box-shadow: $shadow;
+  }
+}
+
+.card__title {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+// ---------------------------------------------------------------- login
+.template-minimal {
+  min-height: 100dvh;
+  background:
+    linear-gradient(115deg, rgb(43 29 20 / 0.9) 0%, rgb(43 29 20 / 0.55) 45%, rgb(43 29 20 / 0.25) 100%),
+    url('/images/hero.jpg') center / cover no-repeat;
+  background-color: $cocoa;
+}
+
+.template-minimal__wrap {
+  width: min(100% - 32px, 460px);
+  padding: clamp(28px, 5vw, 44px);
+  border-radius: 28px;
+  background: rgb(255 252 248 / 0.96);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.55);
+  animation: ew-rise 0.9s $ease both;
+}
+
+@keyframes ew-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .template-minimal__wrap {
+    animation: none;
+  }
+}
+
 .login__brand {
-  font-family: Georgia, serif;
+  margin-bottom: 8px;
+}
+
+.ew-logo {
+  text-align: center;
+  line-height: 1;
+
+  &__word {
+    font-family: var(--font-serif);
+    font-size: 48px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: $cocoa;
+
+    em {
+      color: $bronze;
+      font-weight: 500;
+    }
+  }
+
+  &__sub {
+    margin-top: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: $cocoa-soft;
+  }
+}
+
+.ew-login-intro {
+  margin: 18px auto 26px;
+  max-width: 30ch;
+  text-align: center;
+  font-size: 14px;
+  color: $cocoa-soft;
+}
+
+.login__form .btn--style-primary,
+.form-submit .btn {
+  width: 100%;
 }

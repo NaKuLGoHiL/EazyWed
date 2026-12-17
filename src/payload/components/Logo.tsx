@@ -1,13 +1,11 @@
-/** Admin login-screen logo. */
+/** Login-screen wordmark, matching the website's. */
 export default function Logo() {
   return (
-    <div style={{ fontFamily: "Georgia, serif", textAlign: "center", lineHeight: 1 }}>
-      <div style={{ fontSize: 44, fontWeight: 600, letterSpacing: "-0.02em" }}>
-        Eazy<em style={{ color: "#a9743a", fontWeight: 500 }}>Wed</em>
+    <div className="ew-logo">
+      <div className="ew-logo__word">
+        Eazy<em>Wed</em>
       </div>
-      <div style={{ marginTop: 8, fontSize: 11, letterSpacing: "0.4em", textTransform: "uppercase", opacity: 0.7 }}>
-        Admin
-      </div>
+      <div className="ew-logo__sub">Matrimonial Haven · Admin</div>
     </div>
   );
 }
