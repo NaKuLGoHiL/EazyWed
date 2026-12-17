@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { m } from "motion/react";
 import { ArrowUpRight, CalendarHeart, FileHeart, HeartHandshake, Video } from "lucide-react";
-import { stats, type Stat } from "@/content/site";
+import type { Stat } from "@/content/site";
 import { EASE_OUT } from "@/lib/motion";
 import { CountUp } from "@/components/motion/CountUp";
 
 const icons = { calendar: CalendarHeart, heart: HeartHandshake, file: FileHeart, video: Video } as const;
 
-export function Stats() {
+export function Stats({ stats }: { stats: Stat[] }) {
   return (
     <section aria-label="EazyWed at a glance" className="container-page mt-5">
       <ul className="-mx-[clamp(1rem,0.5rem+2.5vw,2.5rem)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[clamp(1rem,0.5rem+2.5vw,2.5rem)] pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4">

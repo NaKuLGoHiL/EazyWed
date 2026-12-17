@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { ArrowRight, Check } from "lucide-react";
-import { services, servicesIntro } from "@/content/site";
+import { servicesIntro } from "@/content/site";
+import { getServices } from "@/lib/cms";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { Tilt } from "@/components/motion/Tilt";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ServiceArt } from "@/components/ui/ServiceArt";
 
-export function Services() {
+export async function Services() {
+  const services = await getServices();
   return (
     <section id="services" className="container-page scroll-mt-28 py-28 md:py-36">
       <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Lock } from "lucide-react";
-import { registerPage, services } from "@/content/site";
+import { registerPage } from "@/content/site";
+import { getServices } from "@/lib/cms";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
 import { RegisterForm } from "@/components/forms/RegisterForm";
@@ -19,7 +20,8 @@ const next = [
   { title: "Curated matches begin", body: "Hand-reviewed biodata arrive on WhatsApp, with daily follow-ups." },
 ];
 
-export default function RegisterPage() {
+export default async function RegisterPage() {
+  const services = await getServices();
   const signature = services.find((s) => s.recommended) ?? services[0];
 
   return (
@@ -52,7 +54,7 @@ export default function RegisterPage() {
                 <span className="text-sm text-cocoa-soft">{signature.priceUnit}</span>
               </p>
               <p className="mt-2 text-sm text-cocoa-soft">
-                {signature.priceNote}.{" "}
+                {signature.priceNote && `${signature.priceNote}. `}
                 <Link href="/pricing" className="font-semibold text-cocoa underline underline-offset-2">
                   See all services
                 </Link>
@@ -65,7 +67,7 @@ export default function RegisterPage() {
 
           <Reveal delay={0.1}>
             <Suspense fallback={<FormSkeleton />}>
-              <RegisterForm />
+              <RegisterForm services={services.map(({ slug, shortTitle, price }) => ({ slug, shortTitle, price }))} />
             </Suspense>
           </Reveal>
         </div>

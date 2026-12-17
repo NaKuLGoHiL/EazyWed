@@ -5,12 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Menu, MessageCircle } from "lucide-react";
-import { nav, site } from "@/content/site";
+import { nav } from "@/content/site";
+
 import { EASE_OUT } from "@/lib/motion";
 import { Button } from "@/components/ui/Button";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { LanguageChip } from "./LanguageChip";
 import { MobileMenu } from "./MobileMenu";
+import { useContact } from "@/components/layout/ContactProvider";
 
 const HOME_SECTIONS = ["about", "services", "faq"] as const;
 
@@ -42,6 +44,7 @@ function isActive(href: string, pathname: string, section: string | null) {
 }
 
 export function Navbar() {
+  const contact = useContact();
   const pathname = usePathname();
   const section = useActiveSection(pathname === "/");
   const { scrollY } = useScroll();
@@ -133,7 +136,7 @@ export function Navbar() {
               </div>
               <div className="hidden xl:block">
                 <Button
-                  href={site.contact.whatsappMessageHref}
+                  href={contact.whatsappMessageHref}
                   external
                   variant="outline"
                   size="sm"

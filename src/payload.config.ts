@@ -1,0 +1,58 @@
+import path from "path";
+import { fileURLToPath } from "url";
+import { sqliteAdapter } from "@payloadcms/db-sqlite";
+import { buildConfig } from "payload";
+import sharp from "sharp";
+import { Enquiries } from "./payload/collections/Enquiries";
+import { Faqs } from "./payload/collections/Faqs";
+import { Media } from "./payload/collections/Media";
+import { Registrations } from "./payload/collections/Registrations";
+import { Services } from "./payload/collections/Services";
+import { Testimonials } from "./payload/collections/Testimonials";
+import { Users } from "./payload/collections/Users";
+import { Homepage } from "./payload/globals/Homepage";
+import { SiteSettings } from "./payload/globals/SiteSettings";
+import { seed } from "./payload/seed";
+import { migrations } from "./migrations";
+
+const filename = fileURLToPath(import.meta.url);
+const dirname = path.dirname(filename);
+
+if (!process.env.PAYLOAD_SECRET) {
+  throw new Error("PAYLOAD_SECRET is missing. Copy .env.example to .env and fill it in.");
+}
+
+export default buildConfig({
+  admin: {
+    user: Users.slug,
+    importMap: { baseDir: path.resolve(dirname) },
+    meta: { titleSuffix: " · EazyWed Admin" },
+    // Built-in avatar instead of Gravatar (which sends a hash of the admin email to a third party)
+    avatar: "default",
+    components: {
+      graphics: {
+        Logo: "/payload/components/Logo",
+        Icon: "/payload/components/Icon",
+      },
+    },
+  },
+  collections: [Services, Faqs, Testimonials, Media, Registrations, Enquiries, Users],
+  globals: [Homepage, SiteSettings],
+  graphQL: { disable: true },
+  secret: process.env.PAYLOAD_SECRET,
+  typescript: { outputFile: path.resolve(dirname, "payload-types.ts") },
+  // SQLite for local development. Deploying (e.g. to Vercel) needs a hosted
+  // database such as Postgres — see README.
+  // The schema is managed by migrations in src/migrations in every environment:
+  // after changing a collection or global, run `npm run migrate:create`.
+  db: sqliteAdapter({
+    client: { url: process.env.DATABASE_URL || "file:./eazywed.db" },
+    push: false,
+    // Applied automatically when the production server starts
+    prodMigrations: migrations,
+  }),
+  sharp,
+  onInit: async (payload) => {
+    await seed(payload);
+  },
+});

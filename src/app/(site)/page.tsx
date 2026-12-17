@@ -1,4 +1,4 @@
-import { faqs } from "@/content/site";
+import { getFaqs, getHomepage } from "@/lib/cms";
 import { Hero } from "@/components/sections/Hero";
 import { Stats } from "@/components/sections/Stats";
 import { Intro } from "@/components/sections/Intro";
@@ -13,23 +13,24 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((f) => ({
-    "@type": "Question",
-    name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
-  })),
-};
+export default async function HomePage() {
+  const [home, faqs] = await Promise.all([getHomepage(), getFaqs()]);
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
 
-export default function HomePage() {
   return (
     <>
-      <Hero />
-      <Stats />
+      <Hero content={home.hero} />
+      <Stats stats={home.stats} />
       <Intro />
-      <Founder />
+      <Founder paragraphs={home.founderParagraphs} />
       <Services />
       <Steps />
       <div className="pt-28 md:pt-36">

@@ -1,7 +1,12 @@
+import { withPayload } from "@payloadcms/next/withPayload";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  experimental: {
+    // The site and the admin have separate root layouts
+    globalNotFound: true,
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
@@ -13,6 +18,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    // Local images allowed through next/image: site assets + CMS uploads
+    localPatterns: [{ pathname: "/images/**" }, { pathname: "/api/media/file/**" }],
   },
   // Keep old Wix URLs working (and their search ranking) after the switch.
   async redirects() {
@@ -25,4 +32,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withPayload(nextConfig, { devBundleServerPackages: false });

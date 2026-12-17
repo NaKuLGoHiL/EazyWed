@@ -1,6 +1,12 @@
 /**
- * All site content. Pages render from this file; the admin panel will later
- * replace it as the content source.
+ * Site content.
+ *
+ * Managed in the admin panel (/admin) since phase 2. The values here only
+ * SEED an empty database (src/payload/seed.ts); editing them changes nothing
+ * on a site that already has content:
+ *   services, faqs, testimonials, site.contact, site.social,
+ *   hero (eyebrow, headline, body), stats, founder.paragraphs.
+ * Everything else here is still rendered directly from this file.
  *
  * Revamp notes (see CONTENT-ISSUES.md):
  * - One price per service, taken from the live Pricing page.

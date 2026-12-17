@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { registrationForm, services } from "@/content/site";
+import { registrationForm, type Service } from "@/content/site";
 import { EASE_OUT } from "@/lib/motion";
 import { ChoiceGroup, SelectField, TextArea, TextField } from "./fields";
 import { SubmitButton, type SubmitState } from "./SubmitButton";
@@ -15,7 +15,7 @@ import { PHONE_PATTERN, focusFirstError, validateScope } from "./validation";
 const STEPS = ["About you", "Background", "Preferences", "Point of contact"] as const;
 const phoneMsg = { "data-pattern-message": "Please enter a valid phone number" };
 
-export function RegisterForm() {
+export function RegisterForm({ services }: { services: Pick<Service, "slug" | "shortTitle" | "price">[] }) {
   const params = useSearchParams();
   const form = useRef<HTMLFormElement>(null);
   const [step, setStep] = useState(0);

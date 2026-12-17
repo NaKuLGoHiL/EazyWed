@@ -1,6 +1,7 @@
+import { saveEnquiry } from "@/lib/leads";
 import { fail, isPhone, missing, readJson, str, tooLong } from "@/lib/validate";
 
-/** Receives the contact form. Validates only for now (see register route). */
+/** Receives the contact form, validates it and saves it to Leads → Enquiries. */
 const REQUIRED = ["name", "phone", "service", "message"] as const;
 
 export async function POST(request: Request) {
@@ -12,6 +13,18 @@ export async function POST(request: Request) {
   const email = str(body, "email");
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Please enter a valid email address.");
 
-  // TODO(admin phase): save the enquiry and notify the team.
+  try {
+    await saveEnquiry({
+      name: str(body, "name"),
+      phone: str(body, "phone"),
+      email: email || undefined,
+      service: str(body, "service"),
+      message: str(body, "message"),
+    });
+  } catch (err) {
+    console.error("Failed to save enquiry", err);
+    return fail("We couldn’t save your details just now. Please try again, or message us on WhatsApp.", 500);
+  }
+  // TODO: notify the team by email once an email provider is chosen.
   return Response.json({ ok: true });
 }

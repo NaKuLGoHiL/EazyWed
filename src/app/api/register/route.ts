@@ -1,9 +1,9 @@
+import { saveRegistration } from "@/lib/leads";
 import { fail, isPhone, missing, readJson, str, tooLong } from "@/lib/validate";
 
 /**
- * Receives the registration form.
- * Validates only for now — storing leads and notifying the team arrives with
- * the admin panel.
+ * Receives the registration form, validates it and saves it to the admin's
+ * Leads → Registrations inbox.
  */
 const REQUIRED = [
   "firstName",
@@ -46,6 +46,31 @@ export async function POST(request: Request) {
   if (age === null || age > 100) return fail("Please enter a valid date of birth.");
   if (age < 18) return fail("Registrations are open to adults aged 18 and above.");
 
-  // TODO(admin phase): save the lead and notify the team.
+  try {
+    await saveRegistration({
+      firstName: str(body, "firstName"),
+      lastName: str(body, "lastName"),
+      gender: str(body, "gender"),
+      dateOfBirth: str(body, "dateOfBirth"),
+      phone: str(body, "phone"),
+      maritalStatus: str(body, "maritalStatus"),
+      religionCaste: str(body, "religionCaste"),
+      height: str(body, "height"),
+      education: str(body, "education"),
+      occupation: str(body, "occupation"),
+      address: str(body, "address"),
+      lookingFor: str(body, "lookingFor"),
+      cityCommunity: str(body, "cityCommunity") || undefined,
+      service: str(body, "service") || undefined,
+      preferences: str(body, "preferences"),
+      contactName: str(body, "contactName"),
+      contactPhone: str(body, "contactPhone"),
+      consent: true,
+    });
+  } catch (err) {
+    console.error("Failed to save registration", err);
+    return fail("We couldn’t save your details just now. Please try again, or message us on WhatsApp.", 500);
+  }
+  // TODO: notify the team by email once an email provider is chosen.
   return Response.json({ ok: true });
 }

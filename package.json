@@ -2,19 +2,33 @@
   "name": "eazywed",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "payload": "NODE_OPTIONS=--no-deprecation payload",
+    "generate:importmap": "NODE_OPTIONS=--no-deprecation payload generate:importmap",
+    "generate:types": "NODE_OPTIONS=--no-deprecation payload generate:types",
+    "predev": "npm run migrate",
+    "migrate": "NODE_OPTIONS=--no-deprecation payload migrate",
+    "migrate:create": "NODE_OPTIONS=--no-deprecation payload migrate:create"
   },
   "dependencies": {
+    "@payloadcms/db-sqlite": "3.97.0",
+    "@payloadcms/next": "3.97.0",
+    "@payloadcms/ui": "3.97.0",
+    "graphql": "16.15.0",
     "lenis": "^1.3.31",
     "lucide-react": "^1.93.0",
     "motion": "^15.0.3",
     "next": "16.5.2",
+    "payload": "3.97.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "sharp": "0.35.6"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

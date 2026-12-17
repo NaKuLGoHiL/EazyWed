@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { ArrowUpRight, Download, Mail, MapPin, Phone } from "lucide-react";
-import { nav, services, site } from "@/content/site";
+import { nav, site } from "@/content/site";
+import { getServices, getSiteSettings } from "@/lib/cms";
 import { Reveal } from "@/components/motion/Reveal";
 
 async function currentYear() {
@@ -21,7 +22,7 @@ const linkClass =
   "group inline-flex items-center gap-1 text-ivory/70 transition-colors duration-300 hover:text-ivory";
 
 export async function Footer() {
-  const year = await currentYear();
+  const [year, services, { contact, social }] = await Promise.all([currentYear(), getServices(), getSiteSettings()]);
 
   return (
     <footer className="relative mt-24 overflow-hidden rounded-t-[var(--radius-frame)] bg-cocoa text-ivory">
@@ -70,19 +71,19 @@ export async function Footer() {
             <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.25em] text-gold">Visit & talk</h2>
             <ul className="mt-5 space-y-4 text-sm">
               <li>
-                <a href={site.contact.phoneHref} className={linkClass}>
-                  <Phone className="mr-1 size-4 text-gold" strokeWidth={1.5} /> {site.contact.phone}
+                <a href={contact.phoneHref} className={linkClass}>
+                  <Phone className="mr-1 size-4 text-gold" strokeWidth={1.5} /> {contact.phone}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${site.contact.email}`} className={linkClass}>
-                  <Mail className="mr-1 size-4 text-gold" strokeWidth={1.5} /> {site.contact.email}
+                <a href={`mailto:${contact.email}`} className={linkClass}>
+                  <Mail className="mr-1 size-4 text-gold" strokeWidth={1.5} /> {contact.email}
                 </a>
               </li>
               <li className="flex gap-2 text-ivory/70">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-gold" strokeWidth={1.5} />
                 <address className="not-italic leading-relaxed">
-                  {site.contact.address.map((l) => (
+                  {contact.address.map((l) => (
                     <span key={l} className="block">
                       {l}
                     </span>
@@ -90,7 +91,7 @@ export async function Footer() {
                 </address>
               </li>
               <li className="flex gap-4 pt-1">
-                {site.social.map((s) => (
+                {social.map((s) => (
                   <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
                     {s.label}
                     <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

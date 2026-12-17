@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { contactPage, site } from "@/content/site";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { contactPage } from "@/content/site";
+import { getSiteSettings } from "@/lib/cms";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
 import { ContactForm } from "@/components/forms/ContactForm";
@@ -12,14 +13,16 @@ export const metadata: Metadata = {
   description: "Contact EazyWed Matrimonial Haven in Tardeo, Mumbai — call, WhatsApp, email or send us a message.",
 };
 
-const rows = [
-  { Icon: Phone, label: "Call", value: site.contact.phone, href: site.contact.phoneHref },
-  { Icon: MessageCircle, label: "WhatsApp", value: "Chat with us", href: site.contact.whatsappMessageHref, external: true },
-  { Icon: Mail, label: "Email", value: site.contact.email, href: `mailto:${site.contact.email}` },
-];
-
-export default function ContactPage() {
-  const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.contact.mapQuery)}&output=embed`;
+export default async function ContactPage() {
+  const { contact } = await getSiteSettings();
+  const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(contact.mapQuery)}&output=embed`;
+  const rows: { Icon: typeof Phone; label: string; value: string; href?: string; external?: boolean }[] = [
+    { Icon: Phone, label: "Call", value: contact.phone, href: contact.phoneHref },
+    { Icon: MessageCircle, label: "WhatsApp", value: "Chat with us", href: contact.whatsappMessageHref, external: true },
+    { Icon: Mail, label: "Email", value: contact.email, href: `mailto:${contact.email}` },
+    // Shown only once office hours are filled in the admin
+    ...(contact.hours ? [{ Icon: Clock, label: "Hours", value: contact.hours }] : []),
+  ];
 
   return (
     <>
@@ -67,7 +70,7 @@ export default function ContactPage() {
                   <span>
                     <span className="block text-xs uppercase tracking-[0.2em] text-ivory/50">Visit</span>
                     <address className="not-italic text-[15px] leading-relaxed">
-                      {site.contact.address.map((l) => (
+                      {contact.address.map((l) => (
                         <span key={l} className="block">
                           {l}
                         </span>

@@ -3,12 +3,13 @@
 import Image from "next/image";
 import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import { founder } from "@/content/site";
+import { founder as founderStatic } from "@/content/site";
 import { EASE_OUT, VIEWPORT } from "@/lib/motion";
 import { Reveal } from "@/components/motion/Reveal";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 
-export function Founder() {
+export function Founder({ paragraphs }: { paragraphs: string[] }) {
+  const founder = { ...founderStatic, paragraphs };
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });

@@ -2,8 +2,8 @@
 
 import { AnimatePresence, m, useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
-import { site } from "@/content/site";
 import { EASE_OUT } from "@/lib/motion";
+import { useContact } from "@/components/layout/ContactProvider";
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -15,6 +15,7 @@ function WhatsAppIcon({ className }: { className?: string }) {
 
 /** Floating WhatsApp button; appears once the hero has scrolled away. */
 export function WhatsAppFab() {
+  const contact = useContact();
   const { scrollY } = useScroll();
   const [show, setShow] = useState(false);
   useMotionValueEvent(scrollY, "change", (y) => setShow(y > 600));
@@ -23,7 +24,7 @@ export function WhatsAppFab() {
     <AnimatePresence>
       {show && (
         <m.a
-          href={site.contact.whatsappMessageHref}
+          href={contact.whatsappMessageHref}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with EazyWed on WhatsApp"

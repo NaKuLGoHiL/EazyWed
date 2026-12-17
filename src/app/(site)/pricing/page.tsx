@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { Check, Info, Lock, MapPin, MessageCircle, UserRound, UsersRound } from "lucide-react";
-import { faqs, pricingPage, services } from "@/content/site";
+import { pricingPage } from "@/content/site";
+import { getFaqs, getServices } from "@/lib/cms";
 import { PageHero } from "@/components/ui/PageHero";
 import { Button } from "@/components/ui/Button";
 import { ServiceArt } from "@/components/ui/ServiceArt";
@@ -12,11 +13,13 @@ import { Tilt } from "@/components/motion/Tilt";
 import { FaqList } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
 
-export const metadata: Metadata = {
-  title: "Pricing",
-  description:
-    "Transparent pricing for EazyWed's Signature Match Program (₹14,999), matrimonial profile design (₹1,499) and personal consulting & counselling (₹1,999 per session).",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const services = await getServices();
+  return {
+    title: "Pricing",
+    description: `Transparent pricing for EazyWed: ${services.map((s) => `${s.title} (${s.price})`).join(", ")}.`,
+  };
+}
 
 const included = [
   { Icon: UserRound, title: "Personal founder attention", body: "Every journey is overseen by Hemali Manish Shah." },
@@ -26,9 +29,10 @@ const included = [
   { Icon: MapPin, title: "Mumbai & online", body: "Meet us in Tardeo, or from anywhere over video." },
 ];
 
-const pricingFaqs = faqs.filter((f) => /fee|refund|office/i.test(f.q));
+export default async function PricingPage() {
+  const [services, faqs] = await Promise.all([getServices(), getFaqs()]);
+  const pricingFaqs = faqs.filter((f) => f.showOnPricing);
 
-export default function PricingPage() {
   return (
     <>
       <PageHero eyebrow={pricingPage.eyebrow} title={pricingPage.title} body={pricingPage.body} />

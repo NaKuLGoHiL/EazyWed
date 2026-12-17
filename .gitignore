@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+!.env.example
+
+# Payload: local database (contains leads + password hashes) and uploads
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+/media

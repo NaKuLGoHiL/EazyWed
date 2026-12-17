@@ -4,12 +4,13 @@ import { m } from "motion/react";
 import { useLenis } from "lenis/react";
 import { useEffect, useRef } from "react";
 import { Check, MessageCircle } from "lucide-react";
-import { site } from "@/content/site";
 import { EASE_OUT } from "@/lib/motion";
 import { buttonClasses } from "@/components/ui/Button";
 import { PetalBurst } from "./PetalBurst";
+import { useContact } from "@/components/layout/ContactProvider";
 
 export function SuccessPanel({ title, body }: { title: string; body: string }) {
+  const contact = useContact();
   const ref = useRef<HTMLDivElement>(null);
   const lenis = useLenis();
 
@@ -41,7 +42,7 @@ export function SuccessPanel({ title, body }: { title: string; body: string }) {
       <h2 className="mt-6 font-serif text-4xl text-cocoa">{title}</h2>
       <p className="mx-auto mt-3 max-w-md text-cocoa-soft">{body}</p>
       <a
-        href={site.contact.whatsappMessageHref}
+        href={contact.whatsappMessageHref}
         target="_blank"
         rel="noopener noreferrer"
         className={buttonClasses("outline", "md", "mt-8")}

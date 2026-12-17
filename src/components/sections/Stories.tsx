@@ -1,5 +1,6 @@
 import { ArrowRight, Quote } from "lucide-react";
-import { stories, testimonials } from "@/content/site";
+import { stories } from "@/content/site";
+import { getTestimonials } from "@/lib/cms";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -8,8 +9,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
  * Shows real testimonials when there are any; otherwise an inviting
  * "your story could be next" card. Placeholders are never rendered.
  */
-export function Stories() {
-  const real = testimonials.filter((t) => !t.placeholder);
+export async function Stories() {
+  const real = await getTestimonials();
 
   return (
     <section className="container-page py-28 md:py-36">
@@ -18,7 +19,7 @@ export function Stories() {
           <SectionHeading eyebrow={stories.eyebrow} title="Words from our *families*" align="center" />
           <RevealGroup as="ul" className="mt-16 grid gap-6 md:grid-cols-3">
             {real.map((t) => (
-              <RevealItem as="li" key={t.name}>
+              <RevealItem as="li" key={`${t.name}-${t.quote.slice(0, 24)}`}>
                 <figure className="h-full rounded-[var(--radius-card)] border border-hairline bg-ivory p-8">
                   <Quote className="size-8 text-gold" strokeWidth={1.2} />
                   <blockquote className="mt-4 font-serif text-xl leading-snug text-cocoa">{t.quote}</blockquote>

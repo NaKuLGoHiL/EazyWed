@@ -1,0 +1,9 @@
+// Light touch of EazyWed branding in the admin.
+:root {
+  --theme-success-500: #8f6030;
+}
+
+.template-default .nav__brand,
+.login__brand {
+  font-family: Georgia, serif;
+}

@@ -1,10 +1,12 @@
 import { ArrowRight, MessageCircle } from "lucide-react";
-import { finalCta, site } from "@/content/site";
+import { finalCta } from "@/content/site";
+import { getSiteSettings } from "@/lib/cms";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
 import { Button } from "@/components/ui/Button";
 
-export function FinalCta() {
+export async function FinalCta() {
+  const { contact } = await getSiteSettings();
   return (
     <section className="container-page pt-10">
       <Reveal>
@@ -25,7 +27,7 @@ export function FinalCta() {
                 Register now
               </Button>
               <Button
-                href={site.contact.whatsappMessageHref}
+                href={contact.whatsappMessageHref}
                 external
                 variant="outline-light"
                 size="lg"

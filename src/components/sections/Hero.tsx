@@ -4,7 +4,8 @@ import Image from "next/image";
 import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { Flower2, Gem, Heart, Plus, Sparkles } from "lucide-react";
-import { hero } from "@/content/site";
+import { hero as heroStatic } from "@/content/site";
+import type { HomepageContent } from "@/lib/cms";
 import { EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
 import { SplitText } from "@/components/motion/SplitText";
 import { MatchFinder } from "./MatchFinder";
@@ -16,7 +17,8 @@ const avatars = [
   { Icon: Sparkles, bg: "bg-[#f1e4d0]" },
 ];
 
-export function Hero() {
+export function Hero({ content }: { content: HomepageContent["hero"] }) {
+  const hero = { ...heroStatic, ...content };
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });

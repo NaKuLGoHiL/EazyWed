@@ -49,7 +49,7 @@ This text is new: the client didn't provide it, so they should confirm it is acc
 
 - **Refunds contradict each other:** Terms §5.1 says the registration fee is "non-refundable", but the Refund Policy (and the new FAQ) offers 30% after 3 months.
 - **The legal text describes a different product:** the Terms and Privacy Policy talk about user accounts, public profiles and "other users of the website". The site has none of these. The Privacy Policy also says "information that is part of your public profile may be visible to other users", so the marketing copy has been kept to "never sold or rented" to avoid contradicting it.
-- **Office hours:** unknown, so they are not shown.
+- **Office hours:** unknown, so they are not shown. Once confirmed, enter them in Admin → Settings → Contact & social; they then appear on the Contact page.
 - **Real numbers:** successful marriages, active members and similar counts would strengthen the stat cards.
 - **Photos:** real photos are needed for the services and for testimonials (with consent). Art-directed placeholders are used for now.
 - **Logo:** only a white, AI-generated PNG exists. A vector (SVG) logo in dark and light versions is needed. The header uses a text wordmark in the meantime.

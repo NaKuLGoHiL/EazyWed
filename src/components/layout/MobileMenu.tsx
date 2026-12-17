@@ -5,13 +5,16 @@ import Link from "next/link";
 import { useLenis } from "lenis/react";
 import { useEffect, useRef } from "react";
 import { ArrowUpRight, MessageCircle, X } from "lucide-react";
-import { languages, nav, site } from "@/content/site";
+import { languages, nav } from "@/content/site";
+
 import { EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { buttonClasses } from "@/components/ui/Button";
+import { useContact } from "@/components/layout/ContactProvider";
 
 /** Full-screen mobile navigation sheet with a focus trap and scroll lock. */
 export function MobileMenu({ pathname, onClose }: { pathname: string; onClose: () => void }) {
+  const contact = useContact();
   const panel = useRef<HTMLDivElement>(null);
   const lenis = useLenis();
 
@@ -117,7 +120,7 @@ export function MobileMenu({ pathname, onClose }: { pathname: string; onClose: (
         transition={{ duration: 0.6, ease: EASE_OUT, delay: 0.5 }}
       >
         <a
-          href={site.contact.whatsappMessageHref}
+          href={contact.whatsappMessageHref}
           target="_blank"
           rel="noopener noreferrer"
           className={buttonClasses("outline-light", "lg")}
