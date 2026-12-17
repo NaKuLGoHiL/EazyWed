@@ -1,37 +1,209 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
-/*
- * Design tokens taken from the live Wix site's palette.
- * The redesign phase only needs to change values here.
- */
+/* ------------------------------------------------------------------
+ * Design tokens. Change the look of the whole site from here.
+ * ------------------------------------------------------------------ */
 @theme {
-  --color-forest: #2f4231;
-  --color-forest-dark: #0d2624;
-  --color-sage: #c1d0c2;
-  --color-sand: #e3dfd3;
-  --color-blush: #fbefef;
-  --color-linen: #efe7e1;
-  --color-petal: #fff3f7;
+  --color-cream: #f6efe6;
+  --color-ivory: #fffbf6;
+  --color-sand: #eadfcf;
+  --color-bronze: #8f6030;
+  --color-bronze-dark: #744b22;
+  --color-gold: #c9a25e;
+  --color-cocoa: #2b1d14;
+  --color-cocoa-soft: #6b5646;
   --color-rose: #d53863;
-  --color-ink: #1f1f1f;
+  --color-hairline: rgb(43 29 20 / 0.08);
 
   --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-display: var(--font-fahkwang), var(--font-cormorant), serif;
-  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-deva: var(--font-tiro-deva), var(--font-cormorant), serif;
+  --font-guj: var(--font-noto-guj), var(--font-cormorant), serif;
+
+  --radius-card: 20px;
+  --radius-frame: 32px;
+
+  --shadow-warm: 0 10px 30px -12px rgb(43 29 20 / 0.18);
+  --shadow-warm-lg: 0 30px 60px -20px rgb(43 29 20 / 0.25);
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-shimmer: shimmer-spin 6s linear infinite;
+  --animate-pulse-ring: pulse-ring 6s var(--ease-out-quint) infinite;
+
+  @keyframes shimmer-spin {
+    to {
+      --shimmer-angle: 360deg;
+    }
+  }
+  @keyframes pulse-ring {
+    0%,
+    80% {
+      transform: scale(1);
+      opacity: 0;
+    }
+    82% {
+      opacity: 0.55;
+    }
+    100% {
+      transform: scale(1.9);
+      opacity: 0;
+    }
+  }
 }
 
-html {
-  scroll-behavior: smooth;
+@property --shimmer-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
 
+/* ------------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------------ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-cocoa);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-cocoa);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    font-weight: 600;
+  }
+
+  /* Emphasised word inside headlines (*word* in content) */
+  em.accent {
+    font-style: italic;
+    font-weight: 500;
+    color: inherit;
+  }
+}
+
+/* Fluid display sizes */
+@utility text-display {
+  font-size: clamp(2.5rem, 0.9rem + 6.6vw, 6.5rem);
+  line-height: 0.98;
+}
+@utility text-h1 {
+  font-size: clamp(2.6rem, 1.7rem + 3.6vw, 4.75rem);
+  line-height: 1.02;
+}
+@utility text-h2 {
+  font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.75rem);
+  line-height: 1.05;
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+}
+
+/* Shimmering gold border for the recommended pricing card */
+@utility shimmer-border {
+  background:
+    linear-gradient(var(--color-ivory), var(--color-ivory)) padding-box,
+    conic-gradient(
+        from var(--shimmer-angle),
+        var(--color-sand) 0deg,
+        var(--color-gold) 60deg,
+        var(--color-bronze) 110deg,
+        var(--color-sand) 170deg,
+        var(--color-sand) 360deg
+      )
+      border-box;
+  border: 1.5px solid transparent;
+}
+
+/* Subtle paper grain: a tiny tiled PNG (an SVG noise filter here cost
+   seconds of main-thread time on mobile) */
 body {
-  background: var(--color-sand);
-  color: var(--color-forest);
-  font-family: var(--font-sans);
+  background-image: url("/images/grain.png");
+  background-size: 96px 96px;
 }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-serif);
+/* ------------------------------------------------------------------
+ * Route transitions (React <ViewTransition>)
+ * ------------------------------------------------------------------ */
+::view-transition-old(.page-out) {
+  animation: vt-fade-out 180ms var(--ease-in-out-cubic) both;
+}
+::view-transition-new(.page-in) {
+  animation: vt-fade-up 420ms var(--ease-out-quint) 120ms both;
+}
+::view-transition-group(.morph) {
+  animation-duration: 600ms;
+  animation-timing-function: var(--ease-out-quint);
+}
+::view-transition-image-pair(.morph) {
+  animation: vt-soften 600ms var(--ease-out-quint);
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes vt-soften {
+  50% {
+    filter: blur(3px);
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Reduced motion: keep only short fades
+ * ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 150ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Decorative loops: stop entirely rather than flash once */
+  .animate-shimmer,
+  .animate-pulse-ring,
+  [class*="animate-[spin"] {
+    animation: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

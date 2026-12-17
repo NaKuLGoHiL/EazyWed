@@ -2,39 +2,45 @@
 
 The website for **EazyWed Matrimonial Haven**, a matchmaking service in Mumbai. It is being rebuilt from scratch in Next.js to replace the current Wix site at www.eazywed.com.
 
-## Status: phase 0, a clone of the current site
+## Status: phase 1, the UI revamp (branch `revamp/ui`)
 
-This first version recreates the live Wix site in Next.js. It keeps the same pages, text, prices and colours, so the revamp has a baseline to start from.
+The site has been redesigned from scratch in a warm, editorial style.
 
-- The text is copied **as-is**, including the mistakes. Everything the client needs to decide on is listed in [CONTENT-ISSUES.md](CONTENT-ISSUES.md).
-- The layout is rebuilt from the page structure and the site's colour palette. It is close to the original, but not a pixel-perfect copy.
-- The registration form checks what is entered, but **does not save or send anything yet**. Saving leads and emailing the team come with the admin panel.
+- **Pages:** Home, Pricing, Contact, Register (a 4-step form), Privacy, Refund, Terms and a custom 404.
+- **Motion:**
+  - the hero animates in on load (the frame opens, the photo zooms slowly, the headline reveals line by line and a gold underline draws in)
+  - smooth scrolling with Lenis, sections that reveal as you scroll, parallax, a founder photo whose arch frame opens as you scroll, and a progress line that fills through the steps
+  - buttons that pull towards the cursor, cards that tilt, numbers that count up, an accordion that opens smoothly, and a submit button that turns into a spinner and then a check mark, followed by a burst of petals
+  - page transitions using React `<ViewTransition>`
+- **Reduced motion:** when the visitor's device asks for reduced motion, the site drops to short fades only.
+- **Without JavaScript:** all content is still visible.
+- **Lighthouse (mobile, local production build):**
+  - Home: Performance 99–100. A first run with a cold image cache scored 89.
+  - Pricing and Register: 100 on Performance.
+  - All three pages: Accessibility, Best Practices and SEO at 100.
+- **Forms:** they validate both in the browser and on the server (`/api/register`, `/api/contact`), but **nothing is stored or emailed yet**. That comes with the admin panel.
+- **Prices and photos:** there is one price per service, taken from the old Pricing page, and the client must confirm them. Service images are art-directed placeholders until real photos arrive. Placeholder testimonials are never shown.
 
 ## Tech
 
 - Next.js 16 (App Router, Cache Components), React 19, TypeScript
-- Tailwind CSS 4. The design colours are defined in `src/app/globals.css` (`@theme`).
-- Fonts: Cormorant Garamond (headings), Poppins (body), Fahkwang (accents), loaded via `next/font`
+- Tailwind CSS 4. Design tokens are in `src/app/globals.css` (`@theme`).
+- `motion` (Framer Motion), `lenis` (smooth scroll), `lucide-react` (icons)
+- Fonts via `next/font`: Cormorant Garamond, Manrope, Tiro Devanagari Hindi and Noto Serif Gujarati
 
 ## Project layout
 
 ```
 src/
-  app/
-    (site)/            public pages: home, pricing, contact, register, legal pages
-    api/register/      form submission endpoint (validation only for now)
-    layout.tsx         fonts and default metadata
-    globals.css        design colours and fonts
-  components/          Header, Footer, RegistrationForm, LegalContent, ui helpers
-  content/
-    site.ts            all page text, prices, services, contact details
-    legal.ts           privacy, refund, terms text
-public/
-  images/              the client's own images (logo, hero, founder, flower)
-  docs/                brochure PDF
+  app/(site)/          pages + shared layout (nav, footer, WhatsApp button, JSON-LD)
+  app/api/             register + contact endpoints (validation only for now)
+  components/motion/   Reveal, SplitText, CountUp, Magnetic, Parallax, Tilt, ScrollProgress
+  components/sections/ Hero, MatchFinder, Stats, Intro, Founder, Services, Steps, …
+  components/forms/    fields, Listbox, RegisterForm, ContactForm, SubmitButton, PetalBurst
+  components/layout/   Navbar, MobileMenu, LanguageChip, Footer, WhatsAppFab
+  content/             all text, prices and legal copy (future admin-panel seed)
+  lib/                 motion constants, text helpers, server validation
 ```
-
-All text and prices are kept in `src/content/`. The admin-panel phase will load this into the database, so the pages won't need rewriting.
 
 ## Old URL redirects
 
@@ -62,9 +68,9 @@ npm run build
 
 ## Roadmap
 
-1. **Phase 0: clone the current site** (this version)
-2. Set up the admin panel and content system (manage prices, services, testimonials and FAQ, and see form leads in an inbox)
-3. Redesign and new pages (About, Services, Success Stories, FAQ)
+1. Phase 0: clone the current site
+2. **Phase 1: UI revamp** (this version)
+3. Set up the admin panel and content system (manage prices, services, testimonials and FAQ, and see form leads in an inbox)
 4. Blog (categories, SEO, RSS)
 5. SEO, accessibility and performance checks, plus analytics
 6. Deploy to Vercel and switch the domain

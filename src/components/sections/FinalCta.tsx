@@ -1,0 +1,42 @@
+import { ArrowRight, MessageCircle } from "lucide-react";
+import { finalCta, site } from "@/content/site";
+import { Reveal } from "@/components/motion/Reveal";
+import { SplitText } from "@/components/motion/SplitText";
+import { Button } from "@/components/ui/Button";
+
+export function FinalCta() {
+  return (
+    <section className="container-page pt-10">
+      <Reveal>
+        <div className="relative isolate overflow-hidden rounded-[var(--radius-frame)] bg-[linear-gradient(135deg,#a9743a_0%,#6e4524_45%,#2b1d14_100%)] px-6 py-20 text-center text-ivory sm:px-12 md:py-28">
+          {/* Slowly turning rings */}
+          <div aria-hidden className="absolute left-1/2 top-1/2 -z-10 size-[900px] -translate-x-1/2 -translate-y-1/2">
+            <div className="size-full animate-[spin_80s_linear_infinite] rounded-full border border-ivory/10" />
+            <div className="absolute inset-[120px] animate-[spin_60s_linear_infinite_reverse] rounded-full border border-dashed border-gold/25" />
+            <div className="absolute inset-[240px] rounded-full border border-ivory/10" />
+          </div>
+          <SplitText as="h2" text={finalCta.title} className="text-[clamp(2.8rem,1.8rem+4vw,5.5rem)] leading-none" />
+          <Reveal delay={0.15}>
+            <p className="mx-auto mt-6 max-w-md text-[17px] text-ivory/75">{finalCta.body}</p>
+          </Reveal>
+          <Reveal delay={0.25}>
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+              <Button href="/register" variant="light" size="lg" icon={<ArrowRight className="size-4" />}>
+                Register now
+              </Button>
+              <Button
+                href={site.contact.whatsappMessageHref}
+                external
+                variant="outline-light"
+                size="lg"
+                icon={<MessageCircle className="size-4" strokeWidth={1.6} />}
+              >
+                WhatsApp us
+              </Button>
+            </div>
+          </Reveal>
+        </div>
+      </Reveal>
+    </section>
+  );
+}

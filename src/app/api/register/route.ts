@@ -1,57 +1,51 @@
-/**
- * Receives the registration / contact form.
- *
- * For now it only validates the submission. Storing leads and emailing the
- * team comes with the admin-panel phase (see the plan in README.md).
- */
+import { fail, isPhone, missing, readJson, str, tooLong } from "@/lib/validate";
 
-const required = [
+/**
+ * Receives the registration form.
+ * Validates only for now — storing leads and notifying the team arrives with
+ * the admin panel.
+ */
+const REQUIRED = [
   "firstName",
   "lastName",
   "gender",
+  "dateOfBirth",
   "phone",
-  "birthDay",
-  "birthMonth",
-  "birthYear",
+  "maritalStatus",
   "religionCaste",
-  "education",
   "height",
+  "education",
   "occupation",
   "address",
+  "lookingFor",
   "preferences",
   "contactName",
   "contactPhone",
+  "consent",
 ] as const;
 
-const MAX_FIELD_LENGTH = 2000;
+function ageFrom(dateOfBirth: string): number | null {
+  const dob = new Date(`${dateOfBirth}T00:00:00Z`);
+  if (Number.isNaN(dob.getTime())) return null;
+  const now = new Date();
+  let age = now.getUTCFullYear() - dob.getUTCFullYear();
+  const m = now.getUTCMonth() - dob.getUTCMonth();
+  if (m < 0 || (m === 0 && now.getUTCDate() < dob.getUTCDate())) age--;
+  return age;
+}
 
 export async function POST(request: Request) {
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return Response.json({ ok: false, error: "Invalid request." }, { status: 400 });
+  const body = await readJson(request);
+  if (!body) return fail("Invalid request.");
+  if (missing(body, REQUIRED).length) return fail("Please fill in all required fields.");
+  if (tooLong(body)) return fail("One of the fields is too long.");
+  if (!isPhone(str(body, "phone")) || !isPhone(str(body, "contactPhone"))) {
+    return fail("Please enter a valid phone number.");
   }
-  if (typeof body !== "object" || body === null) {
-    return Response.json({ ok: false, error: "Invalid request." }, { status: 400 });
-  }
+  const age = ageFrom(str(body, "dateOfBirth"));
+  if (age === null || age > 100) return fail("Please enter a valid date of birth.");
+  if (age < 18) return fail("Registrations are open to adults aged 18 and above.");
 
-  const data = body as Record<string, unknown>;
-  const missing = required.filter((key) => typeof data[key] !== "string" || !(data[key] as string).trim());
-  if (missing.length > 0) {
-    return Response.json({ ok: false, error: "Please fill in all required fields." }, { status: 400 });
-  }
-
-  const tooLong = Object.values(data).some((v) => typeof v === "string" && v.length > MAX_FIELD_LENGTH);
-  if (tooLong) {
-    return Response.json({ ok: false, error: "One of the fields is too long." }, { status: 400 });
-  }
-
-  const phonePattern = /^[+\d][\d\s-]{6,19}$/;
-  if (!phonePattern.test(String(data.phone).trim()) || !phonePattern.test(String(data.contactPhone).trim())) {
-    return Response.json({ ok: false, error: "Please enter a valid phone number." }, { status: 400 });
-  }
-
-  // TODO (admin phase): save the lead to the database and notify the team.
+  // TODO(admin phase): save the lead and notify the team.
   return Response.json({ ok: true });
 }

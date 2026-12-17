@@ -1,52 +1,143 @@
 import type { Metadata } from "next";
-import { pricingPage, services } from "@/content/site";
-import { ButtonLink, PageHeading, PhotoPlaceholder } from "@/components/ui";
+import Link from "next/link";
+import { ViewTransition } from "react";
+import { Check, Info, Lock, MapPin, MessageCircle, UserRound, UsersRound } from "lucide-react";
+import { faqs, pricingPage, services } from "@/content/site";
+import { PageHero } from "@/components/ui/PageHero";
+import { Button } from "@/components/ui/Button";
+import { ServiceArt } from "@/components/ui/ServiceArt";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
+import { Tilt } from "@/components/motion/Tilt";
+import { FaqList } from "@/components/sections/Faq";
+import { FinalCta } from "@/components/sections/FinalCta";
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "EazyWed pricing for the Signature Match Program, matrimonial profile design, and personal consulting & counselling.",
+  description:
+    "Transparent pricing for EazyWed's Signature Match Program (₹14,999), matrimonial profile design (₹1,499) and personal consulting & counselling (₹1,999 per session).",
 };
+
+const included = [
+  { Icon: UserRound, title: "Personal founder attention", body: "Every journey is overseen by Hemali Manish Shah." },
+  { Icon: Lock, title: "Never sold", body: "Your details are never sold or rented to third parties." },
+  { Icon: MessageCircle, title: "Updates on WhatsApp", body: "Matches and follow-ups where you already are." },
+  { Icon: UsersRound, title: "Family-first", body: "Parents and family are welcome at every step." },
+  { Icon: MapPin, title: "Mumbai & online", body: "Meet us in Tardeo, or from anywhere over video." },
+];
+
+const pricingFaqs = faqs.filter((f) => /fee|refund|office/i.test(f.q));
 
 export default function PricingPage() {
   return (
     <>
-      <PageHeading title={pricingPage.title} />
-      <section className="bg-sand px-5 py-16">
-        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-3">
+      <PageHero eyebrow={pricingPage.eyebrow} title={pricingPage.title} body={pricingPage.body} />
+
+      <section className="container-page">
+        <RevealGroup as="ul" className="grid items-stretch gap-6 lg:grid-cols-3" stagger={0.1}>
           {services.map((s) => (
-            <article key={s.slug} className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm">
-              <PhotoPlaceholder label={s.title} className="aspect-[3/2]" />
-              <div className="flex flex-1 flex-col p-7">
-                <h2 className="text-3xl leading-tight">{s.title}</h2>
-                <p className="mt-3 text-sm leading-relaxed">{s.pricingDescription}</p>
+            <RevealItem as="li" key={s.slug} className="scroll-mt-32">
+              <Tilt className="h-full" max={3}>
+                <article
+                  id={s.slug}
+                  className={`group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-frame)] ${
+                    s.recommended
+                      ? "shimmer-border animate-shimmer shadow-[var(--shadow-warm-lg)]"
+                      : "border border-hairline bg-ivory"
+                  }`}
+                >
+                  <ViewTransition name={`service-art-${s.slug}`} share="morph" default="none">
+                    <div className="relative m-2 overflow-hidden rounded-[24px]">
+                      <ServiceArt slug={s.slug} className="aspect-[16/9]" />
+                    </div>
+                  </ViewTransition>
+                  {s.recommended && (
+                    <span className="absolute left-6 top-6 rounded-full bg-cocoa px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+                      Recommended
+                    </span>
+                  )}
+                  <div className="flex flex-1 flex-col px-7 pb-8 pt-5">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">{s.tagline}</p>
+                    <h2 className="mt-3 font-serif text-[32px] leading-[1.05] text-cocoa">{s.title}</h2>
+                    <p className="mt-4 text-[15px] leading-relaxed text-cocoa-soft">{s.description}</p>
 
-                <h3 className="mt-6 font-sans text-xs font-semibold uppercase tracking-widest text-rose">Includes</h3>
-                <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
-                  {s.pricingFeatures.map((f) => (
-                    <li key={f}>{f}</li>
-                  ))}
-                </ul>
-                {s.extra?.map((e) => (
-                  <p key={e} className="mt-3 text-sm">
-                    {e}
-                  </p>
-                ))}
+                    <p className="mt-7 flex items-baseline gap-2">
+                      <span className="font-serif text-5xl font-semibold tracking-[-0.02em] text-cocoa">{s.price}</span>
+                      <span className="text-sm text-cocoa-soft">{s.priceUnit}</span>
+                    </p>
+                    {s.priceNote && <p className="mt-1 text-xs text-bronze">{s.priceNote}</p>}
 
-                <h3 className="mt-6 font-sans text-xs font-semibold uppercase tracking-widest text-rose">Best for:</h3>
-                <p className="mt-2 flex-1 text-sm">{s.bestFor}</p>
-
-                <div className="mt-8 border-t border-sand pt-6">
-                  <p className="font-serif text-2xl font-semibold">{s.pricingPrice}</p>
-                  {s.pricingNote && <p className="text-xs text-forest/70">{s.pricingNote}</p>}
-                  <div className="mt-5">
-                    <ButtonLink href="/register">Register Now</ButtonLink>
+                    <ul className="mt-7 flex-1 space-y-3 border-t border-hairline pt-7 text-[15px] text-cocoa">
+                      {[...s.features, ...(s.details ?? [])].map((f) => (
+                        <li key={f} className="flex gap-3">
+                          <Check className="mt-0.5 size-4 shrink-0 text-bronze" strokeWidth={2} />
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-6 rounded-2xl bg-cream px-4 py-3 text-sm text-cocoa-soft">
+                      <span className="font-semibold text-cocoa">Best for:</span> {s.bestFor}
+                    </p>
+                    <div className="mt-7">
+                      <Button
+                        href={s.cta.href}
+                        variant={s.recommended ? "primary" : "dark"}
+                        size="lg"
+                        magnetic={false}
+                        className="w-full"
+                      >
+                        {s.cta.label}
+                      </Button>
+                    </div>
                   </div>
-                </div>
-              </div>
-            </article>
+                </article>
+              </Tilt>
+            </RevealItem>
           ))}
+        </RevealGroup>
+
+        <Reveal>
+          <p className="mx-auto mt-10 flex max-w-3xl items-start gap-3 rounded-2xl border border-hairline bg-ivory px-5 py-4 text-sm text-cocoa-soft">
+            <Info className="mt-0.5 size-4 shrink-0 text-bronze" />
+            <span>
+              {pricingPage.refundNote}{" "}
+              <Link href="/refund-policy" className="font-semibold text-cocoa underline underline-offset-2">
+                Read the policy
+              </Link>
+            </span>
+          </p>
+        </Reveal>
+      </section>
+
+      <section className="container-page py-28 md:py-36">
+        <SectionHeading eyebrow="With every service" title="Everything *included*, always" align="center" />
+        <RevealGroup as="ul" className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5" stagger={0.07}>
+          {included.map(({ Icon, title, body }) => (
+            <RevealItem
+              as="li"
+              key={title}
+              className="rounded-[var(--radius-card)] border border-hairline bg-ivory p-6 transition-[box-shadow,transform] duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-warm)]"
+            >
+              <span className="flex size-11 items-center justify-center rounded-xl bg-sand/70 text-bronze">
+                <Icon className="size-5" strokeWidth={1.5} />
+              </span>
+              <h3 className="mt-5 font-serif text-xl text-cocoa">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-cocoa-soft">{body}</p>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </section>
+
+      <section className="container-page pb-20">
+        <div className="mx-auto max-w-3xl">
+          <SectionHeading eyebrow="Good to know" title="Pricing *questions*" align="center" />
+          <Reveal className="mt-12">
+            <FaqList items={pricingFaqs} />
+          </Reveal>
         </div>
       </section>
+
+      <FinalCta />
     </>
   );
 }

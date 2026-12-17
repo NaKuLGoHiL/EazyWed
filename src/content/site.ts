@@ -1,10 +1,12 @@
 /**
- * All site content lives here, copied as-is from the live Wix site
- * (www.eazywed.com, captured Dec 2026). Pages render from this file, and the
- * admin-panel phase will seed its database from it.
+ * All site content. Pages render from this file; the admin panel will later
+ * replace it as the content source.
  *
- * Content is intentionally NOT corrected — see CONTENT-ISSUES.md for the
- * conflicts and typos the client needs to decide on.
+ * Revamp notes (see CONTENT-ISSUES.md):
+ * - One price per service, taken from the live Pricing page.
+ *   TODO(client): confirm all prices.
+ * - Typos from the live site are fixed.
+ * - Placeholder testimonials / press logos are kept but never rendered.
  */
 
 export type NavItem = { label: string; href: string };
@@ -12,270 +14,315 @@ export type NavItem = { label: string; href: string };
 export type Service = {
   slug: string;
   title: string;
-  /** Price line exactly as it appears on the homepage */
-  homepagePrice: string;
-  /** Price line exactly as it appears on the pricing page */
-  pricingPrice: string;
-  pricingNote?: string;
+  shortTitle: string;
+  tagline: string;
+  price: string;
+  priceUnit: string;
+  priceNote?: string;
   description: string;
-  pricingDescription: string;
-  homepageFeatures: string[];
-  pricingFeatures: string[];
-  extra?: string[];
+  features: string[];
+  details?: string[];
   bestFor: string;
+  recommended?: boolean;
   cta: { label: string; href: string };
 };
 
-export type Step = {
+export type Stat = {
   label: string;
-  title: string;
-  description: string;
-  price: string;
-  cta: { label: string; href: string };
+  value: string;
+  /** When set, the value counts up from 0 to this number */
+  countTo?: number;
+  suffix?: string;
+  icon: "calendar" | "heart" | "file" | "video";
+  href?: string;
 };
 
 export type Testimonial = {
   quote: string;
   name: string;
   date: string;
-  /** true = Wix template placeholder still showing on the live site */
+  /** true = template placeholder from the old site; never rendered */
   placeholder: boolean;
 };
+
+export type Faq = { q: string; a: string };
 
 export const site = {
   name: "EazyWed",
   fullName: "EazyWed Matrimonial Haven",
-  logo: "/images/logo.png",
+  tagline: "Matrimonial Haven",
+  url: "https://www.eazywed.com",
+  logoLight: "/images/logo.png",
   brochure: "/docs/eazywed-brochure.pdf",
+  founded: 2015,
   contact: {
-    phone: "+91 9224448860",
+    phone: "+91 92244 48860",
     phoneHref: "tel:+919224448860",
     whatsappHref: "https://wa.me/919224448860",
+    whatsappMessageHref:
+      "https://wa.me/919224448860?text=Hi%20EazyWed%2C%20I%27d%20like%20to%20know%20more%20about%20your%20matchmaking%20services.",
     email: "info@eazywed.com",
-    address: [
-      "Suite 301, Turf View, 63,",
-      "Dadarkar Compound Opp.",
-      "Tardeo Rd, Mumbai,",
-      "Maharashtra 400034",
-    ],
+    address: ["Suite 301, Turf View, 63,", "Dadarkar Compound, Opp. Tardeo Rd,", "Mumbai, Maharashtra 400034"],
+    mapQuery: "Turf View, Dadarkar Compound, Tardeo Road, Mumbai 400034",
+    // TODO(client): add office hours once confirmed (not shown until then)
   },
   social: [
-    { label: "Instagram", href: "https://www.instagram.com/eazywed_by_hemalishah" },
-    { label: "Facebook", href: "https://www.facebook.com/eazywedbyhemalishah" },
+    { label: "Instagram", handle: "@eazywed_by_hemalishah", href: "https://www.instagram.com/eazywed_by_hemalishah" },
+    { label: "Facebook", handle: "@eazywedbyhemalishah", href: "https://www.facebook.com/eazywedbyhemalishah" },
   ],
-  copyright: "© 2025 EazyWed. Designed & Developed by ZootechX.",
 };
 
 export const nav: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/#about" },
+  { label: "About", href: "/#about" },
   { label: "Services", href: "/#services" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Contact", href: "/contact" },
+];
+
+export const languages = [
+  { code: "en", label: "English", available: true },
+  { code: "hi", label: "हिन्दी", available: false },
+  { code: "gu", label: "ગુજરાતી", available: false },
 ];
 
 export const hero = {
-  title: "Bespoke Matchmaking For your Perfect Match",
-  welcome: "Welcome to EazyWed Matrimonial Haven",
-  body: [
-    "Where timeless traditions meet intelligent matchmaking.",
-    "We believe marriages are not just about profiles, but about values, families, and compatibility.",
-    "With our AI-powered match matching and personalised guidance, we help you find not just a match, but the right one.",
-  ],
-  image: { src: "/images/hero.jpg", alt: "Floral arch with a neon “Will You Marry Me?” sign" },
-  cta: { label: "Register Now", href: "/register" },
+  eyebrow: "Bespoke matchmaking · Mumbai",
+  /** Each entry is one line of the headline; wrap the emphasised word in *asterisks* */
+  headline: ["Not just a match,", "the *right* one."],
+  body: "Where timeless traditions meet intelligent matchmaking. We believe marriages are about values, families and compatibility — not just profiles.",
+  image: { src: "/images/hero.jpg", alt: "A floral wedding arch framing a glowing “Will You Marry Me?” sign" },
+  floatingCard: {
+    title: "Families guided",
+    subtitle: `personally, since 2015`,
+  },
 };
 
-export const solutions = {
-  eyebrow: "We provide EazyWed Solutions",
-  title: "Where Technology Meets Tradition",
+export const matchFinder = {
+  lookingFor: { label: "Looking for", options: ["Bride", "Groom"] },
+  maritalStatus: { label: "Marital status", options: ["Unmarried", "Divorcee", "Widow/Widower"] },
+  city: { label: "City or community", placeholder: "e.g. Mumbai, Gujarati Jain" },
+  submit: "Begin",
+};
+
+/**
+ * Only facts that are true today.
+ * TODO(client): add real numbers (e.g. successful marriages, active members).
+ */
+export const stats: Stat[] = [
+  { icon: "calendar", label: "Matchmaking since", value: "2015" },
+  { icon: "heart", label: "Years of personal guidance", value: "10+", countTo: 10, suffix: "+" },
+  { icon: "file", label: "Biodata design delivered in", value: "24–48h" },
+  { icon: "video", label: "Founder guidance session", value: "Complimentary", href: "/contact" },
+];
+
+export const intro = {
+  eyebrow: "Where technology meets tradition",
+  statement: "Marriages are made in heaven. *Finding* them takes care, wisdom and a little intelligence.",
+  pillars: [
+    {
+      icon: "sparkles" as const,
+      title: "AI-assisted matching",
+      body: "We use AI and ML tools to analyse preferences and lifestyle, so every biodata you receive is worth your time.",
+    },
+    {
+      icon: "user" as const,
+      title: "Founder-led guidance",
+      body: "Every family is guided personally by Hemali Manish Shah — from the first call to the first meeting.",
+    },
+    {
+      icon: "users" as const,
+      title: "Family-first process",
+      body: "Private family groups, consultations with high tea, and room for parents at every step of the journey.",
+    },
+  ],
 };
 
 export const founder = {
-  eyebrow: "FOUNDER'S INSIGHTS",
-  headedBy: "Headed by",
-  name: "Hemali Manish Shah.",
+  eyebrow: "Founder’s insight",
+  name: "Hemali Manish Shah",
+  role: "Founder, EazyWed",
   paragraphs: [
-    "Since 2015, she has fostered beautiful unions through personalized matchmaking and consultation services. Guided by a passion for bringing hearts together, she embarked on a journey in the intricate world of matrimonial alliances, helping individuals find their perfect life partners.",
-    "We leverage cutting-edge AI and ML tools to meticulously analyze your preferences and lifestyle, ensuring we find you your perfect life partner. Whether you're seeking a traditional arrangement or a modern twist to matrimony, we’re here to guide you every step of the way.",
+    "Since 2015, Hemali has fostered beautiful unions through personalised matchmaking and consultation. Guided by a passion for bringing hearts together, she found her calling in the intricate world of matrimonial alliances — helping individuals find their perfect life partners.",
+    "Whether you’re seeking a traditional arrangement or a modern twist to matrimony, she and her team are here to guide you every step of the way.",
   ],
-  motto: "\"स्वर्गसंगमः योगिता\"",
-  mottoEnglish: "MADE IN HEAVEN",
-  image: { src: "/images/founder.jpg", alt: "Hemali Manish Shah, founder of EazyWed" },
+  gujarati: "પરમેશ્વર જોડી બનાવે છે, અને અમારી વિશેષજ્ઞતા તેને જોડવાની છે।",
+  gujaratiTranslation: "God makes the pair; our expertise is in bringing them together.",
+  motto: "स्वर्गसंगमः योगिता",
+  mottoEnglish: "Made in Heaven",
+  image: { src: "/images/founder.jpg", alt: "Hemali Manish Shah, founder of EazyWed, standing beside a floral installation" },
 };
 
 export const servicesIntro = {
-  eyebrow: "Our Services",
-  title: "Moments Fused with Elegance & Charm",
+  eyebrow: "Our services",
+  title: "Moments fused with *elegance* & charm",
+  body: "Three thoughtfully designed ways to begin — choose the one that fits where you are in your journey.",
 };
 
 export const services: Service[] = [
   {
     slug: "signature-match-program",
     title: "EazyWed Signature Match Program",
-    homepagePrice: "One-Time-Registration – Rs.19,999/-, Until you find your Perfect Match.",
-    pricingPrice: "₹14,999 / One-Time Registration",
-    pricingNote: "Valid until you find your match",
+    shortTitle: "Signature Match",
+    tagline: "Until you find your perfect match",
+    price: "₹14,999",
+    priceUnit: "one-time registration",
+    priceNote: "Valid until you find your match",
     description:
-      "A thoughtfully curated premium matchmaking experience designed for individuals who seek exclusively, precision, and personal attention throughout their journey.",
-    pricingDescription:
-      "A premium, personalized matchmaking experience designed for individuals and families seeking serious, compatible alliances with dedicated support throughout the journey.",
-    homepageFeatures: [
-      "Basic Profile Upgrade",
-      "Dedicated Quesry Resolution Call",
-      "Private Family Communication Group",
-      "Biodata Shared on WhatsApp for Quick Access",
-      "AI-Matched Curated Biodata Delivered on WhatsApp",
-      "Daily Personalized Follow-Ups",
-      "Complimentary Connections with Interested Profiles",
-    ],
-    pricingFeatures: [
+      "A premium, personalised matchmaking experience for individuals and families seeking serious, compatible alliances — with dedicated support throughout the journey.",
+    features: [
       "AI-curated & manually reviewed matches",
-      "Dedicated query-resolution call",
+      "Curated biodata delivered on WhatsApp",
+      "Daily personalised follow-ups",
       "Private family communication group",
-      "Curated biodata shared via WhatsApp",
-      "Daily personalized follow-ups",
+      "Dedicated query-resolution call",
+      "Basic profile upgrade",
       "Complimentary connections with interested profiles",
     ],
     bestFor: "Those looking for a serious, guided matchmaking experience with personal attention.",
-    cta: { label: "Enroll Now", href: "/contact" },
+    recommended: true,
+    cta: { label: "Enrol now", href: "/register?service=signature-match-program" },
   },
   {
     slug: "profile-design",
     title: "Exclusive Matrimonial Profile Design",
-    homepagePrice: "₹1,499/- (One-Time)",
-    pricingPrice: "₹1,499 / One-Time",
-    description: "",
-    pricingDescription:
-      "A professionally designed matrimonial biodata that highlights your values, lifestyle, and preferences — crafted to make the right first impression.",
-    homepageFeatures: [
-      "Personalized Biodata Layout & Design",
-      "Professionally Structured Content & Formatting",
-      "Profile Highlighting Values, Lifestyle & Preferences",
-      "Optimized for WhatsApp & Digital Sharing",
-      "Print - Ready & Shareable PDF Format",
-      "One Revision Included",
-    ],
-    pricingFeatures: [
-      "Personalized biodata layout & design",
+    shortTitle: "Profile Design",
+    tagline: "Make the right first impression",
+    price: "₹1,499",
+    priceUnit: "one-time",
+    description:
+      "A professionally designed matrimonial biodata that highlights your values, lifestyle and preferences — crafted to make the right first impression.",
+    features: [
+      "Personalised biodata layout & design",
       "Professionally structured content",
-      "Optimized for WhatsApp & digital sharing",
+      "Optimised for WhatsApp & digital sharing",
       "Print-ready & shareable PDF",
-      "1 revision included",
+      "One revision included",
     ],
-    extra: ["Delivery: 24–48 hours"],
+    details: ["Delivery in 24–48 hours"],
     bestFor: "Individuals who already have matches but want a strong, polished profile.",
-    cta: { label: "Get Your Profile Designed", href: "/contact" },
+    cta: { label: "Design my biodata", href: "/register?service=profile-design" },
   },
   {
     slug: "consulting-counselling",
     title: "Personal Consulting & Counselling",
-    homepagePrice: "Personal Consulting &  Counselling - ₹1,999/- per session",
-    pricingPrice: "₹1,999 / Per Session (1 Hour)",
+    shortTitle: "Consulting & Counselling",
+    tagline: "Clarity before commitment",
+    price: "₹1,999",
+    priceUnit: "per session · 1 hour",
     description:
-      "A thoughtfully curated one-hour session combining professional consulting and expert counselling to help you move forward with clarity and confidence.",
-    pricingDescription:
-      "A private, one-on-one consulting session designed to help you and your family gain clarity, alignment, and confidence before taking the next step.",
-    homepageFeatures: [],
-    pricingFeatures: [
-      "One-hour personalized consultation",
+      "A private one-hour session combining professional consulting and expert counselling, held in a comfortable setting with high tea — family members welcome.",
+    features: [
+      "One-hour personalised consultation",
       "Match expectations & compatibility guidance",
       "Family involvement (optional)",
-      "Conducted in a comfortable, private setting",
+      "Comfortable, private setting with high tea",
       "Actionable next-step recommendations",
     ],
-    extra: ["Mode: In-person / Online (as applicable)"],
+    details: ["In-person in Mumbai, or online"],
     bestFor: "Those who want clarity before committing to matchmaking.",
-    cta: { label: "Contact Now", href: "/contact" },
+    cta: { label: "Book a session", href: "/contact?service=consulting-counselling" },
   },
 ];
 
-/** Extra paragraph shown under the consulting block on the homepage */
-export const consultingHomepageExtra =
-  "Conducted in a private conference-room environment, the session includes high tea and the flexibility to involve family members, ensuring comfort, Understanding, and compatibility at every stage.";
-
-export const steps: Step[] = [
-  {
-    label: "Step 1",
-    title: "Registration",
-    description:
-      "We gather candidate details and employ advanced algorithms to identify your ideal match.",
-    price: "One Time Registration Fees - Rs 7500",
-    cta: { label: "Register Now", href: "/register" },
-  },
-  {
-    label: "Stage 2",
-    title: "Personal Consulting",
-    description:
-      "Our team will coordinate meetings with compatible candidates, providing a conference room setting for up to an hour, accompanied by high tea and the choice of including family members.",
-    price: "Personal Consulting - Rs 3000",
-    cta: { label: "Contact Us", href: "/contact" },
-  },
-  {
-    label: "03",
-    title: "Personal Counselling",
-    description:
-      "A personalized one-on-one session with the candidate for clarification and counseling by our expert in a conference room setting, lasting one hour, accompanied by high tea and the choice of including family members.",
-    price: "Personal Counselling - Rs 7500",
-    cta: { label: "Contact Us", href: "/contact" },
-  },
-];
+export const steps = {
+  eyebrow: "How it works",
+  title: "Three calm steps to *your* person",
+  items: [
+    {
+      title: "Register",
+      body: "Share your details and preferences. We build an understanding of you and your family — not just a profile.",
+    },
+    {
+      title: "Personal consultation",
+      body: "Meet our team one-on-one, with family if you like. We refine what matters most and how we’ll search.",
+    },
+    {
+      title: "Curated matches",
+      body: "Receive AI-matched, hand-reviewed biodata on WhatsApp, with daily follow-ups until you find the one.",
+    },
+  ],
+};
 
 export const founderSession = {
-  title: "Complimentary Founder Guidance Session",
-  paragraphs: [
-    "Connect One-on-One with our founder through a virtual session conducted via google Meet, Facetime, or WhatsApp video call at your convenience.",
-    "This personalized interaction is designed to offer clarity, direction, and confidence as you begin your matchmaking journey, ensuring you feel guided and supported from the very first step.",
-  ],
-  cta: { label: "Schedule Session", href: "/contact" },
+  eyebrow: "Complimentary",
+  title: "A founder guidance session, on us",
+  body: "Connect one-on-one with Hemali over a video call at your convenience. Leave with clarity, direction and confidence — from the very first step.",
+  channels: ["Google Meet", "FaceTime", "WhatsApp video"],
+  cta: { label: "Schedule session", href: "/contact?service=founder-session" },
 };
 
-export const closingLine =
-  "Let's embark on this journey together to make it EazyWed, where every story is unique, and every union is celebrated.";
-
-const placeholderQuote =
-  "Use this space to share a testimonial quote about the business, its products or its services. Insert a quote from a real customer or client here to build trust and win over site visitors.";
-
-export const testimonialsIntro = {
-  title: "What Our Clients Say",
-  subtitle: "Letters From Âme's Couples",
+export const stories = {
+  eyebrow: "Love stories",
+  title: "Your story could be *next*",
+  body: "We’re gathering words from the couples and families we’ve guided. Until then, let’s begin writing yours.",
 };
 
-export const testimonials: Testimonial[] = [
-  { quote: placeholderQuote, name: "Brianna & Amir.", date: "Aug, 2035", placeholder: true },
-  { quote: placeholderQuote, name: "Jia & Heng.", date: "Nov, 2035", placeholder: true },
-  { quote: placeholderQuote, name: "Megan & Gill.", date: "Oct, 2035", placeholder: true },
+/** Placeholder testimonials from the old Wix template — never rendered. */
+export const testimonials: Testimonial[] = [];
+
+export const faqs: Faq[] = [
+  {
+    q: "How does EazyWed’s matchmaking work?",
+    a: "You register and share your details and preferences. We get to know you and your family, then use AI-assisted tools together with personal review to shortlist compatible profiles, and send curated biodata to you on WhatsApp with daily follow-ups.",
+  },
+  {
+    q: "What are your fees?",
+    a: "The Signature Match Program is a one-time registration of ₹14,999, valid until you find your match. Matrimonial profile design is ₹1,499 one-time, and personal consulting & counselling is ₹1,999 per one-hour session. The founder guidance session is complimentary.",
+  },
+  {
+    q: "Is the registration fee refundable?",
+    a: "Refund requests are considered after a minimum of 3 months from registration. If you are not satisfied with our services, 30% of the one-time registration fee can be refunded, subject to the conditions in our Refund Policy.",
+  },
+  {
+    q: "Is my biodata kept private?",
+    a: "We never sell or rent your personal information to third parties. Your details are used to find and suggest compatible matches — our Privacy Policy explains exactly what we collect and how it is used.",
+  },
+  {
+    q: "Do I need to visit your office?",
+    a: "No. Consultations can be held in person at our Tardeo, Mumbai office or online. The founder guidance session is held over Google Meet, FaceTime or WhatsApp video.",
+  },
+  {
+    q: "Can my family be involved?",
+    a: "Absolutely. We create a private family communication group, and parents or family members are welcome at consulting and counselling sessions.",
+  },
 ];
 
-export const asSeenOn = {
-  title: "As Seen On",
-  /** The live site shows 5 unlabelled Wix template logos; real press logos needed. */
-  logos: 5,
-};
-
 export const finalCta = {
-  title: "Let’s Start Planning the Best Day of Your Life",
-  cta: { label: "Get Started", href: "/contact" },
+  title: "Let’s begin *your* story",
+  body: "Register today, or say hello on WhatsApp — we usually reply within the day.",
 };
 
 export const pricingPage = {
-  title: "Our Pricings",
+  eyebrow: "Pricing",
+  title: "Simple, *transparent* pricing",
+  body: "No hidden charges. Choose the service that fits where you are — or start with a complimentary founder session.",
+  refundNote:
+    "Refunds: after 3 months, 30% of the one-time registration fee can be refunded if you are not satisfied, subject to our Refund Policy.",
 };
 
 export const contactPage = {
-  title: "Contact Us",
-  subtitle: "Get in Touch",
+  eyebrow: "Contact",
+  title: "We’d love to *hear* from you",
+  body: "Ask a question, book a consultation or schedule your complimentary founder session.",
+  serviceOptions: [
+    { value: "founder-session", label: "Complimentary founder session" },
+    { value: "signature-match-program", label: "Signature Match Program" },
+    { value: "profile-design", label: "Profile design" },
+    { value: "consulting-counselling", label: "Consulting & counselling" },
+    { value: "other", label: "Something else" },
+  ],
 };
 
 export const registerPage = {
-  title: "Register Now",
-  subtitle: "Let’s Start Your Process",
+  eyebrow: "Register",
+  title: "Let’s start *your* journey",
+  body: "Four short steps. Everything you share stays private and is used only to find your match.",
 };
 
 export const registrationForm = {
-  submitLabel: "Submit",
-  feeLabel: "Register",
-  fee: "₹14,999",
-  maritalStatusOptions: ["Unmarried", "Divorcee", "Widow/Widower"],
   genderOptions: ["Male", "Female"],
+  maritalStatusOptions: ["Unmarried", "Divorcee", "Widow/Widower"],
+  lookingForOptions: ["Bride", "Groom"],
 };

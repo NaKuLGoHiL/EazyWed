@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   // Keep old Wix URLs working (and their search ranking) after the switch.
   async redirects() {
     return [

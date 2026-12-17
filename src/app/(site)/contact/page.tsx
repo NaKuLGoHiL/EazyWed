@@ -1,20 +1,98 @@
 import type { Metadata } from "next";
-import { contactPage } from "@/content/site";
-import { PageHeading } from "@/components/ui";
-import { RegistrationForm } from "@/components/RegistrationForm";
+import { Suspense } from "react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { contactPage, site } from "@/content/site";
+import { PageHero } from "@/components/ui/PageHero";
+import { Reveal } from "@/components/motion/Reveal";
+import { ContactForm } from "@/components/forms/ContactForm";
+import { FormSkeleton } from "@/components/forms/FormSkeleton";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
-  description: "Get in touch with EazyWed Matrimonial Haven, Mumbai.",
+  title: "Contact",
+  description: "Contact EazyWed Matrimonial Haven in Tardeo, Mumbai — call, WhatsApp, email or send us a message.",
 };
 
+const rows = [
+  { Icon: Phone, label: "Call", value: site.contact.phone, href: site.contact.phoneHref },
+  { Icon: MessageCircle, label: "WhatsApp", value: "Chat with us", href: site.contact.whatsappMessageHref, external: true },
+  { Icon: Mail, label: "Email", value: site.contact.email, href: `mailto:${site.contact.email}` },
+];
+
 export default function ContactPage() {
+  const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.contact.mapQuery)}&output=embed`;
+
   return (
     <>
-      <PageHeading title={contactPage.title} subtitle={contactPage.subtitle} />
-      <section className="bg-sand px-5 py-16">
-        <div className="mx-auto max-w-3xl">
-          <RegistrationForm source="contact" />
+      <PageHero eyebrow={contactPage.eyebrow} title={contactPage.title} body={contactPage.body} />
+
+      <section className="container-page pb-10">
+        <div className="grid gap-6 lg:grid-cols-[1fr_1.25fr]">
+          <Reveal className="flex flex-col gap-6">
+            <div className="rounded-[var(--radius-frame)] bg-cocoa p-8 text-ivory sm:p-10">
+              <h2 className="font-serif text-3xl">Talk to us</h2>
+              <ul className="mt-8 divide-y divide-ivory/10">
+                {rows.map(({ Icon, label, value, href, external }) => (
+                  <li key={label} className="py-4">
+                    {href ? (
+                      <a
+                        href={href}
+                        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        className="group flex items-center gap-4"
+                      >
+                        <span className="flex size-11 items-center justify-center rounded-full bg-ivory/10 text-gold transition-colors duration-300 group-hover:bg-gold group-hover:text-cocoa">
+                          <Icon className="size-5" strokeWidth={1.5} />
+                        </span>
+                        <span>
+                          <span className="block text-xs uppercase tracking-[0.2em] text-ivory/50">{label}</span>
+                          <span className="block text-[15px] transition-colors group-hover:text-gold">{value}</span>
+                        </span>
+                      </a>
+                    ) : (
+                      <div className="flex items-center gap-4">
+                        <span className="flex size-11 items-center justify-center rounded-full bg-ivory/10 text-gold">
+                          <Icon className="size-5" strokeWidth={1.5} />
+                        </span>
+                        <span>
+                          <span className="block text-xs uppercase tracking-[0.2em] text-ivory/50">{label}</span>
+                          <span className="block text-[15px]">{value}</span>
+                        </span>
+                      </div>
+                    )}
+                  </li>
+                ))}
+                <li className="flex gap-4 py-4">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ivory/10 text-gold">
+                    <MapPin className="size-5" strokeWidth={1.5} />
+                  </span>
+                  <span>
+                    <span className="block text-xs uppercase tracking-[0.2em] text-ivory/50">Visit</span>
+                    <address className="not-italic text-[15px] leading-relaxed">
+                      {site.contact.address.map((l) => (
+                        <span key={l} className="block">
+                          {l}
+                        </span>
+                      ))}
+                    </address>
+                  </span>
+                </li>
+              </ul>
+            </div>
+            <div className="relative min-h-[280px] flex-1 overflow-hidden rounded-[var(--radius-frame)] border border-hairline bg-sand">
+              <iframe
+                title="EazyWed office on Google Maps"
+                src={mapSrc}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="absolute inset-0 h-full w-full grayscale-[35%] sepia-[15%]"
+              />
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <Suspense fallback={<FormSkeleton />}>
+              <ContactForm />
+            </Suspense>
+          </Reveal>
         </div>
       </section>
     </>

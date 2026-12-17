@@ -1,0 +1,62 @@
+import { Reveal } from "@/components/motion/Reveal";
+import { SplitText } from "@/components/motion/SplitText";
+
+export function Eyebrow({ children, tone = "dark" }: { children: React.ReactNode; tone?: "dark" | "light" }) {
+  return (
+    <p
+      className={`inline-flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.28em] ${
+        tone === "dark" ? "text-bronze" : "text-gold"
+      }`}
+    >
+      <span aria-hidden className="h-px w-8 bg-current opacity-60" />
+      {children}
+    </p>
+  );
+}
+
+export function SectionHeading({
+  eyebrow,
+  title,
+  body,
+  align = "left",
+  as = "h2",
+  tone = "dark",
+  className = "",
+}: {
+  eyebrow?: string;
+  title: string;
+  body?: string;
+  align?: "left" | "center";
+  as?: "h1" | "h2";
+  tone?: "dark" | "light";
+  className?: string;
+}) {
+  const centered = align === "center";
+  return (
+    <div className={`${centered ? "mx-auto text-center" : ""} max-w-3xl ${className}`}>
+      {eyebrow && (
+        <Reveal y={12}>
+          <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
+        </Reveal>
+      )}
+      <SplitText
+        as={as}
+        text={title}
+        trigger={as === "h1" ? "mount" : "inView"}
+        delay={as === "h1" ? 0.15 : 0}
+        className={`${as === "h1" ? "text-h1" : "text-h2"} mt-5 ${tone === "light" ? "text-ivory" : "text-cocoa"}`}
+      />
+      {body && (
+        <Reveal delay={0.15}>
+          <p
+            className={`mt-6 text-[17px] leading-relaxed ${centered ? "mx-auto" : ""} max-w-xl ${
+              tone === "light" ? "text-ivory/75" : "text-cocoa-soft"
+            }`}
+          >
+            {body}
+          </p>
+        </Reveal>
+      )}
+    </div>
+  );
+}

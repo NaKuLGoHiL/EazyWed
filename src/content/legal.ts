@@ -1,6 +1,7 @@
 /**
- * Legal pages, copied as-is from the live site (including template
- * placeholders such as "[Website Name]" — see CONTENT-ISSUES.md).
+ * Legal pages, from the live site. Template placeholders ("[Website Name]",
+ * "[Your Jurisdiction]" …) have been filled in.
+ * TODO(client): have these reviewed — see CONTENT-ISSUES.md §3.
  */
 
 export type LegalBlock =
@@ -94,7 +95,7 @@ export const privacyPolicy: LegalPage = {
         "Withdraw your consent at any time.",
       ],
     },
-    { type: "p", text: "To exercise these rights, please contact us at [Contact Information]." },
+    { type: "p", text: "To exercise these rights, please contact us at info@eazywed.com." },
     { type: "h", text: "6. Cookies and Tracking Technologies" },
     {
       type: "p",
@@ -168,12 +169,12 @@ export const termsAndConditions: LegalPage = {
   blocks: [
     {
       type: "p",
-      text: "Welcome to Eazywed. These Terms & Conditions (\"Terms\") govern your use of our matrimonial website and services. By registering or using our website, you agree to these Terms. Please read them carefully before proceeding.",
+      text: "Welcome to EazyWed. These Terms & Conditions (\"Terms\") govern your use of our matrimonial website and services. By registering or using our website, you agree to these Terms. Please read them carefully before proceeding.",
     },
     { type: "h", text: "1. Acceptance of Terms" },
     {
       type: "p",
-      text: "By accessing or using [Website Name], you agree to be bound by these Terms, our Privacy Policy, and any additional terms applicable to specific services. If you do not agree, please do not use our website.",
+      text: "By accessing or using EazyWed, you agree to be bound by these Terms, our Privacy Policy, and any additional terms applicable to specific services. If you do not agree, please do not use our website.",
     },
     { type: "h", text: "2. Eligibility" },
     { type: "sub", text: "2.1 Age Requirement:" },
@@ -184,7 +185,7 @@ export const termsAndConditions: LegalPage = {
     { type: "sub", text: "2.2 Marital Status:" },
     {
       type: "p",
-      text: "You must be unmarried, legally divorced, or widowed to register on Eazywed. Individuals in a marital relationship or under any legal obligations preventing them from remarrying are not eligible to use our services.",
+      text: "You must be unmarried, legally divorced, or widowed to register on EazyWed. Individuals in a marital relationship or under any legal obligations preventing them from remarrying are not eligible to use our services.",
     },
     { type: "h", text: "3. User Registration" },
     { type: "sub", text: "3.1 Account Creation:" },
@@ -200,7 +201,7 @@ export const termsAndConditions: LegalPage = {
     { type: "sub", text: "3.3 Profile Verification:" },
     {
       type: "p",
-      text: "Eazywed reserves the right to verify the information provided during registration and profile creation. However, we do not guarantee the accuracy, completeness, or reliability of any profile information.",
+      text: "EazyWed reserves the right to verify the information provided during registration and profile creation. However, we do not guarantee the accuracy, completeness, or reliability of any profile information.",
     },
     { type: "h", text: "4. Service Usage" },
     { type: "sub", text: "4.1 Personal Use Only:" },
@@ -223,7 +224,7 @@ export const termsAndConditions: LegalPage = {
     { type: "sub", text: "4.3 Communication:" },
     {
       type: "p",
-      text: "You are solely responsible for your interactions with other users. Eazywed does not conduct background checks on users and is not responsible for the conduct of any user.",
+      text: "You are solely responsible for your interactions with other users. EazyWed does not conduct background checks on users and is not responsible for the conduct of any user.",
     },
     { type: "h", text: "5. Payment and Fees" },
     { type: "sub", text: "5.1 Registration Fee:" },
@@ -240,12 +241,12 @@ export const termsAndConditions: LegalPage = {
     { type: "sub", text: "6.1 User Content:" },
     {
       type: "p",
-      text: "You retain ownership of the content you post on your profile, but by doing so, you grant [Website Name] a worldwide, non-exclusive, royalty-free license to use, reproduce, distribute, and display the content in connection with our services.",
+      text: "You retain ownership of the content you post on your profile, but by doing so, you grant EazyWed a worldwide, non-exclusive, royalty-free license to use, reproduce, distribute, and display the content in connection with our services.",
     },
     { type: "sub", text: "6.2 Website Content:" },
     {
       type: "p",
-      text: "All content on Eazywed, including text, graphics, logos, and software, is the property of [Website Name] or its licensors and is protected by intellectual property laws. You may not use any content without our prior written permission.",
+      text: "All content on EazyWed, including text, graphics, logos, and software, is the property of EazyWed or its licensors and is protected by intellectual property laws. You may not use any content without our prior written permission.",
     },
     { type: "h", text: "7. Termination" },
     { type: "sub", text: "7.1 Termination by You:" },
@@ -253,7 +254,7 @@ export const termsAndConditions: LegalPage = {
       type: "p",
       text: "You may terminate your account at any time by following the instructions on our website. No refunds will be provided upon termination.",
     },
-    { type: "sub", text: "7.2 Termination by Eazywed:" },
+    { type: "sub", text: "7.2 Termination by EazyWed:" },
     {
       type: "p",
       text: "We reserve the right to suspend or terminate your account without notice if you violate these Terms or engage in any behavior that we deem inappropriate or harmful.",
@@ -261,7 +262,7 @@ export const termsAndConditions: LegalPage = {
     { type: "h", text: "8. Limitation of Liability" },
     {
       type: "p",
-      text: "Eazywed is not liable for any damages arising from your use of our website or services. This includes, but is not limited to, direct, indirect, incidental, punitive, or consequential damages.",
+      text: "EazyWed is not liable for any damages arising from your use of our website or services. This includes, but is not limited to, direct, indirect, incidental, punitive, or consequential damages.",
     },
     { type: "h", text: "9. Disclaimers" },
     { type: "sub", text: "9.1 No Guarantee of Success:" },
@@ -272,22 +273,22 @@ export const termsAndConditions: LegalPage = {
     { type: "sub", text: "9.2 Third-Party Content:" },
     {
       type: "p",
-      text: "Eazywed may contain links to third-party websites. We are not responsible for the content, accuracy, or practices of those websites.",
+      text: "EazyWed may contain links to third-party websites. We are not responsible for the content, accuracy, or practices of those websites.",
     },
     { type: "h", text: "10. Indemnification" },
     {
       type: "p",
-      text: "You agree to indemnify and hold harmless [Website Name], its affiliates, officers, and employees from any claims, liabilities, damages, or expenses arising from your use of our services or violation of these Terms.",
+      text: "You agree to indemnify and hold harmless EazyWed, its affiliates, officers, and employees from any claims, liabilities, damages, or expenses arising from your use of our services or violation of these Terms.",
     },
     { type: "h", text: "11. Governing Law" },
     {
       type: "p",
-      text: "These Terms shall be governed by and construed in accordance with the laws of [Your Country/State], without regard to its conflict of law principles.",
+      text: "These Terms shall be governed by and construed in accordance with the laws of India and the State of Maharashtra, without regard to its conflict of law principles.",
     },
     { type: "h", text: "12. Dispute Resolution" },
     {
       type: "p",
-      text: "Any disputes arising from these Terms or your use of [Website Name] shall be resolved through binding arbitration in [Your Jurisdiction], except where prohibited by law.",
+      text: "Any disputes arising from these Terms or your use of EazyWed shall be resolved through binding arbitration in Mumbai, India, except where prohibited by law.",
     },
     { type: "h", text: "13. Changes to Terms" },
     {
