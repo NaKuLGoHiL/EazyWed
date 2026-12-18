@@ -1,5 +1,7 @@
 import Link from "next/link";
-import type { ServerProps } from "payload";
+import type { ServerProps, Where } from "payload";
+import { STAGE_LABEL } from "@/lib/crm";
+import FollowUps, { type FollowUp } from "./FollowUps";
 
 const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 const when = new Intl.DateTimeFormat("en-IN", {
@@ -10,7 +12,6 @@ const when = new Intl.DateTimeFormat("en-IN", {
   timeZone: "Asia/Kolkata",
 });
 
-const STATUS: Record<string, string> = { new: "New", contacted: "Contacted", "in-progress": "In progress", closed: "Closed" };
 
 type Lead = { id: number | string; kind: "Registration" | "Enquiry"; name: string; detail: string; status: string; createdAt: string; href: string };
 
@@ -31,7 +32,31 @@ export default async function Dashboard({ payload, user }: ServerProps) {
   let newRegistrations = 0;
   let newEnquiries = 0;
   let recent: Lead[] = [];
+  let followUps: FollowUp[] = [];
   if (isAdmin) {
+    const open: Where = { and: [{ followUpAt: { exists: true } }, { status: { not_in: ["signed", "closed"] } }] };
+    const [fr, fe] = await Promise.all([
+      payload.find({ collection: "registrations", where: open, sort: "followUpAt", limit: 30, depth: 0 }),
+      payload.find({ collection: "enquiries", where: open, sort: "followUpAt", limit: 30, depth: 0 }),
+    ]);
+    followUps = [
+      ...fr.docs.map<FollowUp>((r) => ({
+        key: `r${r.id}`,
+        name: r.fullName || `${r.firstName} ${r.lastName}`,
+        phone: r.phone,
+        at: r.followUpAt!,
+        stage: r.status,
+        href: `/admin/collections/registrations/${r.id}`,
+      })),
+      ...fe.docs.map<FollowUp>((e) => ({
+        key: `e${e.id}`,
+        name: e.name,
+        phone: e.phone,
+        at: e.followUpAt!,
+        stage: e.status,
+        href: `/admin/collections/enquiries/${e.id}`,
+      })),
+    ].sort((a, b) => a.at.localeCompare(b.at));
     const [nr, ne, regs, enqs] = await Promise.all([
       payload.count({ collection: "registrations", where: { status: { equals: "new" } } }),
       payload.count({ collection: "enquiries", where: { status: { equals: "new" } } }),
@@ -120,7 +145,7 @@ export default async function Dashboard({ payload, user }: ServerProps) {
           <section className="ew-panel">
             <div className="ew-panel__head">
               <h2>Recent leads</h2>
-              <Link href="/admin/collections/registrations">View all</Link>
+              <Link href="/admin/pipeline">Open pipeline</Link>
             </div>
             {recent.length === 0 ? (
               <p className="ew-empty">No leads yet. Registrations and contact-form messages will show up here.</p>
@@ -139,7 +164,7 @@ export default async function Dashboard({ payload, user }: ServerProps) {
                         </span>
                       </span>
                       <span className="ew-lead__side">
-                        <span className={`ew-status ew-status--${l.status}`}>{STATUS[l.status] ?? l.status}</span>
+                        <span className={`ew-status ew-status--${l.status}`}>{STAGE_LABEL[l.status] ?? l.status}</span>
                         <span className="ew-lead__time">{when.format(new Date(l.createdAt))}</span>
                       </span>
                     </Link>
@@ -151,6 +176,7 @@ export default async function Dashboard({ payload, user }: ServerProps) {
         )}
 
         <div className="ew-dash__side">
+          {isAdmin && <FollowUps items={followUps} />}
           <section className="ew-panel">
             <div className="ew-panel__head">
               <h2>Current prices</h2>
@@ -174,6 +200,19 @@ export default async function Dashboard({ payload, user }: ServerProps) {
           <section className="ew-panel ew-panel--dark">
             <h2>Quick actions</h2>
             <ul className="ew-actions">
+              {isAdmin && (
+                <>
+                  <li>
+                    <Link href="/admin/pipeline">Open the pipeline board</Link>
+                  </li>
+                  <li>
+                    <Link href="/admin/match-finder">Find matches for a candidate</Link>
+                  </li>
+                  <li>
+                    <Link href="/admin/reports">See this month’s summary</Link>
+                  </li>
+                </>
+              )}
               <li>
                 <Link href="/admin/collections/posts/create">Write a blog post</Link>
               </li>

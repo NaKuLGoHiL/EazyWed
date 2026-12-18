@@ -4,6 +4,9 @@ import { sqliteAdapter } from "@payloadcms/db-sqlite";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { buildConfig } from "payload";
 import sharp from "sharp";
+import { monthlyReportEndpoint } from "./payload/endpoints/monthlyReport";
+import { CandidateFiles } from "./payload/collections/CandidateFiles";
+import { Candidates } from "./payload/collections/Candidates";
 import { Categories } from "./payload/collections/Categories";
 import { Enquiries } from "./payload/collections/Enquiries";
 import { Faqs } from "./payload/collections/Faqs";
@@ -43,11 +46,30 @@ export default buildConfig({
       providers: ["/payload/components/AdminFonts"],
       beforeLogin: ["/payload/components/BeforeLogin"],
       beforeDashboard: ["/payload/components/Dashboard"],
+      beforeNavLinks: ["/payload/components/CrmNav"],
       afterNavLinks: ["/payload/components/ViewWebsite"],
+      views: {
+        pipeline: { Component: "/payload/views/Pipeline", path: "/pipeline", meta: { title: "Pipeline" } },
+        matchFinder: { Component: "/payload/views/MatchFinder", path: "/match-finder", meta: { title: "Match finder" } },
+        reports: { Component: "/payload/views/Reports", path: "/reports", meta: { title: "Reports" } },
+      },
     },
   },
-  collections: [Services, Faqs, Testimonials, Media, Posts, Categories, Registrations, Enquiries, Users],
+  collections: [
+    Services,
+    Faqs,
+    Testimonials,
+    Media,
+    Posts,
+    Categories,
+    Registrations,
+    Enquiries,
+    Candidates,
+    CandidateFiles,
+    Users,
+  ],
   editor: lexicalEditor(),
+  endpoints: [monthlyReportEndpoint],
   globals: [Homepage, SiteSettings],
   graphQL: { disable: true },
   secret: process.env.PAYLOAD_SECRET,

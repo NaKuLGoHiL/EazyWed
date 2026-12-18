@@ -94,14 +94,23 @@ Everything is at `/admin`.
 | **Content → Media** | Image uploads (stored in `/media` locally). |
 | **Blog → Posts** | Articles for `/blog`: title, excerpt, cover photo, rich-text body (headings, lists, quotes, links, images), categories, author, *Featured*, and optional search/sharing text. Nothing is public until **Status** is *Published*; the publish date is set automatically the first time. |
 | **Blog → Categories** | Topics. The blog shows a filter chip for every topic that has a published post. |
-| **Leads → Registrations / Enquiries** | Everything submitted through the Register and Contact forms. Submitted values are read-only; set a **status** (New, Contacted, In progress, Closed) and add internal **notes**. |
+| **Leads → Registrations / Enquiries** | Everything submitted through the Register and Contact forms. Submitted values are read-only. Set the **stage** (New, Contacted, Meeting, Signed, Not proceeding), a **follow-up date**, internal **notes** and, once signed, the **amount received**. The sidebar has WhatsApp and call buttons (for the family contact too), and registrations have **Create candidate profile**. Lists have **Export to Excel** (exports the rows matching the current filters). |
+| **Matchmaking → Candidates** | Client profiles for matchmaking: personal details, community, city, education level, diet, photos and biodata (private uploads), partner preferences, a shortlist and notes. Admins only. |
+| **Matchmaking → Candidate files** | Private photo/biodata uploads (stored in `/private-media`, served only to signed-in admins, never public). |
 | **Settings → Contact & social** | Phone, WhatsApp number and pre-filled message, email, address, map search, office hours (shown on Contact once filled in) and social links. Used site-wide. |
 | **Settings → Team** | Admin accounts. |
 
+**Workspace pages (admins only, top of the sidebar)**
+
+- **Pipeline** (`/admin/pipeline`): every registration and enquiry as a card on a New → Contacted → Meeting → Signed → Not proceeding board. Drag cards between stages (or use the stage menu on the card, which also works on phones and with a keyboard). Each card has a WhatsApp button (10-digit numbers are treated as +91), a family-contact WhatsApp button, a call button and a follow-up date. Moving a lead to **Signed** asks for the amount received, pre-filled with the price of the service they picked.
+- **Follow-up reminders:** leads with a follow-up date due today or earlier are flagged on the pipeline, in the lead lists and in the dashboard's **Follow-ups** panel. Reminders show inside the admin only; there are no email or phone notifications until an email provider is set up.
+- **Match finder** (`/admin/match-finder`): pick a candidate and the filters fill in from their partner preferences (opposite gender, age range, communities, cities, minimum education, marital status, diet). Results show whether the candidate also fits *their* wishes, and **Add to shortlist** saves straight to the candidate's shortlist. Filters are in the URL, so a search can be bookmarked.
+- **Reports** (`/admin/reports`): leads, registrations, enquiries, sign-ups and revenue per month (India time) for the last 12 months, with **Download Excel**. Sign-ups and revenue count by the month a lead was marked Signed; revenue is only the amounts entered on signed leads, and months with sign-ups but no amount entered say so.
+
 **Roles**
 
-- **Admin:** everything, including leads and the team.
-- **Editor:** website content only. Editors cannot see leads, other accounts, or change roles.
+- **Admin:** everything, including leads, candidates, the workspace pages, exports and the team.
+- **Editor:** website content only. Editors cannot see leads, candidates, reports, exports, other accounts, or change roles.
 
 **How changes go live:** the site reads content through cached functions in `src/lib/cms.ts`. Saving in the admin invalidates the matching cache tag (`src/payload/hooks/revalidate.ts`), so the change appears on the next page visit with no rebuild. Visitors never get write access: the public API can read services, FAQs, published testimonials and settings only; leads and accounts need an admin login.
 
@@ -123,7 +132,8 @@ npm run generate:types   # refreshes src/payload-types.ts
   - Before going live, switch to `@payloadcms/db-postgres` (for example on Neon) and a storage adapter for uploads (for example `@payloadcms/storage-vercel-blob`).
   - Then generate a fresh initial migration for Postgres.
   - Set `PAYLOAD_SECRET` and `DATABASE_URL` in the hosting environment.
-- `eazywed.db` holds leads and password hashes. It is git-ignored; never commit it.
+- `eazywed.db` holds leads, candidate profiles and password hashes, and `/private-media` holds candidate photos and biodata. Both are git-ignored; never commit them. Deploying needs a private storage bucket for candidate files.
+- Excel exports write every cell as text or a number, never as a formula, so form answers that start with `=` can't run in Excel.
 - **No email yet:**
   - No email provider is configured, so new leads don't notify anyone and "Forgot password" emails are only printed to the server console.
   - Add an email adapter (for example `@payloadcms/email-resend`) before launch.
@@ -137,5 +147,6 @@ npm run generate:types   # refreshes src/payload-types.ts
 2. **Phase 1: UI revamp** (this version)
 3. **Admin panel (this version):** manage prices, services, testimonials, FAQs, home page copy and contact details, and see form leads in an inbox. Still to do: email notifications for new leads.
 4. **Blog (this version):** `/blog` (featured post, topic filter, animated grid), `/blog/[slug]` (article, share, related posts, BlogPosting JSON-LD), `/blog/rss.xml`, posts in the sitemap
-5. SEO, accessibility and performance checks, plus analytics
+5. **CRM (this version):** pipeline board with follow-up reminders and WhatsApp buttons, candidate database and match finder, Excel export and a monthly summary
+6. SEO, accessibility and performance checks, plus analytics
 6. Deploy to Vercel and switch the domain

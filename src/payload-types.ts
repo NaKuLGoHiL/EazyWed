@@ -75,6 +75,8 @@ export interface Config {
     categories: Category;
     registrations: Registration;
     enquiries: Enquiry;
+    candidates: Candidate;
+    'candidate-files': CandidateFile;
     users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -91,6 +93,8 @@ export interface Config {
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     registrations: RegistrationsSelect<false> | RegistrationsSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
+    candidates: CandidatesSelect<false> | CandidatesSelect<true>;
+    'candidate-files': CandidateFilesSelect<false> | CandidateFilesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -348,7 +352,16 @@ export interface Category {
  */
 export interface Registration {
   id: number;
-  status: 'new' | 'contacted' | 'in-progress' | 'closed';
+  status: 'new' | 'contacted' | 'meeting' | 'signed' | 'closed';
+  /**
+   * Shows as due / overdue on the pipeline and dashboard.
+   */
+  followUpAt?: string | null;
+  /**
+   * Used for revenue in Reports. Only enter money actually received.
+   */
+  amountPaid?: number | null;
+  signedAt?: string | null;
   /**
    * Internal notes — never shown to the client.
    */
@@ -383,7 +396,16 @@ export interface Registration {
  */
 export interface Enquiry {
   id: number;
-  status: 'new' | 'contacted' | 'in-progress' | 'closed';
+  status: 'new' | 'contacted' | 'meeting' | 'signed' | 'closed';
+  /**
+   * Shows as due / overdue on the pipeline and dashboard.
+   */
+  followUpAt?: string | null;
+  /**
+   * Used for revenue in Reports. Only enter money actually received.
+   */
+  amountPaid?: number | null;
+  signedAt?: string | null;
   /**
    * Internal notes — never shown to the client.
    */
@@ -395,6 +417,107 @@ export interface Enquiry {
   message: string;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * Profiles of clients looking for a match. Use the Match finder to shortlist suitable partners.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "candidates".
+ */
+export interface Candidate {
+  id: number;
+  fullName?: string | null;
+  status: 'active' | 'on-hold' | 'matched' | 'inactive';
+  /**
+   * The website registration this profile came from, if any.
+   */
+  registration?: (number | null) | Registration;
+  firstName: string;
+  lastName: string;
+  gender: 'female' | 'male';
+  dateOfBirth: string;
+  maritalStatus: 'unmarried' | 'divorced' | 'widowed';
+  /**
+   * e.g. 5 ft 4 in
+   */
+  height?: string | null;
+  diet?: ('veg' | 'jain' | 'egg' | 'nonveg') | null;
+  motherTongue?: string | null;
+  religion?: string | null;
+  /**
+   * Caste / community, e.g. Gujarati Jain
+   */
+  community?: string | null;
+  city?: string | null;
+  country?: string | null;
+  educationLevel?: ('school' | 'diploma' | 'graduate' | 'postgraduate' | 'professional' | 'doctorate') | null;
+  education?: string | null;
+  occupation?: string | null;
+  /**
+   * As told by the family.
+   */
+  income?: string | null;
+  about?: string | null;
+  phone?: string | null;
+  contactName?: string | null;
+  contactPhone?: string | null;
+  photos?: (number | CandidateFile)[] | null;
+  biodata?: (number | null) | CandidateFile;
+  prefs?: {
+    ageMin?: number | null;
+    ageMax?: number | null;
+    maritalStatus?: ('unmarried' | 'divorced' | 'widowed')[] | null;
+    /**
+     * Comma-separated, e.g. Jain, Gujarati. Leave empty for any.
+     */
+    communities?: string | null;
+    /**
+     * Comma-separated. Leave empty for any.
+     */
+    cities?: string | null;
+    minEducation?: ('school' | 'diploma' | 'graduate' | 'postgraduate' | 'professional' | 'doctorate') | null;
+    diet?: ('veg' | 'jain' | 'egg' | 'nonveg')[] | null;
+    notes?: string | null;
+  };
+  /**
+   * Partners shortlisted for this candidate (add them from the Match finder).
+   */
+  shortlist?: (number | Candidate)[] | null;
+  /**
+   * Internal notes — never shown to the client.
+   */
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "candidate-files".
+ */
+export interface CandidateFile {
+  id: number;
+  caption?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumb?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -479,6 +602,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'enquiries';
         value: number | Enquiry;
+      } | null)
+    | ({
+        relationTo: 'candidates';
+        value: number | Candidate;
+      } | null)
+    | ({
+        relationTo: 'candidate-files';
+        value: number | CandidateFile;
       } | null)
     | ({
         relationTo: 'users';
@@ -665,6 +796,9 @@ export interface CategoriesSelect<T extends boolean = true> {
  */
 export interface RegistrationsSelect<T extends boolean = true> {
   status?: T;
+  followUpAt?: T;
+  amountPaid?: T;
+  signedAt?: T;
   notes?: T;
   fullName?: T;
   firstName?: T;
@@ -694,6 +828,9 @@ export interface RegistrationsSelect<T extends boolean = true> {
  */
 export interface EnquiriesSelect<T extends boolean = true> {
   status?: T;
+  followUpAt?: T;
+  amountPaid?: T;
+  signedAt?: T;
   notes?: T;
   name?: T;
   phone?: T;
@@ -702,6 +839,85 @@ export interface EnquiriesSelect<T extends boolean = true> {
   message?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "candidates_select".
+ */
+export interface CandidatesSelect<T extends boolean = true> {
+  fullName?: T;
+  status?: T;
+  registration?: T;
+  firstName?: T;
+  lastName?: T;
+  gender?: T;
+  dateOfBirth?: T;
+  maritalStatus?: T;
+  height?: T;
+  diet?: T;
+  motherTongue?: T;
+  religion?: T;
+  community?: T;
+  city?: T;
+  country?: T;
+  educationLevel?: T;
+  education?: T;
+  occupation?: T;
+  income?: T;
+  about?: T;
+  phone?: T;
+  contactName?: T;
+  contactPhone?: T;
+  photos?: T;
+  biodata?: T;
+  prefs?:
+    | T
+    | {
+        ageMin?: T;
+        ageMax?: T;
+        maritalStatus?: T;
+        communities?: T;
+        cities?: T;
+        minEducation?: T;
+        diet?: T;
+        notes?: T;
+      };
+  shortlist?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "candidate-files_select".
+ */
+export interface CandidateFilesSelect<T extends boolean = true> {
+  caption?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumb?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
