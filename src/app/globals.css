@@ -5,27 +5,27 @@
  * Design tokens. Change the look of the whole site from here.
  * ------------------------------------------------------------------ */
 @theme {
-  --color-cream: #f6efe6;
-  --color-ivory: #fffbf6;
-  --color-sand: #eadfcf;
-  --color-bronze: #8f6030;
-  --color-bronze-dark: #744b22;
-  --color-gold: #c9a25e;
-  --color-cocoa: #2b1d14;
-  --color-cocoa-soft: #6b5646;
-  --color-rose: #d53863;
-  --color-hairline: rgb(43 29 20 / 0.08);
+  /* Neutral palette (see docs: taupe is never text on light surfaces) */
+  --color-paper: #f4f3ef;
+  --color-surface: #fcfbf9;
+  --color-mist: #e6e3dd;
+  --color-stone: #cfcac1;
+  --color-graphite: #2f2d2a;
+  --color-graphite-dark: #151413;
+  --color-taupe: #a69b8b;
+  --color-ink: #1a1918;
+  --color-ink-soft: #5d5a55;
+  --color-clay: #8e7b69;
+  --color-hairline: rgb(26 25 24 / 0.09);
 
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-manrope), system-ui, sans-serif;
-  --font-deva: var(--font-tiro-deva), var(--font-cormorant), serif;
-  --font-guj: var(--font-noto-guj), var(--font-cormorant), serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 
   --radius-card: 20px;
   --radius-frame: 32px;
 
-  --shadow-warm: 0 10px 30px -12px rgb(43 29 20 / 0.18);
-  --shadow-warm-lg: 0 30px 60px -20px rgb(43 29 20 / 0.25);
+  --shadow-soft: 0 1px 2px rgb(26 25 24 / 0.04), 0 12px 32px -14px rgb(26 25 24 / 0.16);
+  --shadow-soft-lg: 0 30px 60px -24px rgb(26 25 24 / 0.22);
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
@@ -70,53 +70,80 @@
   }
 
   body {
-    background: var(--color-cream);
-    color: var(--color-cocoa);
+    background: var(--color-paper);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.65;
+    font-optical-sizing: auto;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 17px;
+    }
   }
 
   ::selection {
-    background: var(--color-gold);
-    color: var(--color-cocoa);
+    background: var(--color-mist);
+    color: var(--color-ink);
   }
 
+  /* Ink ring on light surfaces; sections on dark set .on-dark to flip it */
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-ink);
     outline-offset: 3px;
     border-radius: 6px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-paper);
   }
 
   h1,
   h2,
   h3 {
     font-family: var(--font-serif);
-    letter-spacing: -0.02em;
-    line-height: 1.05;
-    font-weight: 600;
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 50;
+    letter-spacing: -0.028em;
+    line-height: 1.04;
+    font-weight: 360;
+  }
+
+  h3 {
+    font-weight: 440;
+    letter-spacing: -0.018em;
   }
 
   /* Emphasised word inside headlines (*word* in content) */
   em.accent {
     font-style: italic;
-    font-weight: 500;
+    font-weight: 300;
+    font-variation-settings: "SOFT" 100;
     color: inherit;
+  }
+
+  .tabular,
+  .lining {
+    font-variant-numeric: lining-nums;
   }
 }
 
 /* Fluid display sizes */
 @utility text-display {
-  font-size: clamp(2.5rem, 0.9rem + 6.6vw, 6.5rem);
-  line-height: 0.98;
+  font-size: clamp(2.3rem, 0.85rem + 5.9vw, 5.9rem);
+  line-height: 1;
+  font-weight: 330;
+  letter-spacing: -0.032em;
 }
 @utility text-h1 {
-  font-size: clamp(2.6rem, 1.7rem + 3.6vw, 4.75rem);
-  line-height: 1.02;
+  font-size: clamp(2.35rem, 1.55rem + 3.2vw, 4.25rem);
+  line-height: 1.04;
 }
 @utility text-h2 {
-  font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.75rem);
-  line-height: 1.05;
+  font-size: clamp(2rem, 1.45rem + 2.15vw, 3.35rem);
+  line-height: 1.06;
 }
 
 @utility container-page {
@@ -126,17 +153,17 @@
   padding-inline: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
 }
 
-/* Shimmering gold border for the recommended pricing card */
+/* Shimmering border for the recommended pricing card */
 @utility shimmer-border {
   background:
-    linear-gradient(var(--color-ivory), var(--color-ivory)) padding-box,
+    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
     conic-gradient(
         from var(--shimmer-angle),
-        var(--color-sand) 0deg,
-        var(--color-gold) 60deg,
-        var(--color-bronze) 110deg,
-        var(--color-sand) 170deg,
-        var(--color-sand) 360deg
+        var(--color-mist) 0deg,
+        var(--color-taupe) 60deg,
+        var(--color-graphite) 110deg,
+        var(--color-mist) 170deg,
+        var(--color-mist) 360deg
       )
       border-box;
   border: 1.5px solid transparent;
@@ -213,7 +240,7 @@ body {
   .prose-ew {
     font-size: 18px;
     line-height: 1.8;
-    color: var(--color-cocoa);
+    color: var(--color-ink);
   }
 
   .prose-ew > * + * {
@@ -221,7 +248,7 @@ body {
   }
 
   .prose-ew p {
-    color: rgb(43 29 20 / 0.86);
+    color: rgb(26 25 24 / 0.86);
   }
 
   /* Opening paragraph: a larger first line with a serif drop cap */
@@ -232,7 +259,7 @@ body {
     font-size: 4.4em;
     font-weight: 600;
     line-height: 0.8;
-    color: var(--color-bronze);
+    color: var(--color-graphite);
   }
 
   .prose-ew h2,
@@ -242,7 +269,7 @@ body {
     font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 1.12;
-    color: var(--color-cocoa);
+    color: var(--color-ink);
     scroll-margin-top: 7rem;
   }
 
@@ -262,10 +289,10 @@ body {
   }
 
   .prose-ew a {
-    color: var(--color-bronze);
+    color: var(--color-graphite);
     font-weight: 600;
     text-decoration: underline;
-    text-decoration-color: rgb(201 162 94 / 0.6);
+    text-decoration-color: rgb(26 25 24 / 0.3);
     text-decoration-thickness: 1.5px;
     text-underline-offset: 4px;
     transition: text-decoration-color 0.25s;
@@ -277,7 +304,7 @@ body {
 
   .prose-ew strong {
     font-weight: 700;
-    color: var(--color-cocoa);
+    color: var(--color-ink);
   }
 
   .prose-ew ul,
@@ -301,7 +328,7 @@ body {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--color-gold);
+    background: var(--color-taupe);
   }
 
   .prose-ew ol {
@@ -311,7 +338,7 @@ body {
   .prose-ew ol > li::marker {
     font-family: var(--font-serif);
     font-weight: 600;
-    color: var(--color-bronze);
+    color: var(--color-graphite);
   }
 
   .prose-ew li + li {
@@ -322,12 +349,12 @@ body {
     position: relative;
     margin: 2.2em 0;
     padding: 0.1em 0 0.1em 24px;
-    border-left: 2px solid var(--color-gold);
+    border-left: 2px solid var(--color-taupe);
     font-family: var(--font-serif);
     font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
     font-style: italic;
     line-height: 1.35;
-    color: var(--color-cocoa);
+    color: var(--color-ink);
   }
 
   .prose-ew figure {
@@ -344,20 +371,20 @@ body {
     margin-top: 0.8em;
     font-size: 14px;
     text-align: center;
-    color: var(--color-cocoa-soft);
+    color: var(--color-ink-soft);
   }
 
   .prose-ew hr {
     margin: 3em auto;
     width: 80px;
     border: 0;
-    border-top: 1px solid var(--color-gold);
+    border-top: 1px solid var(--color-taupe);
   }
 
   .prose-ew code {
     padding: 0.1em 0.35em;
     border-radius: 6px;
-    background: var(--color-sand);
+    background: var(--color-mist);
     font-size: 0.9em;
   }
 

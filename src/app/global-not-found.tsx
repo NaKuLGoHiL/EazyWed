@@ -27,18 +27,18 @@ export default function GlobalNotFound() {
               aria-hidden
               className="relative flex size-56 items-center justify-center"
             >
-              <span className="absolute inset-0 rounded-full border border-gold/40" />
-              <span className="absolute inset-8 rounded-full border border-dashed border-bronze/30" />
-              <span className="absolute left-[18%] top-[30%] size-24 rounded-full border-2 border-gold/70" />
-              <span className="absolute right-[18%] top-[30%] size-24 rounded-full border-2 border-bronze/50" />
+              <span className="absolute inset-0 rounded-full border border-taupe/40" />
+              <span className="absolute inset-8 rounded-full border border-dashed border-graphite/30" />
+              <span className="absolute left-[18%] top-[30%] size-24 rounded-full border-2 border-taupe/70" />
+              <span className="absolute right-[18%] top-[30%] size-24 rounded-full border-2 border-graphite/50" />
             </div>
-            <p className="mt-8 text-xs font-semibold uppercase tracking-[0.3em] text-bronze">
+            <p className="mt-8 text-xs font-semibold uppercase tracking-[0.3em] text-graphite">
               Page not found
             </p>
-            <h1 className="text-h1 mt-4 max-w-[16ch] text-cocoa">
+            <h1 className="text-h1 mt-4 max-w-[16ch] text-ink">
               Not every path leads to <em className="accent">the one</em>.
             </h1>
-            <p className="mt-5 max-w-md text-cocoa-soft">
+            <p className="mt-5 max-w-md text-ink-soft">
               The page you were looking for has moved or never existed.
             </p>
             <Link href="/" className={buttonClasses("primary", "lg", "mt-10")}>

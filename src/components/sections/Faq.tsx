@@ -28,14 +28,14 @@ export function FaqList({ items, defaultOpen = 0 }: { items: FaqItem[]; defaultO
               >
                 <span
                   className={`font-serif text-[22px] leading-snug transition-colors duration-300 md:text-[26px] ${
-                    isOpen ? "text-bronze" : "text-cocoa group-hover:text-bronze"
+                    isOpen ? "text-graphite" : "text-ink group-hover:text-graphite"
                   }`}
                 >
                   {item.q}
                 </span>
                 <span
                   className={`flex size-10 shrink-0 items-center justify-center rounded-full border transition-[background-color,border-color,color,transform] duration-500 ease-[var(--ease-out-quint)] ${
-                    isOpen ? "rotate-45 border-bronze bg-bronze text-ivory" : "border-hairline text-cocoa"
+                    isOpen ? "rotate-45 border-graphite bg-graphite text-surface" : "border-hairline text-ink"
                   }`}
                 >
                   <Plus className="size-4" strokeWidth={1.8} />
@@ -54,7 +54,7 @@ export function FaqList({ items, defaultOpen = 0 }: { items: FaqItem[]; defaultO
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.5, ease: EASE_OUT }}
                 >
-                  <p className="max-w-2xl pb-7 pr-14 text-[16px] leading-relaxed text-cocoa-soft">{item.a}</p>
+                  <p className="max-w-2xl pb-7 pr-14 text-[16px] leading-relaxed text-ink-soft">{item.a}</p>
                 </m.div>
               )}
             </AnimatePresence>

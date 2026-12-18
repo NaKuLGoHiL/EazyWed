@@ -10,16 +10,17 @@ export async function FinalCta() {
   return (
     <section className="container-page pt-10">
       <Reveal>
-        <div className="relative isolate overflow-hidden rounded-[var(--radius-frame)] bg-[linear-gradient(135deg,#a9743a_0%,#6e4524_45%,#2b1d14_100%)] px-6 py-20 text-center text-ivory sm:px-12 md:py-28">
+        <div className="relative isolate overflow-hidden rounded-[var(--radius-frame)] on-dark bg-[radial-gradient(120%_90%_at_50%_0%,#3a3734_0%,#211f1d_50%,#151413_100%)] px-6 py-20 text-center text-paper sm:px-12 md:py-28">
           {/* Slowly turning rings */}
           <div aria-hidden className="absolute left-1/2 top-1/2 -z-10 size-[900px] -translate-x-1/2 -translate-y-1/2">
-            <div className="size-full animate-[spin_80s_linear_infinite] rounded-full border border-ivory/10" />
-            <div className="absolute inset-[120px] animate-[spin_60s_linear_infinite_reverse] rounded-full border border-dashed border-gold/25" />
-            <div className="absolute inset-[240px] rounded-full border border-ivory/10" />
+            <div className="size-full animate-[spin_80s_linear_infinite] rounded-full border border-surface/10" />
+            <div className="absolute inset-[120px] animate-[spin_60s_linear_infinite_reverse] rounded-full border border-dashed border-taupe/25" />
+            <div className="absolute inset-[240px] rounded-full border border-surface/10" />
           </div>
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[url('/images/grain.png')] opacity-[0.07] mix-blend-overlay" />
           <SplitText as="h2" text={finalCta.title} className="text-[clamp(2.8rem,1.8rem+4vw,5.5rem)] leading-none" />
           <Reveal delay={0.15}>
-            <p className="mx-auto mt-6 max-w-md text-[17px] text-ivory/75">{finalCta.body}</p>
+            <p className="mx-auto mt-6 max-w-md text-[17px] text-paper/75">{finalCta.body}</p>
           </Reveal>
           <Reveal delay={0.25}>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-3">

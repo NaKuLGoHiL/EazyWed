@@ -6,13 +6,13 @@ import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTML
 import { ChevronDown } from "lucide-react";
 
 const shell =
-  "peer block w-full rounded-2xl border bg-ivory px-4 pb-2.5 pt-6 text-[16px] text-cocoa outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-transparent focus:border-bronze focus:shadow-[0_0_0_4px_rgb(201_162_94/0.18)]";
+  "peer block w-full rounded-2xl border bg-surface px-4 pb-2.5 pt-6 text-[16px] text-ink outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-transparent focus:border-graphite focus:shadow-[0_0_0_4px_rgb(201_162_94/0.18)]";
 
 const floatingLabel =
-  "pointer-events-none absolute left-4 top-[18px] origin-left text-[15px] text-cocoa-soft transition-all duration-300 ease-[var(--ease-out-quint)] peer-focus:top-2.5 peer-focus:text-[11px] peer-focus:font-semibold peer-focus:uppercase peer-focus:tracking-[0.14em] peer-focus:text-bronze peer-[:not(:placeholder-shown)]:top-2.5 peer-[:not(:placeholder-shown)]:text-[11px] peer-[:not(:placeholder-shown)]:font-semibold peer-[:not(:placeholder-shown)]:uppercase peer-[:not(:placeholder-shown)]:tracking-[0.14em]";
+  "pointer-events-none absolute left-4 top-[18px] origin-left text-[15px] text-ink-soft transition-all duration-300 ease-[var(--ease-out-quint)] peer-focus:top-2.5 peer-focus:text-[11px] peer-focus:font-semibold peer-focus:uppercase peer-focus:tracking-[0.14em] peer-focus:text-graphite peer-[:not(:placeholder-shown)]:top-2.5 peer-[:not(:placeholder-shown)]:text-[11px] peer-[:not(:placeholder-shown)]:font-semibold peer-[:not(:placeholder-shown)]:uppercase peer-[:not(:placeholder-shown)]:tracking-[0.14em]";
 
 const fixedLabel =
-  "pointer-events-none absolute left-4 top-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-cocoa-soft";
+  "pointer-events-none absolute left-4 top-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft";
 
 /** Wrapper that shakes once when an error appears and renders the message. */
 function FieldShell({
@@ -41,7 +41,7 @@ function FieldShell({
         {children}
       </div>
       {error && (
-        <p id={errorId} className="mt-1.5 pl-1 text-[13px] text-rose">
+        <p id={errorId} className="mt-1.5 pl-1 text-[13px] text-clay">
           {error}
         </p>
       )}
@@ -68,7 +68,7 @@ export function TextField({
         placeholder=" "
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
-        className={`${shell} ${error ? "border-rose" : "border-hairline"} ${isDate ? "min-h-[58px]" : ""}`}
+        className={`${shell} ${error ? "border-clay" : "border-hairline"} ${isDate ? "min-h-[58px]" : ""}`}
         {...props}
       />
       <label htmlFor={id} className={isDate ? fixedLabel : floatingLabel}>
@@ -96,7 +96,7 @@ export function TextArea({
         rows={4}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
-        className={`${shell} resize-none ${error ? "border-rose" : "border-hairline"}`}
+        className={`${shell} resize-none ${error ? "border-clay" : "border-hairline"}`}
         {...props}
       />
       <label htmlFor={id} className={floatingLabel}>
@@ -122,7 +122,7 @@ export function SelectField({
         id={id}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
-        className={`${shell} appearance-none pr-10 ${error ? "border-rose" : "border-hairline"}`}
+        className={`${shell} appearance-none pr-10 ${error ? "border-clay" : "border-hairline"}`}
         {...props}
       >
         <option value="">Select…</option>
@@ -135,7 +135,7 @@ export function SelectField({
       <label htmlFor={id} className={fixedLabel}>
         {label}
       </label>
-      <ChevronDown className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-cocoa-soft" />
+      <ChevronDown className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-ink-soft" />
     </FieldShell>
   );
 }
@@ -159,7 +159,7 @@ export function ChoiceGroup({
   const errorId = `f-${name}-error`;
   return (
     <fieldset aria-describedby={error ? errorId : undefined}>
-      <legend className="mb-2 pl-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-cocoa-soft">{label}</legend>
+      <legend className="mb-2 pl-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft">{label}</legend>
       <FieldShell error={error} errorId={errorId}>
         <div className="flex flex-wrap gap-2">
           {options.map((o) => (
@@ -172,7 +172,7 @@ export function ChoiceGroup({
                 defaultChecked={defaultValue === o}
                 className="peer sr-only"
               />
-              <span className="inline-flex h-11 items-center rounded-full border border-hairline bg-ivory px-5 text-sm text-cocoa transition-colors duration-300 hover:border-bronze/50 peer-checked:border-bronze peer-checked:bg-bronze peer-checked:text-ivory peer-focus-visible:ring-2 peer-focus-visible:ring-gold peer-focus-visible:ring-offset-2">
+              <span className="inline-flex h-11 items-center rounded-full border border-hairline bg-surface px-5 text-sm text-ink transition-colors duration-300 hover:border-graphite/50 peer-checked:border-graphite peer-checked:bg-graphite peer-checked:text-surface peer-focus-visible:ring-2 peer-focus-visible:ring-ink peer-focus-visible:ring-offset-2">
                 {o}
               </span>
             </label>

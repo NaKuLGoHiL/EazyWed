@@ -56,9 +56,9 @@ export function ContactForm() {
       ref={form}
       noValidate
       onSubmit={onSubmit}
-      className="space-y-5 rounded-[var(--radius-frame)] border border-hairline bg-ivory/70 p-6 shadow-[var(--shadow-warm)] backdrop-blur sm:p-10"
+      className="space-y-5 rounded-[var(--radius-frame)] border border-hairline bg-surface/70 p-6 shadow-[var(--shadow-soft)] backdrop-blur sm:p-10"
     >
-      <h2 className="font-serif text-3xl text-cocoa">Send us a message</h2>
+      <h2 className="font-serif text-3xl text-ink">Send us a message</h2>
       <div className="grid gap-4 sm:grid-cols-2">
         <TextField name="name" label="Your name" required autoComplete="name" error={errors.name} />
         <TextField
@@ -84,13 +84,13 @@ export function ContactForm() {
       <TextArea name="message" label="Your message" required maxLength={2000} error={errors.message} />
 
       {serverError && (
-        <p role="alert" className="rounded-2xl bg-rose/10 px-4 py-3 text-sm text-rose">
+        <p role="alert" className="rounded-2xl bg-clay/10 px-4 py-3 text-sm text-clay">
           {serverError}
         </p>
       )}
 
       <div className="flex items-center justify-between gap-4 pt-2">
-        <p className="text-xs text-cocoa-soft">We never share your details.</p>
+        <p className="text-xs text-ink-soft">We never share your details.</p>
         <SubmitButton state={state} label="Send message" />
       </div>
     </form>

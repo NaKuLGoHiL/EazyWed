@@ -31,9 +31,9 @@ export default async function ContactPage() {
       <section className="container-page pb-10">
         <div className="grid gap-6 lg:grid-cols-[1fr_1.25fr]">
           <Reveal className="flex flex-col gap-6">
-            <div className="rounded-[var(--radius-frame)] bg-cocoa p-8 text-ivory sm:p-10">
+            <div className="on-dark rounded-[var(--radius-frame)] bg-ink p-8 text-surface sm:p-10">
               <h2 className="font-serif text-3xl">Talk to us</h2>
-              <ul className="mt-8 divide-y divide-ivory/10">
+              <ul className="mt-8 divide-y divide-surface/10">
                 {rows.map(({ Icon, label, value, href, external }) => (
                   <li key={label} className="py-4">
                     {href ? (
@@ -42,21 +42,21 @@ export default async function ContactPage() {
                         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                         className="group flex items-center gap-4"
                       >
-                        <span className="flex size-11 items-center justify-center rounded-full bg-ivory/10 text-gold transition-colors duration-300 group-hover:bg-gold group-hover:text-cocoa">
+                        <span className="flex size-11 items-center justify-center rounded-full bg-surface/10 text-taupe transition-colors duration-300 group-hover:bg-taupe group-hover:text-ink">
                           <Icon className="size-5" strokeWidth={1.5} />
                         </span>
                         <span>
-                          <span className="block text-xs uppercase tracking-[0.2em] text-ivory/50">{label}</span>
-                          <span className="block text-[15px] transition-colors group-hover:text-gold">{value}</span>
+                          <span className="block text-xs uppercase tracking-[0.2em] text-surface/50">{label}</span>
+                          <span className="block text-[15px] transition-colors group-hover:text-taupe">{value}</span>
                         </span>
                       </a>
                     ) : (
                       <div className="flex items-center gap-4">
-                        <span className="flex size-11 items-center justify-center rounded-full bg-ivory/10 text-gold">
+                        <span className="flex size-11 items-center justify-center rounded-full bg-surface/10 text-taupe">
                           <Icon className="size-5" strokeWidth={1.5} />
                         </span>
                         <span>
-                          <span className="block text-xs uppercase tracking-[0.2em] text-ivory/50">{label}</span>
+                          <span className="block text-xs uppercase tracking-[0.2em] text-surface/50">{label}</span>
                           <span className="block text-[15px]">{value}</span>
                         </span>
                       </div>
@@ -64,11 +64,11 @@ export default async function ContactPage() {
                   </li>
                 ))}
                 <li className="flex gap-4 py-4">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ivory/10 text-gold">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-surface/10 text-taupe">
                     <MapPin className="size-5" strokeWidth={1.5} />
                   </span>
                   <span>
-                    <span className="block text-xs uppercase tracking-[0.2em] text-ivory/50">Visit</span>
+                    <span className="block text-xs uppercase tracking-[0.2em] text-surface/50">Visit</span>
                     <address className="not-italic text-[15px] leading-relaxed">
                       {contact.address.map((l) => (
                         <span key={l} className="block">
@@ -80,7 +80,7 @@ export default async function ContactPage() {
                 </li>
               </ul>
             </div>
-            <div className="relative min-h-[280px] flex-1 overflow-hidden rounded-[var(--radius-frame)] border border-hairline bg-sand">
+            <div className="relative min-h-[280px] flex-1 overflow-hidden rounded-[var(--radius-frame)] border border-hairline bg-mist">
               <iframe
                 title="EazyWed office on Google Maps"
                 src={mapSrc}

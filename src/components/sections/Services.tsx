@@ -26,7 +26,7 @@ export async function Services() {
         {services.map((s) => (
           <RevealItem as="li" key={s.slug}>
             <Tilt className="h-full">
-              <article className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-ivory transition-shadow duration-500 hover:shadow-[var(--shadow-warm-lg)]">
+              <article className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-surface transition-shadow duration-500 hover:shadow-[var(--shadow-soft-lg)]">
                 <ViewTransition name={`service-art-${s.slug}`} share="morph" default="none">
                   <div className="relative overflow-hidden">
                     <ServiceArt
@@ -36,22 +36,22 @@ export async function Services() {
                   </div>
                 </ViewTransition>
                 {s.recommended && (
-                  <span className="absolute left-4 top-4 rounded-full bg-cocoa px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+                  <span className="absolute left-4 top-4 rounded-full bg-ink px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-taupe">
                     Most chosen
                   </span>
                 )}
 
                 <div className="flex flex-1 flex-col p-7">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">{s.tagline}</p>
-                  <h3 className="mt-3 font-serif text-[30px] leading-[1.05] text-cocoa">{s.title}</h3>
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-graphite">{s.tagline}</p>
+                  <h3 className="mt-3 font-serif text-[30px] leading-[1.05] text-ink">{s.title}</h3>
                   <p className="mt-4 flex items-baseline gap-2">
-                    <span className="font-serif text-4xl font-semibold text-cocoa">{s.price}</span>
-                    <span className="text-sm text-cocoa-soft">{s.priceUnit}</span>
+                    <span className="font-serif text-4xl font-normal tracking-[-0.03em] text-ink lining">{s.price}</span>
+                    <span className="text-sm text-ink-soft">{s.priceUnit}</span>
                   </p>
-                  <ul className="mt-6 flex-1 space-y-3 border-t border-hairline pt-6 text-[15px] text-cocoa-soft">
+                  <ul className="mt-6 flex-1 space-y-3 border-t border-hairline pt-6 text-[15px] text-ink-soft">
                     {s.features.slice(0, 4).map((f) => (
                       <li key={f} className="flex gap-3">
-                        <Check className="mt-0.5 size-4 shrink-0 text-bronze" strokeWidth={2} />
+                        <Check className="mt-0.5 size-4 shrink-0 text-graphite" strokeWidth={2} />
                         {f}
                       </li>
                     ))}
@@ -62,7 +62,7 @@ export async function Services() {
                     </Button>
                     <Link
                       href={`/pricing#${s.slug}`}
-                      className="group/link inline-flex items-center gap-1.5 text-sm font-semibold text-cocoa"
+                      className="group/link inline-flex items-center gap-1.5 text-sm font-semibold text-ink"
                     >
                       View details
                       <ArrowRight className="size-4 transition-transform duration-500 group-hover/link:translate-x-1" />

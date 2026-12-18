@@ -21,7 +21,7 @@ export function LegalContent({ page }: { page: LegalPage }) {
             </div>
           </aside>
           <Reveal>
-            <article className="max-w-[68ch] space-y-5 text-[17px] leading-[1.75] text-cocoa-soft">
+            <article className="max-w-[68ch] space-y-5 text-[17px] leading-[1.75] text-ink-soft">
               {page.blocks.map((block, i) => {
                 switch (block.type) {
                   case "h":
@@ -30,14 +30,14 @@ export function LegalContent({ page }: { page: LegalPage }) {
                       <h2
                         key={i}
                         id={slugify(block.text)}
-                        className="scroll-mt-32 pt-8 font-serif text-[32px] leading-tight text-cocoa first:pt-0"
+                        className="scroll-mt-32 pt-8 font-serif text-[32px] leading-tight text-ink first:pt-0"
                       >
                         {block.text}
                       </h2>
                     );
                   case "sub":
                     return (
-                      <h3 key={i} className="pt-2 font-sans text-[15px] font-semibold text-cocoa">
+                      <h3 key={i} className="pt-2 font-sans text-[15px] font-semibold text-ink">
                         {block.text}
                       </h3>
                     );
@@ -48,7 +48,7 @@ export function LegalContent({ page }: { page: LegalPage }) {
                       <ul key={i} className="space-y-2 pl-1">
                         {block.items.map((item) => (
                           <li key={item} className="flex gap-3">
-                            <span aria-hidden className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-gold" />
+                            <span aria-hidden className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-taupe" />
                             <span>{item}</span>
                           </li>
                         ))}

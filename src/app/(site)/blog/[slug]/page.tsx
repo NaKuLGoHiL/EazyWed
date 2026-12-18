@@ -78,7 +78,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             <Reveal y={10}>
               <Link
                 href="/blog"
-                className="group inline-flex items-center gap-2 text-sm font-medium text-cocoa-soft transition-colors hover:text-bronze"
+                className="group inline-flex items-center gap-2 text-sm font-medium text-ink-soft transition-colors hover:text-graphite"
               >
                 <ArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-1" />
                 All articles
@@ -87,27 +87,27 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             <Reveal delay={0.05}>
               <div className="mt-8 flex flex-wrap items-center gap-2">
                 {post.categories.map((c) => (
-                  <span key={c.slug} className="rounded-full bg-sand/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-bronze">
+                  <span key={c.slug} className="rounded-full bg-mist/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-graphite">
                     {c.title}
                   </span>
                 ))}
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <h1 className="mt-6 font-serif text-[clamp(2.5rem,1.6rem+3.6vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.01em] text-cocoa">
+              <h1 className="mt-6 font-serif text-[clamp(2.3rem,1.5rem+3.2vw,4.25rem)] font-normal leading-[1.04] tracking-[-0.035em] text-ink">
                 {post.title}
               </h1>
             </Reveal>
             <Reveal delay={0.18}>
-              <p className="mt-6 max-w-2xl text-[19px] leading-relaxed text-cocoa-soft">{post.excerpt}</p>
-              <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-cocoa-soft">
-                <span className="flex size-10 items-center justify-center rounded-full bg-cocoa font-serif text-lg italic text-gold">
+              <p className="mt-6 max-w-2xl text-[19px] leading-relaxed text-ink-soft">{post.excerpt}</p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-soft">
+                <span className="flex size-10 items-center justify-center rounded-full bg-ink font-serif text-lg italic text-taupe">
                   {post.author.charAt(0)}
                 </span>
-                <span className="font-semibold text-cocoa">{post.author}</span>
-                <span aria-hidden className="size-1 rounded-full bg-gold" />
+                <span className="font-semibold text-ink">{post.author}</span>
+                <span aria-hidden className="size-1 rounded-full bg-taupe" />
                 <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
-                <span aria-hidden className="size-1 rounded-full bg-gold" />
+                <span aria-hidden className="size-1 rounded-full bg-taupe" />
                 <span>{post.readingMinutes} min read</span>
               </div>
             </Reveal>
@@ -116,7 +116,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
 
         <div className="container-page mt-12 md:mt-16">
           <ViewTransition name={`post-cover-${post.slug}`} share="morph" default="none">
-            <div className="relative mx-auto aspect-[16/9] max-w-[1120px] overflow-hidden rounded-[var(--radius-frame)] bg-sand">
+            <div className="relative mx-auto aspect-[16/9] max-w-[1120px] overflow-hidden rounded-[var(--radius-frame)] bg-mist">
               {post.cover ? (
                 <Image src={post.cover.url} alt={post.cover.alt} fill priority sizes="(min-width: 1180px) 1120px, 100vw" className="object-cover" />
               ) : (
@@ -139,7 +139,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
       {related.length > 0 && (
         <section className="container-page mt-28">
           <Reveal>
-            <h2 className="font-serif text-[clamp(2rem,1.5rem+2vw,3rem)] text-cocoa">Keep reading</h2>
+            <h2 className="font-serif text-[clamp(2rem,1.5rem+2vw,3rem)] text-ink">Keep reading</h2>
           </Reveal>
           <RevealGroup as="ul" className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" stagger={0.1}>
             {related.map((p) => (

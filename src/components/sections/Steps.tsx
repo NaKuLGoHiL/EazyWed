@@ -14,21 +14,21 @@ export function Steps() {
   const n = steps.items.length;
 
   return (
-    <section className="bg-cocoa py-28 text-ivory md:py-36">
+    <section className="on-dark bg-ink py-28 text-paper md:py-36">
       <div className="container-page">
         <SectionHeading eyebrow={steps.eyebrow} title={steps.title} tone="light" align="center" />
 
         <div ref={ref} className="relative mt-20">
           {/* Progress track: horizontal on desktop, vertical on mobile */}
-          <div aria-hidden className="absolute left-[27px] top-0 h-full w-px bg-ivory/15 md:hidden">
+          <div aria-hidden className="absolute left-[27px] top-0 h-full w-px bg-surface/15 md:hidden">
             <m.div
-              className="h-full w-full origin-top bg-gradient-to-b from-gold to-bronze"
+              className="h-full w-full origin-top bg-gradient-to-b from-paper/80 to-taupe"
               style={reduced ? undefined : { scaleY: progress }}
             />
           </div>
-          <div aria-hidden className="absolute inset-x-0 top-[27px] hidden h-px bg-ivory/15 md:block">
+          <div aria-hidden className="absolute inset-x-0 top-[27px] hidden h-px bg-surface/15 md:block">
             <m.div
-              className="h-full w-full origin-left bg-gradient-to-r from-gold to-bronze"
+              className="h-full w-full origin-left bg-gradient-to-r from-paper/80 to-taupe"
               style={reduced ? undefined : { scaleX: progress }}
             />
           </div>
@@ -39,7 +39,7 @@ export function Steps() {
                 <StepDot index={i} total={n} progress={progress} reduced={Boolean(reduced)} />
                 <Reveal delay={i * 0.08}>
                   <h3 className="font-serif text-[32px] leading-none">{step.title}</h3>
-                  <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-ivory/65">{step.body}</p>
+                  <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-surface/65">{step.body}</p>
                 </Reveal>
               </li>
             ))}
@@ -64,13 +64,13 @@ function StepDot({
   const at = total === 1 ? 0 : index / (total - 1);
   const fill = useTransform(progress, [Math.max(0, at - 0.12), at + 0.02], [0, 1]);
   return (
-    <span className="relative z-10 flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-ivory/25 bg-cocoa font-serif text-xl">
+    <span className="relative z-10 flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-surface/25 bg-ink font-serif text-xl">
       <m.span
         aria-hidden
-        className="absolute inset-0 rounded-full bg-bronze"
+        className="absolute inset-0 rounded-full bg-paper"
         style={reduced ? { scale: 1 } : { scale: fill }}
       />
-      <span className="relative">0{index + 1}</span>
+      <span className="relative mix-blend-difference">0{index + 1}</span>
     </span>
   );
 }

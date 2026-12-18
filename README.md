@@ -2,17 +2,17 @@
 
 The website for **EazyWed Matrimonial Haven**, a matchmaking service in Mumbai. It is being rebuilt from scratch in Next.js to replace the current Wix site at www.eazywed.com.
 
-## Status: phase 2, the admin panel (branch `feat/admin-payload`)
+## Status: website, admin panel, blog and CRM on `main`
 
 Phase 1 (the UI revamp) is on `main`. Phase 2 adds an admin panel at **`/admin`**, built with [Payload CMS](https://payloadcms.com) inside the same Next.js app. See [Admin panel](#admin-panel) below.
 
 ### Phase 1: the UI revamp
 
-The site has been redesigned from scratch in a warm, editorial style.
+The site has been redesigned from scratch in a quiet, editorial style: a neutral palette (paper, stone and graphite tones with near-black ink), Fraunces for headings and DM Sans for text. The site is English only. Design tokens live in `src/app/globals.css` (`@theme`); the admin panel uses the same palette and fonts.
 
 - **Pages:** Home, Pricing, Contact, Register (a 4-step form), Privacy, Refund, Terms and a custom 404.
 - **Motion:**
-  - the hero animates in on load (the frame opens, the photo zooms slowly, the headline reveals line by line and a gold underline draws in)
+  - the hero animates in on load (the frame opens, the photo zooms slowly, the headline reveals line by line and a fine underline draws in)
   - smooth scrolling with Lenis, sections that reveal as you scroll, parallax, a founder photo whose arch frame opens as you scroll, and a progress line that fills through the steps
   - buttons that pull towards the cursor, cards that tilt, numbers that count up, an accordion that opens smoothly, and a submit button that turns into a spinner and then a check mark, followed by a burst of petals
   - page transitions using React `<ViewTransition>`
@@ -30,7 +30,7 @@ The site has been redesigned from scratch in a warm, editorial style.
 - Next.js 16 (App Router, Cache Components), React 19, TypeScript
 - Tailwind CSS 4. Design tokens are in `src/app/globals.css` (`@theme`).
 - `motion` (Framer Motion), `lenis` (smooth scroll), `lucide-react` (icons)
-- Fonts via `next/font`: Cormorant Garamond, Manrope, Tiro Devanagari Hindi and Noto Serif Gujarati
+- Fonts via `next/font`: Fraunces (variable, with the optical-size and "soft" axes) and DM Sans
 - Payload CMS 3 (admin panel), with SQLite for local development
 
 ## Project layout
@@ -48,7 +48,7 @@ src/
   components/motion/   Reveal, SplitText, CountUp, Magnetic, Parallax, Tilt, ScrollProgress
   components/sections/ Hero, MatchFinder, Stats, Intro, Founder, Services, Steps, …
   components/forms/    fields, Listbox, RegisterForm, ContactForm, SubmitButton, PetalBurst
-  components/layout/   Navbar, MobileMenu, LanguageChip, Footer, WhatsAppFab
+  components/layout/   Navbar, MobileMenu, Footer, WhatsAppFab
   components/blog/     PostCard, BlogIndex (topic filter), PostBody (rich text), ShareBar, CoverArt
   content/             copy that is not in the admin yet, legal text, and the seed for the admin
   lib/                 cms.ts (cached CMS reads), leads.ts (save form leads), motion, text, validation

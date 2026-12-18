@@ -18,11 +18,11 @@ export function ShareBar({ title, url }: { title: string; url: string }) {
   }
 
   const btn =
-    "inline-flex h-11 items-center gap-2 rounded-full border border-hairline bg-ivory/70 px-5 text-sm font-medium text-cocoa transition-colors duration-300 hover:border-bronze hover:text-bronze";
+    "inline-flex h-11 items-center gap-2 rounded-full border border-hairline bg-surface/70 px-5 text-sm font-medium text-ink transition-colors duration-300 hover:border-graphite hover:text-graphite";
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="mr-1 text-xs font-semibold uppercase tracking-[0.18em] text-cocoa-soft">Share</span>
+      <span className="mr-1 text-xs font-semibold uppercase tracking-[0.18em] text-ink-soft">Share</span>
       <a
         className={btn}
         href={`https://wa.me/?text=${encodeURIComponent(`${title} — ${url}`)}`}
@@ -32,7 +32,7 @@ export function ShareBar({ title, url }: { title: string; url: string }) {
         <MessageCircle className="size-4" strokeWidth={1.6} /> WhatsApp
       </a>
       <button type="button" className={btn} onClick={copy} aria-live="polite">
-        {copied ? <Check className="size-4 text-bronze" /> : <Link2 className="size-4" strokeWidth={1.6} />}
+        {copied ? <Check className="size-4 text-graphite" /> : <Link2 className="size-4" strokeWidth={1.6} />}
         {copied ? "Link copied" : "Copy link"}
       </button>
     </div>

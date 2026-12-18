@@ -15,21 +15,21 @@ export default async function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "linear-gradient(135deg, #f6efe6 0%, #eadfcf 100%)",
-          color: "#2b1d14",
+          background: "linear-gradient(135deg, #f4f3ef 0%, #e6e3dd 100%)",
+          color: "#1a1918",
           fontFamily: "Georgia, serif",
         }}
       >
         <div style={{ display: "flex", fontSize: 40 }}>
-          Eazy<span style={{ color: "#a9743a", fontStyle: "italic" }}>Wed</span>
+          Eazy<span style={{ color: "#5d5a55", fontStyle: "italic" }}>Wed</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 96, lineHeight: 1, letterSpacing: -2 }}>Not just a match,</div>
-          <div style={{ fontSize: 96, lineHeight: 1.05, letterSpacing: -2, fontStyle: "italic", color: "#a9743a" }}>
+          <div style={{ fontSize: 96, lineHeight: 1.05, letterSpacing: -2, fontStyle: "italic", color: "#5d5a55" }}>
             the right one.
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 26, color: "#6b5646" }}>
+        <div style={{ display: "flex", fontSize: 26, color: "#5d5a55" }}>
           Founder-led matchmaking in Mumbai · since 2015
         </div>
       </div>

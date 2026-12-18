@@ -1,30 +1,19 @@
-import { Cormorant_Garamond, Manrope, Noto_Serif_Gujarati, Tiro_Devanagari_Hindi } from "next/font/google";
+import { DM_Sans, Fraunces } from "next/font/google";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+/** Display + headings: variable Fraunces with the optical-size and "soft" axes. */
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
+  axes: ["opsz", "SOFT"],
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+/** Body + UI. */
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
-});
-
-const tiroDeva = Tiro_Devanagari_Hindi({
-  variable: "--font-tiro-deva",
-  subsets: ["devanagari"],
-  weight: "400",
-  preload: false,
-});
-
-const notoGuj = Noto_Serif_Gujarati({
-  variable: "--font-noto-guj",
-  subsets: ["gujarati"],
-  weight: ["400", "500"],
-  preload: false,
+  axes: ["opsz"],
 });
 
 /** Font CSS variables for the public site's <html> element. */
-export const fontVariables = `${cormorant.variable} ${manrope.variable} ${tiroDeva.variable} ${notoGuj.variable}`;
+export const fontVariables = `${fraunces.variable} ${dmSans.variable}`;

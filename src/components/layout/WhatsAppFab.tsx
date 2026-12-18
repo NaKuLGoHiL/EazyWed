@@ -39,7 +39,7 @@ export function WhatsAppFab() {
           <span aria-hidden className="absolute inset-0 animate-pulse-ring rounded-full bg-[#25d366]" />
           <WhatsAppIcon className="relative size-7" />
           <m.span
-            className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-full bg-cocoa px-3 py-1.5 text-xs font-medium text-ivory opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:block"
+            className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-full bg-ink px-3 py-1.5 text-xs font-medium text-surface opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:block"
             transition={{ ease: EASE_OUT }}
           >
             Chat with us

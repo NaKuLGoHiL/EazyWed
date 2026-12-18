@@ -105,19 +105,19 @@ export function Listbox({
         aria-labelledby={`${id}-label ${id}-value`}
         onClick={() => (open ? setOpen(false) : openList())}
         onKeyDown={onButtonKey}
-        className="group flex h-full w-full items-center gap-3 rounded-full px-5 text-left transition-colors hover:bg-cream/70"
+        className="group flex h-full w-full items-center gap-3 rounded-full px-5 text-left transition-colors hover:bg-paper/70"
       >
-        {icon && <span className="text-bronze">{icon}</span>}
+        {icon && <span className="text-graphite">{icon}</span>}
         <span className="min-w-0 flex-1">
-          <span id={`${id}-label`} className="block truncate whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.16em] text-cocoa-soft">
+          <span id={`${id}-label`} className="block truncate whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-soft">
             {label}
           </span>
-          <span id={`${id}-value`} className={`block truncate text-[15px] ${value ? "text-cocoa" : "text-cocoa-soft/70"}`}>
+          <span id={`${id}-value`} className={`block truncate text-[15px] ${value ? "text-ink" : "text-ink-soft/70"}`}>
             {value || placeholder}
           </span>
         </span>
         <ChevronDown
-          className={`size-4 text-cocoa-soft transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          className={`size-4 text-ink-soft transition-transform duration-300 ${open ? "rotate-180" : ""}`}
           strokeWidth={1.8}
         />
       </button>
@@ -131,7 +131,7 @@ export function Listbox({
             aria-labelledby={`${id}-label`}
             aria-activedescendant={`${id}-opt-${active}`}
             onKeyDown={onListKey}
-            className={`absolute left-2 right-2 z-30 min-w-[200px] rounded-2xl border border-hairline bg-ivory p-1.5 shadow-[var(--shadow-warm-lg)] outline-none ${
+            className={`absolute left-2 right-2 z-30 min-w-[200px] rounded-2xl border border-hairline bg-surface p-1.5 shadow-[var(--shadow-soft-lg)] outline-none ${
               placement === "up" ? "bottom-full mb-3 origin-bottom" : "top-full mt-3 origin-top"
             }`}
             initial={{ opacity: 0, scale: 0.94, y: placement === "up" ? 8 : -8 }}
@@ -148,11 +148,11 @@ export function Listbox({
                 onPointerEnter={() => setActive(i)}
                 onClick={() => choose(i)}
                 className={`flex cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-[15px] transition-colors ${
-                  i === active ? "bg-cream text-cocoa" : "text-cocoa-soft"
+                  i === active ? "bg-paper text-ink" : "text-ink-soft"
                 }`}
               >
                 {opt}
-                {opt === value && <Check className="size-4 text-bronze" />}
+                {opt === value && <Check className="size-4 text-graphite" />}
               </li>
             ))}
           </m.ul>

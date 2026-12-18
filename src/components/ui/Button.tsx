@@ -6,17 +6,19 @@ type Variant = "primary" | "outline" | "light" | "outline-light" | "dark";
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-bronze text-ivory shadow-[0_8px_20px_-8px_rgb(169_116_58/0.7)] hover:bg-bronze-dark",
-  outline: "border border-cocoa/15 bg-ivory/40 text-cocoa hover:border-bronze hover:text-bronze",
-  light: "bg-ivory text-cocoa hover:bg-cream",
-  "outline-light": "border border-ivory/30 text-ivory hover:border-ivory hover:bg-ivory/10",
-  dark: "bg-cocoa text-ivory hover:bg-cocoa/90",
+  primary:
+    "bg-graphite text-paper shadow-[0_10px_24px_-12px_rgb(26_25_24/0.55)] hover:-translate-y-px hover:bg-graphite-dark hover:shadow-[0_14px_28px_-12px_rgb(26_25_24/0.6)]",
+  outline: "border border-ink/15 bg-surface/50 text-ink hover:-translate-y-px hover:border-ink/40 hover:bg-surface",
+  /** For dark sections: paper fill, ink text */
+  light: "bg-paper text-ink hover:-translate-y-px hover:bg-surface",
+  "outline-light": "border border-paper/30 text-paper hover:-translate-y-px hover:border-paper/70 hover:bg-paper/10",
+  dark: "bg-ink text-paper hover:-translate-y-px hover:bg-ink/90",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-10 px-5 text-[13px]",
-  md: "h-12 px-6 text-sm",
-  lg: "h-14 px-8 text-[15px]",
+  sm: "h-11 px-5 text-[13.5px]",
+  md: "h-12 px-6 text-[14.5px]",
+  lg: "h-14 px-8 text-[15.5px]",
 };
 
 /** The label rolls up and is replaced by a copy on hover. */
@@ -37,7 +39,7 @@ export function RollingLabel({ children }: { children: ReactNode }) {
 }
 
 export function buttonClasses(variant: Variant = "primary", size: Size = "md", extra = "") {
-  return `group inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-wide whitespace-nowrap transition-[background-color,border-color,color,transform] duration-300 active:scale-[0.97] ${variants[variant]} ${sizes[size]} ${extra}`;
+  return `group inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-[0.01em] whitespace-nowrap transition-[background-color,border-color,color,transform] duration-300 active:scale-[0.97] ${variants[variant]} ${sizes[size]} ${extra}`;
 }
 
 export function Button({

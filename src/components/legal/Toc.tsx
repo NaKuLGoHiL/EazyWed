@@ -24,7 +24,7 @@ export function Toc({ headings }: { headings: { id: string; text: string }[] }) 
 
   return (
     <nav aria-label="On this page">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">On this page</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-graphite">On this page</p>
       <ul className="mt-5 space-y-1 border-l border-hairline">
         {headings.map((h) => {
           const isActive = h.id === active;
@@ -33,7 +33,7 @@ export function Toc({ headings }: { headings: { id: string; text: string }[] }) 
               {isActive && (
                 <m.span
                   layoutId="toc-indicator"
-                  className="absolute -left-px top-0 h-full w-0.5 bg-bronze"
+                  className="absolute -left-px top-0 h-full w-0.5 bg-graphite"
                   transition={{ type: "spring", stiffness: 380, damping: 34 }}
                 />
               )}
@@ -41,7 +41,7 @@ export function Toc({ headings }: { headings: { id: string; text: string }[] }) 
                 href={`#${h.id}`}
                 aria-current={isActive ? "location" : undefined}
                 className={`block py-1.5 pl-4 text-sm transition-colors duration-300 ${
-                  isActive ? "text-cocoa" : "text-cocoa-soft hover:text-cocoa"
+                  isActive ? "text-ink" : "text-ink-soft hover:text-ink"
                 }`}
               >
                 {h.text}

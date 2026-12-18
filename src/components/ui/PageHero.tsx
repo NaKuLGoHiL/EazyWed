@@ -9,16 +9,16 @@ export function PageHero({ eyebrow, title, body }: { eyebrow: string; title: str
       <div className="relative">
         <div
           aria-hidden
-          className="absolute -right-20 -top-24 -z-10 hidden size-[420px] rounded-full border border-gold/25 md:block"
+          className="absolute -right-20 -top-24 -z-10 hidden size-[420px] rounded-full border border-taupe/25 md:block"
         />
-        <div aria-hidden className="absolute -right-4 -top-8 -z-10 hidden size-[260px] rounded-full border border-gold/20 md:block" />
+        <div aria-hidden className="absolute -right-4 -top-8 -z-10 hidden size-[260px] rounded-full border border-taupe/20 md:block" />
         <Reveal y={10}>
           <Eyebrow>{eyebrow}</Eyebrow>
         </Reveal>
-        <SplitText as="h1" lines={[title]} trigger="mount" delay={0.1} underline className="text-h1 mt-6 max-w-[18ch] text-cocoa" />
+        <SplitText as="h1" lines={[title]} trigger="mount" delay={0.1} underline className="text-h1 mt-6 max-w-[18ch] text-ink" />
         {body && (
           <Reveal delay={0.25}>
-            <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-cocoa-soft">{body}</p>
+            <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-ink-soft">{body}</p>
           </Reveal>
         )}
       </div>

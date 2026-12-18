@@ -33,8 +33,8 @@ export function Stats({ stats }: { stats: Stat[] }) {
 function StatCard({ stat, inverted }: { stat: Stat; inverted: boolean }) {
   const Icon = icons[stat.icon];
   const base = inverted
-    ? "bg-cocoa text-ivory border-cocoa"
-    : "bg-ivory text-cocoa border-hairline hover:shadow-[var(--shadow-warm)]";
+    ? "on-dark bg-ink text-surface border-ink"
+    : "bg-surface text-ink border-hairline hover:shadow-[var(--shadow-soft)]";
 
   return (
     <div
@@ -43,7 +43,7 @@ function StatCard({ stat, inverted }: { stat: Stat; inverted: boolean }) {
       <div className="flex items-start justify-between">
         <span
           className={`flex size-11 items-center justify-center rounded-xl ${
-            inverted ? "bg-ivory/10 text-gold" : "bg-sand/70 text-bronze"
+            inverted ? "bg-surface/10 text-taupe" : "bg-mist/70 text-graphite"
           }`}
         >
           <Icon className="size-5" strokeWidth={1.5} />
@@ -52,15 +52,15 @@ function StatCard({ stat, inverted }: { stat: Stat; inverted: boolean }) {
           <Link
             href={stat.href}
             aria-label={`${stat.label}: book now`}
-            className="flex size-11 items-center justify-center rounded-full border border-ivory/25 text-ivory transition-[background-color,color,transform] duration-500 hover:rotate-45 hover:bg-gold hover:text-cocoa"
+            className="flex size-11 items-center justify-center rounded-full border border-surface/25 text-surface transition-[background-color,color,transform] duration-500 hover:rotate-45 hover:bg-taupe hover:text-ink"
           >
             <ArrowUpRight className="size-5" strokeWidth={1.6} />
           </Link>
         )}
       </div>
       <div className="mt-5">
-        <p className={`text-[13px] ${inverted ? "text-ivory/60" : "text-cocoa-soft"}`}>{stat.label}</p>
-        <p className="mt-1 font-serif text-[34px] font-semibold leading-none tracking-[-0.02em]">
+        <p className={`text-[13px] ${inverted ? "text-surface/60" : "text-ink-soft"}`}>{stat.label}</p>
+        <p className="mt-2 font-serif text-[clamp(2.25rem,1.6rem+1.6vw,2.9rem)] font-light leading-none tracking-[-0.035em] lining">
           {stat.countTo !== undefined ? <CountUp to={stat.countTo} suffix={stat.suffix} /> : stat.value}
         </p>
       </div>

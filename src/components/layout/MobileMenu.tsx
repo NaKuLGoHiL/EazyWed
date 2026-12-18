@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useLenis } from "lenis/react";
 import { useEffect, useRef } from "react";
 import { ArrowUpRight, MessageCircle, X } from "lucide-react";
-import { languages, nav } from "@/content/site";
+import { nav } from "@/content/site";
 
 import { EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
 import { Wordmark } from "@/components/ui/Wordmark";
@@ -54,7 +54,7 @@ export function MobileMenu({ pathname, onClose }: { pathname: string; onClose: (
       role="dialog"
       aria-modal="true"
       aria-label="Menu"
-      className="fixed inset-0 z-[70] flex flex-col bg-cocoa text-ivory"
+      className="on-dark fixed inset-0 z-[70] flex flex-col bg-ink text-surface"
       initial={{ clipPath: "inset(0% 0% 100% 0% round 0 0 40px 40px)" }}
       animate={{ clipPath: "inset(0% 0% 0% 0% round 0 0 0px 0px)" }}
       exit={{ clipPath: "inset(0% 0% 100% 0% round 0 0 40px 40px)" }}
@@ -68,7 +68,7 @@ export function MobileMenu({ pathname, onClose }: { pathname: string; onClose: (
           type="button"
           onClick={onClose}
           aria-label="Close menu"
-          className="flex size-11 items-center justify-center rounded-full border border-ivory/20 transition-colors hover:bg-ivory/10"
+          className="flex size-11 items-center justify-center rounded-full border border-surface/20 transition-colors hover:bg-surface/10"
         >
           <X className="size-5" strokeWidth={1.6} />
         </button>
@@ -79,7 +79,7 @@ export function MobileMenu({ pathname, onClose }: { pathname: string; onClose: (
           {nav.map((item, i) => {
             const active = item.href === pathname;
             return (
-              <li key={item.label} className="overflow-hidden border-b border-ivory/10">
+              <li key={item.label} className="overflow-hidden border-b border-surface/10">
                 <m.div
                   initial={{ y: "100%", opacity: 0 }}
                   animate={{ y: "0%", opacity: 1 }}
@@ -92,9 +92,9 @@ export function MobileMenu({ pathname, onClose }: { pathname: string; onClose: (
                     aria-current={active ? "page" : undefined}
                     className="group flex items-center justify-between py-4 font-serif text-[40px] leading-none"
                   >
-                    <span className={active ? "italic text-gold" : ""}>{item.label}</span>
+                    <span className={active ? "italic text-taupe" : ""}>{item.label}</span>
                     <ArrowUpRight
-                      className="size-6 text-ivory/40 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-gold"
+                      className="size-6 text-surface/40 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-taupe"
                       strokeWidth={1.4}
                     />
                   </Link>
@@ -103,14 +103,6 @@ export function MobileMenu({ pathname, onClose }: { pathname: string; onClose: (
             );
           })}
         </ul>
-        <m.p
-          className="mt-6 text-xs tracking-wide text-ivory/50"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
-        >
-          {languages.map((l) => l.label).join(" · ")} — more languages coming soon
-        </m.p>
       </nav>
 
       <m.div

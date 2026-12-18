@@ -25,22 +25,22 @@ export function SuccessPanel({ title, body }: { title: string; body: string }) {
     <m.div
       ref={ref}
       role="status"
-      className="relative overflow-hidden rounded-[var(--radius-frame)] border border-hairline bg-ivory px-8 py-16 text-center shadow-[var(--shadow-warm)]"
+      className="relative overflow-hidden rounded-[var(--radius-frame)] border border-hairline bg-surface px-8 py-16 text-center shadow-[var(--shadow-soft)]"
       initial={{ opacity: 0, scale: 0.97 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.6, ease: EASE_OUT }}
     >
       <PetalBurst />
       <m.span
-        className="mx-auto flex size-16 items-center justify-center rounded-full bg-bronze text-ivory"
+        className="mx-auto flex size-16 items-center justify-center rounded-full bg-graphite text-surface"
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         transition={{ type: "spring", stiffness: 300, damping: 16, delay: 0.1 }}
       >
         <Check className="size-7" strokeWidth={2.2} />
       </m.span>
-      <h2 className="mt-6 font-serif text-4xl text-cocoa">{title}</h2>
-      <p className="mx-auto mt-3 max-w-md text-cocoa-soft">{body}</p>
+      <h2 className="mt-6 font-serif text-4xl text-ink">{title}</h2>
+      <p className="mx-auto mt-3 max-w-md text-ink-soft">{body}</p>
       <a
         href={contact.whatsappMessageHref}
         target="_blank"

@@ -5,7 +5,7 @@ export function Eyebrow({ children, tone = "dark" }: { children: React.ReactNode
   return (
     <p
       className={`inline-flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.28em] ${
-        tone === "dark" ? "text-bronze" : "text-gold"
+        tone === "dark" ? "text-graphite" : "text-taupe"
       }`}
     >
       <span aria-hidden className="h-px w-8 bg-current opacity-60" />
@@ -44,13 +44,13 @@ export function SectionHeading({
         text={title}
         trigger={as === "h1" ? "mount" : "inView"}
         delay={as === "h1" ? 0.15 : 0}
-        className={`${as === "h1" ? "text-h1" : "text-h2"} mt-5 ${tone === "light" ? "text-ivory" : "text-cocoa"}`}
+        className={`${as === "h1" ? "text-h1" : "text-h2"} mt-5 ${tone === "light" ? "text-surface" : "text-ink"}`}
       />
       {body && (
         <Reveal delay={0.15}>
           <p
             className={`mt-6 text-[17px] leading-relaxed ${centered ? "mx-auto" : ""} max-w-xl ${
-              tone === "light" ? "text-ivory/75" : "text-cocoa-soft"
+              tone === "light" ? "text-surface/75" : "text-ink-soft"
             }`}
           >
             {body}

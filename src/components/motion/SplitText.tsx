@@ -125,7 +125,7 @@ function Accent({ text, underline, delay }: { text: string; underline: boolean; 
       {text}
       {underline && (
         <svg
-          className="pointer-events-none absolute -bottom-[0.08em] left-0 h-[0.18em] w-full overflow-visible text-gold"
+          className="pointer-events-none absolute -bottom-[0.08em] left-0 h-[0.18em] w-full overflow-visible text-current opacity-35"
           viewBox="0 0 100 10"
           preserveAspectRatio="none"
           aria-hidden

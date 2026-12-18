@@ -43,7 +43,7 @@ export default async function HomePage() {
           <div className="lg:sticky lg:top-32 lg:self-start">
             <SectionHeading eyebrow="FAQ" title="Questions, *answered*" />
             <Reveal delay={0.15}>
-              <p className="mt-6 max-w-sm text-[16px] text-cocoa-soft">
+              <p className="mt-6 max-w-sm text-[16px] text-ink-soft">
                 Can’t find what you’re looking for? We’re a message away.
               </p>
               <div className="mt-8">

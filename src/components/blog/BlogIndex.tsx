@@ -33,13 +33,13 @@ export function BlogIndex({ posts, categories }: { posts: Post[]; categories: Bl
                 aria-pressed={selected}
                 onClick={() => setActive(c.slug)}
                 className={`relative h-10 rounded-full px-5 text-sm font-medium transition-colors duration-300 ${
-                  selected ? "text-ivory" : "text-cocoa-soft hover:text-cocoa"
+                  selected ? "text-surface" : "text-ink-soft hover:text-ink"
                 }`}
               >
                 {selected && (
-                  <m.span layoutId="blog-chip" transition={SPRING_SOFT} className="absolute inset-0 -z-10 rounded-full bg-cocoa" />
+                  <m.span layoutId="blog-chip" transition={SPRING_SOFT} className="absolute inset-0 -z-10 rounded-full bg-ink" />
                 )}
-                {!selected && <span aria-hidden className="absolute inset-0 -z-20 rounded-full border border-hairline bg-ivory/60" />}
+                {!selected && <span aria-hidden className="absolute inset-0 -z-20 rounded-full border border-hairline bg-surface/60" />}
                 {c.title}
               </button>
             );
@@ -80,7 +80,7 @@ export function BlogIndex({ posts, categories }: { posts: Post[]; categories: Bl
       </m.ul>
 
       {visible.length === 0 && (
-        <p className="rounded-[var(--radius-card)] border border-dashed border-cocoa/15 p-10 text-center text-cocoa-soft">
+        <p className="rounded-[var(--radius-card)] border border-dashed border-ink/15 p-10 text-center text-ink-soft">
           No articles in this topic yet.
         </p>
       )}

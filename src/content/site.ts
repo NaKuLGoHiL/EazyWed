@@ -88,12 +88,6 @@ export const nav: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-export const languages = [
-  { code: "en", label: "English", available: true },
-  { code: "hi", label: "हिन्दी", available: false },
-  { code: "gu", label: "ગુજરાતી", available: false },
-];
-
 export const hero = {
   eyebrow: "Bespoke matchmaking · Mumbai",
   /** Each entry is one line of the headline; wrap the emphasised word in *asterisks* */
@@ -154,10 +148,8 @@ export const founder = {
     "Since 2015, Hemali has fostered beautiful unions through personalised matchmaking and consultation. Guided by a passion for bringing hearts together, she found her calling in the intricate world of matrimonial alliances — helping individuals find their perfect life partners.",
     "Whether you’re seeking a traditional arrangement or a modern twist to matrimony, she and her team are here to guide you every step of the way.",
   ],
-  gujarati: "પરમેશ્વર જોડી બનાવે છે, અને અમારી વિશેષજ્ઞતા તેને જોડવાની છે।",
-  gujaratiTranslation: "God makes the pair; our expertise is in bringing them together.",
-  motto: "स्वर्गसंगमः योगिता",
-  mottoEnglish: "Made in Heaven",
+  quote: "God makes the pair; our expertise is in bringing them together.",
+  motto: "Made in Heaven",
   image: { src: "/images/founder.jpg", alt: "Hemali Manish Shah, founder of EazyWed, standing beside a floral installation" },
 };
 

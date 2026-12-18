@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6efe6",
+  themeColor: "#f4f3ef",
 };
 
 function localBusinessJsonLd({ contact, social }: SiteSettings) {
@@ -61,7 +61,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
           <ContactProvider contact={settings.contact}>
           <a
             href="#main"
-            className="fixed left-4 top-4 z-[80] -translate-y-24 rounded-full bg-cocoa px-5 py-3 text-sm text-ivory transition-transform focus:translate-y-0"
+            className="fixed left-4 top-4 z-[80] -translate-y-24 rounded-full bg-ink px-5 py-3 text-sm text-surface transition-transform focus:translate-y-0"
           >
             Skip to content
           </a>

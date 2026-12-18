@@ -1,10 +1,10 @@
 "use client";
 
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { DM_Sans, Fraunces } from "next/font/google";
 import type { ReactNode } from "react";
 
-const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600", "700"], style: ["normal", "italic"] });
-const sans = Manrope({ subsets: ["latin"] });
+const serif = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz", "SOFT"] });
+const sans = DM_Sans({ subsets: ["latin"], axes: ["opsz"] });
 
 /** Gives the admin the website's typefaces (picked up by custom.scss). */
 export default function AdminFonts({ children }: { children?: ReactNode }) {

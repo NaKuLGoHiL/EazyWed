@@ -1,60 +1,60 @@
 // EazyWed admin theme — matches the website (src/app/globals.css).
 // Payload's own styles live in a lower cascade layer, so these win.
 
-$cream: #f6efe6;
-$ivory: #fffcf8;
-$sand: #eadfcf;
-$bronze: #8f6030;
-$bronze-dark: #744b22;
-$gold: #c9a25e;
-$cocoa: #2b1d14;
-$cocoa-soft: #6b5646;
-$hairline: rgb(43 29 20 / 0.09);
-$shadow: 0 1px 2px rgb(43 29 20 / 0.04), 0 12px 32px -12px rgb(43 29 20 / 0.12);
-$shadow-lg: 0 2px 4px rgb(43 29 20 / 0.05), 0 24px 48px -16px rgb(43 29 20 / 0.22);
+$paper: #f4f3ef;
+$surface: #fcfbf9;
+$mist: #e6e3dd;
+$graphite: #2f2d2a;
+$graphite-dark: #151413;
+$taupe: #a69b8b;
+$ink: #1a1918;
+$ink-soft: #5d5a55;
+$hairline: rgb(26 25 24 / 0.09);
+$shadow: 0 1px 2px rgb(26 25 24 / 0.04), 0 12px 32px -12px rgb(26 25 24 / 0.12);
+$shadow-lg: 0 2px 4px rgb(26 25 24 / 0.05), 0 24px 48px -16px rgb(26 25 24 / 0.22);
 $ease: cubic-bezier(0.22, 1, 0.36, 1);
 
 // ---------------------------------------------------------------- tokens
 :root,
 html[data-theme='light'] {
   // Warm neutral scale (ivory → cocoa) replacing Payload's greys
-  --color-base-0: #{$ivory};
-  --color-base-50: #f8f2ea;
-  --color-base-100: #f1e8dc;
-  --color-base-150: #e8dccd;
-  --color-base-200: #ddcfbd;
-  --color-base-250: #d0c0ac;
-  --color-base-300: #c2b09b;
-  --color-base-350: #b3a08a;
-  --color-base-400: #a28e79;
-  --color-base-450: #917d68;
-  --color-base-500: #806c59;
-  --color-base-550: #6f5d4c;
-  --color-base-600: #5f4f40;
-  --color-base-650: #514235;
-  --color-base-700: #45372b;
-  --color-base-750: #3b2e23;
-  --color-base-800: #33261c;
-  --color-base-850: #2b1d14;
-  --color-base-900: #22170f;
-  --color-base-950: #1a110b;
-  --color-base-1000: #120b07;
+  --color-base-0: #{$surface};
+  --color-base-50: #f6f5f2;
+  --color-base-100: #efeeea;
+  --color-base-150: #e6e4df;
+  --color-base-200: #dcd9d3;
+  --color-base-250: #cfccc5;
+  --color-base-300: #c1bdb5;
+  --color-base-350: #b2aea5;
+  --color-base-400: #a29e95;
+  --color-base-450: #918d85;
+  --color-base-500: #807c75;
+  --color-base-550: #6f6b65;
+  --color-base-600: #5f5c57;
+  --color-base-650: #514e4a;
+  --color-base-700: #45423f;
+  --color-base-750: #3a3835;
+  --color-base-800: #302e2c;
+  --color-base-850: #262423;
+  --color-base-900: #1e1d1c;
+  --color-base-950: #171615;
+  --color-base-1000: #0f0e0e;
 
-  --theme-bg: #{$cream};
-  --theme-input-bg: #{$ivory};
-  --theme-text: #{$cocoa};
+  --theme-bg: #{$paper};
+  --theme-input-bg: #{$surface};
+  --theme-text: #{$ink};
   --theme-border-color: #{$hairline};
 
-  --theme-success-50: #f7efe4;
-  --theme-success-100: #f0e2cf;
-  --theme-success-150: #e7d2b5;
-  --theme-success-200: #dcc09a;
-  --theme-success-250: #cfac7e;
-  --theme-success-500: #{$bronze};
-  --theme-success-750: #{$bronze-dark};
+  --theme-success-50: #f2f1ee;
+  --theme-success-100: #e8e6e1;
+  --theme-success-150: #dcd9d3;
+  --theme-success-200: #cfcbc4;
+  --theme-success-250: #c1bcb4;
+  --theme-success-500: #{$graphite};
+  --theme-success-750: #{$graphite-dark};
 
-  --ew-serif-fallback: 'Cormorant Garamond', Georgia, serif;
-  --font-body: var(--ew-sans, 'Manrope'), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ew-serif-fallback: 'Fraunces', Georgia, serif;
+  --font-body: var(--ew-sans, 'DM Sans'), system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-serif: var(--ew-serif, var(--ew-serif-fallback));
 
   --style-radius-s: 8px;
@@ -68,10 +68,10 @@ body {
 }
 
 ::selection {
-  background: rgb(201 162 94 / 0.35);
+  background: rgb(166 155 139 / 0.35);
 }
 
-// Cormorant's default old-style figures look tiny in counts and prices
+// Lining figures for counts and prices
 .ew-stat__value,
 .ew-prices__value,
 .ew-price,
@@ -80,7 +80,7 @@ body {
 }
 
 .ew-muted {
-  color: rgb(107 86 70 / 0.6);
+  color: rgb(93 90 85 / 0.6);
 }
 
 // Headings in the website's serif
@@ -92,9 +92,9 @@ h3,
 .collections__label,
 .render-title {
   font-family: var(--font-serif);
-  font-weight: 600;
+  font-weight: 420;
   letter-spacing: -0.01em;
-  color: $cocoa;
+  color: $ink;
 }
 
 .doc-header__title,
@@ -109,13 +109,13 @@ a {
 
 // ---------------------------------------------------------------- header + nav
 .app-header__bg {
-  background: rgb(246 239 230 / 0.82);
+  background: rgb(244 243 239 / 0.82);
   backdrop-filter: saturate(1.4) blur(14px);
   border-bottom: 1px solid $hairline;
 }
 
 .nav {
-  background: $ivory;
+  background: $surface;
   border-right: 1px solid $hairline;
 }
 
@@ -125,32 +125,32 @@ a {
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: $bronze;
+  color: $graphite;
 }
 
 .nav__link {
   border-radius: 10px;
   padding: 7px 12px;
   margin: 1px -12px;
-  color: $cocoa-soft;
+  color: $ink-soft;
   transition: background 0.25s $ease, color 0.25s $ease;
 
   &:hover {
-    background: rgb(201 162 94 / 0.12);
-    color: $cocoa;
+    background: rgb(166 155 139 / 0.12);
+    color: $ink;
   }
 
   // Payload marks the current page with an indicator element; style the whole row
   &:has(.nav__link-indicator),
   &.active {
-    background: rgb(143 96 48 / 0.1);
-    color: $cocoa;
+    background: rgb(47 45 42 / 0.1);
+    color: $ink;
     font-weight: 600;
   }
 }
 
 .nav__link-indicator {
-  background: $bronze;
+  background: $graphite;
   border-radius: 2px;
 }
 
@@ -164,14 +164,14 @@ a {
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
-  color: $cocoa;
+  color: $ink;
   text-decoration: none;
   transition: background 0.25s $ease, border-color 0.25s $ease;
 
   &:hover {
-    background: $cocoa;
-    border-color: $cocoa;
-    color: $ivory;
+    background: $ink;
+    border-color: $ink;
+    color: $surface;
   }
 }
 
@@ -181,33 +181,33 @@ a {
   width: 18px;
   height: 18px;
   border-radius: 5px;
-  background: $cocoa;
-  color: $gold;
+  background: $ink;
+  color: $taupe;
   font-family: var(--font-serif);
   font-style: italic;
-  font-weight: 600;
+  font-weight: 420;
   font-size: 13px;
   line-height: 1;
 }
 
 // ---------------------------------------------------------------- buttons
 .btn--style-primary {
-  background: $bronze;
-  color: $ivory;
+  background: $graphite;
+  color: $surface;
   border-radius: 999px;
-  box-shadow: 0 8px 20px -10px rgb(143 96 48 / 0.6);
+  box-shadow: 0 8px 20px -10px rgb(47 45 42 / 0.6);
   transition: background 0.25s $ease, transform 0.25s $ease, box-shadow 0.25s $ease;
 
   &:hover:not(:disabled) {
-    background: $bronze-dark;
+    background: $graphite-dark;
     transform: translateY(-1px);
-    box-shadow: 0 12px 24px -10px rgb(116 75 34 / 0.6);
+    box-shadow: 0 12px 24px -10px rgb(21 20 19 / 0.6);
   }
 
   &:disabled,
   &.btn--disabled {
-    background: $sand;
-    color: $cocoa-soft;
+    background: $mist;
+    color: $ink-soft;
     box-shadow: none;
   }
 }
@@ -215,11 +215,11 @@ a {
 .btn--style-secondary {
   border-radius: 999px;
   box-shadow: inset 0 0 0 1px $hairline;
-  background: $ivory;
-  color: $cocoa;
+  background: $surface;
+  color: $ink;
 
   &:hover {
-    box-shadow: inset 0 0 0 1px $cocoa;
+    box-shadow: inset 0 0 0 1px $ink;
   }
 }
 
@@ -234,26 +234,26 @@ a {
 .field-type .react-select .rs__control,
 .search-filter__input {
   border-radius: 12px;
-  border: 1px solid rgb(43 29 20 / 0.14);
-  background: $ivory;
+  border: 1px solid rgb(26 25 24 / 0.14);
+  background: $surface;
   box-shadow: none;
   transition: border-color 0.2s $ease, box-shadow 0.2s $ease;
 
   &:hover {
-    border-color: rgb(43 29 20 / 0.28);
+    border-color: rgb(26 25 24 / 0.28);
   }
 
   &:focus,
   &:focus-within {
-    border-color: $bronze;
-    box-shadow: 0 0 0 4px rgb(143 96 48 / 0.14);
+    border-color: $graphite;
+    box-shadow: 0 0 0 4px rgb(47 45 42 / 0.14);
     outline: none;
   }
 }
 
 .field-type .react-select .rs__control--is-focused {
-  border-color: $bronze;
-  box-shadow: 0 0 0 4px rgb(143 96 48 / 0.14);
+  border-color: $graphite;
+  box-shadow: 0 0 0 4px rgb(47 45 42 / 0.14);
 }
 
 // Submitted lead values are read-only: show them as calm text, not disabled grey boxes
@@ -263,9 +263,9 @@ a {
 .field-type textarea:disabled {
   &,
   &:hover {
-    background: rgb(234 223 207 / 0.45);
-    color: $cocoa;
-    -webkit-text-fill-color: $cocoa;
+    background: rgb(230 227 221 / 0.45);
+    color: $ink;
+    -webkit-text-fill-color: $ink;
     border-color: transparent;
     box-shadow: none;
     cursor: default;
@@ -275,17 +275,17 @@ a {
 
 .field-label {
   font-weight: 600;
-  color: $cocoa;
+  color: $ink;
 }
 
 .field-description {
-  color: $cocoa-soft;
+  color: $ink-soft;
 }
 
 .collapsible {
   border-radius: 18px;
   border: 1px solid $hairline;
-  background: $ivory;
+  background: $surface;
   overflow: hidden;
 }
 
@@ -296,7 +296,7 @@ a {
 .collapsible__header-wrap {
   font-family: var(--font-serif);
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: 420;
 }
 
 .array-field__row,
@@ -310,7 +310,7 @@ a {
 }
 
 .doc-controls {
-  background: rgb(246 239 230 / 0.88);
+  background: rgb(244 243 239 / 0.88);
   backdrop-filter: blur(12px);
   border-color: $hairline;
 }
@@ -319,8 +319,8 @@ a {
   border-radius: 999px;
 
   &--active {
-    background: $cocoa;
-    color: $ivory;
+    background: $ink;
+    color: $surface;
   }
 }
 
@@ -342,7 +342,7 @@ a {
 }
 
 .list-controls .search-bar {
-  background: $ivory;
+  background: $surface;
   border: 1px solid $hairline;
 }
 
@@ -350,7 +350,7 @@ a {
   table {
     border-collapse: separate;
     border-spacing: 0;
-    background: $ivory;
+    background: $surface;
     border: 1px solid $hairline;
     border-radius: 20px;
     overflow: hidden;
@@ -363,7 +363,7 @@ a {
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: $cocoa-soft;
+    color: $ink-soft;
     border-bottom: 1px solid $hairline;
   }
 
@@ -372,7 +372,7 @@ a {
     transition: background 0.2s $ease;
 
     &:hover {
-      background: rgb(201 162 94 / 0.08) !important;
+      background: rgb(166 155 139 / 0.08) !important;
     }
 
     td {
@@ -385,12 +385,12 @@ a {
   }
 
   a {
-    color: $cocoa;
+    color: $ink;
     font-weight: 600;
     text-decoration: none;
 
     &:hover {
-      color: $bronze;
+      color: $graphite;
     }
   }
 }
@@ -437,8 +437,8 @@ a {
 
   &--closed,
   &--inactive {
-    background: #ece7e1;
-    color: #6b5646;
+    background: #e9e7e3;
+    color: #5d5a55;
   }
 
   &--active {
@@ -447,13 +447,13 @@ a {
   }
 
   &--on-hold {
-    background: #efe8de;
-    color: #6b5646;
+    background: #ebe9e5;
+    color: #5d5a55;
   }
 
   &--draft {
-    background: #efe8de;
-    color: #6b5646;
+    background: #ebe9e5;
+    color: #5d5a55;
   }
 
   &--published {
@@ -465,7 +465,7 @@ a {
 .ew-price {
   font-family: var(--font-serif);
   font-size: 1.15rem;
-  font-weight: 600;
+  font-weight: 420;
 }
 
 // ---------------------------------------------------------------- dashboard
@@ -479,7 +479,7 @@ a {
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: $bronze;
+  color: $graphite;
 }
 
 .ew-dash {
@@ -494,9 +494,9 @@ a {
     padding: clamp(28px, 4vw, 48px);
     border-radius: 28px;
     background:
-      radial-gradient(120% 140% at 100% 0%, rgb(201 162 94 / 0.35), transparent 55%),
-      linear-gradient(135deg, #a9743a 0%, #6e4524 48%, $cocoa 100%);
-    color: $ivory;
+      radial-gradient(120% 140% at 100% 0%, rgb(166 155 139 / 0.35), transparent 55%),
+      linear-gradient(135deg, #3a3734 0%, #211f1d 48%, $ink 100%);
+    color: $surface;
     box-shadow: $shadow-lg;
 
     &::after {
@@ -507,15 +507,15 @@ a {
       width: 420px;
       height: 420px;
       border-radius: 50%;
-      border: 1px solid rgb(255 252 248 / 0.14);
+      border: 1px solid rgb(252 251 249 / 0.14);
       box-shadow:
-        0 0 0 60px rgb(255 252 248 / 0.03),
-        0 0 0 120px rgb(255 252 248 / 0.02);
+        0 0 0 60px rgb(252 251 249 / 0.03),
+        0 0 0 120px rgb(252 251 249 / 0.02);
       pointer-events: none;
     }
 
     .ew-eyebrow {
-      color: $gold;
+      color: $taupe;
     }
   }
 
@@ -523,10 +523,10 @@ a {
     margin: 10px 0 0;
     font-size: clamp(2.4rem, 1.6rem + 2.6vw, 3.75rem);
     line-height: 1;
-    color: $ivory;
+    color: $surface;
 
     em {
-      color: #e8c98f;
+      color: #d6d1c8;
       font-weight: 500;
     }
   }
@@ -536,7 +536,7 @@ a {
     max-width: 52ch;
     font-size: 16px;
     line-height: 1.6;
-    color: rgb(255 252 248 / 0.78);
+    color: rgb(252 251 249 / 0.78);
   }
 
   &__stats {
@@ -591,9 +591,9 @@ a {
   gap: 6px;
   padding: 22px 24px;
   border-radius: 20px;
-  background: $ivory;
+  background: $surface;
   border: 1px solid $hairline;
-  color: $cocoa;
+  color: $ink;
   text-decoration: none;
   box-shadow: $shadow;
   transition: transform 0.35s $ease, box-shadow 0.35s $ease;
@@ -603,49 +603,49 @@ a {
     box-shadow: $shadow-lg;
 
     .ew-stat__hint {
-      color: $bronze;
+      color: $graphite;
     }
   }
 
   &__label {
     font-size: 13px;
     font-weight: 600;
-    color: $cocoa-soft;
+    color: $ink-soft;
   }
 
   &__value {
     font-family: var(--font-serif);
     font-size: 3rem;
-    font-weight: 600;
+    font-weight: 420;
     line-height: 1;
   }
 
   &__hint {
     font-size: 12px;
     font-weight: 600;
-    color: rgb(107 86 70 / 0.7);
+    color: rgb(93 90 85 / 0.7);
     transition: color 0.25s $ease;
   }
 
   &--accent {
-    background: $cocoa;
-    border-color: $cocoa;
-    color: $ivory;
+    background: $ink;
+    border-color: $ink;
+    color: $surface;
 
     .ew-stat__label {
-      color: rgb(255 252 248 / 0.7);
+      color: rgb(252 251 249 / 0.7);
     }
 
     .ew-stat__value {
-      color: #e8c98f;
+      color: #d6d1c8;
     }
 
     .ew-stat__hint {
-      color: rgb(255 252 248 / 0.55);
+      color: rgb(252 251 249 / 0.55);
     }
 
     &:hover .ew-stat__hint {
-      color: $gold;
+      color: $taupe;
     }
   }
 }
@@ -653,7 +653,7 @@ a {
 .ew-panel {
   padding: 24px;
   border-radius: 22px;
-  background: $ivory;
+  background: $surface;
   border: 1px solid $hairline;
   box-shadow: $shadow;
 
@@ -671,7 +671,7 @@ a {
     a {
       font-size: 13px;
       font-weight: 600;
-      color: $bronze;
+      color: $graphite;
       text-decoration: none;
 
       &:hover {
@@ -681,12 +681,12 @@ a {
   }
 
   &--dark {
-    background: $cocoa;
-    border-color: $cocoa;
-    color: $ivory;
+    background: $ink;
+    border-color: $ink;
+    color: $surface;
 
     h2 {
-      color: $ivory;
+      color: $surface;
     }
   }
 }
@@ -694,9 +694,9 @@ a {
 .ew-empty {
   margin: 8px 0 0;
   padding: 28px;
-  border: 1px dashed rgb(43 29 20 / 0.18);
+  border: 1px dashed rgb(26 25 24 / 0.18);
   border-radius: 16px;
-  color: $cocoa-soft;
+  color: $ink-soft;
   text-align: center;
 }
 
@@ -717,12 +717,12 @@ a {
   padding: 12px 8px;
   margin: 0 -8px;
   border-radius: 14px;
-  color: $cocoa;
+  color: $ink;
   text-decoration: none;
   transition: background 0.2s $ease;
 
   &:hover {
-    background: rgb(201 162 94 / 0.1);
+    background: rgb(166 155 139 / 0.1);
   }
 
   &__avatar {
@@ -732,11 +732,11 @@ a {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #f1e4d0, #e6d3b8);
-    color: $bronze-dark;
+    background: linear-gradient(135deg, #efede9, #d6d1c8);
+    color: $graphite-dark;
     font-family: var(--font-serif);
     font-size: 1.25rem;
-    font-weight: 600;
+    font-weight: 420;
   }
 
   &__main {
@@ -753,7 +753,7 @@ a {
   &__meta {
     overflow: hidden;
     font-size: 13px;
-    color: $cocoa-soft;
+    color: $ink-soft;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -767,7 +767,7 @@ a {
 
   &__time {
     font-size: 12px;
-    color: rgb(107 86 70 / 0.75);
+    color: rgb(93 90 85 / 0.75);
   }
 }
 
@@ -786,11 +786,11 @@ a {
     justify-content: space-between;
     gap: 12px;
     padding: 12px 0;
-    color: $cocoa;
+    color: $ink;
     text-decoration: none;
 
     &:hover .ew-prices__value {
-      color: $bronze;
+      color: $graphite;
     }
   }
 
@@ -802,13 +802,13 @@ a {
   &__unit {
     display: block;
     font-size: 12px;
-    color: $cocoa-soft;
+    color: $ink-soft;
   }
 
   &__value {
     font-family: var(--font-serif);
     font-size: 1.5rem;
-    font-weight: 600;
+    font-weight: 420;
     transition: color 0.2s $ease;
   }
 }
@@ -822,8 +822,8 @@ a {
     display: flex;
     justify-content: space-between;
     padding: 12px 0;
-    border-top: 1px solid rgb(255 252 248 / 0.1);
-    color: rgb(255 252 248 / 0.85);
+    border-top: 1px solid rgb(252 251 249 / 0.1);
+    color: rgb(252 251 249 / 0.85);
     font-size: 14px;
     font-weight: 500;
     text-decoration: none;
@@ -831,11 +831,11 @@ a {
 
     &::after {
       content: '→';
-      color: $gold;
+      color: $taupe;
     }
 
     &:hover {
-      color: $ivory;
+      color: $surface;
       padding-left: 4px;
     }
   }
@@ -851,7 +851,7 @@ a {
 }
 
 .card {
-  background: $ivory;
+  background: $surface;
   border: 1px solid $hairline;
   border-radius: 18px;
   box-shadow: none;
@@ -859,7 +859,7 @@ a {
 
   &:hover {
     transform: translateY(-2px);
-    border-color: rgb(143 96 48 / 0.3);
+    border-color: rgb(47 45 42 / 0.3);
     box-shadow: $shadow;
   }
 }
@@ -867,23 +867,23 @@ a {
 .card__title {
   font-family: var(--font-serif);
   font-size: 1.3rem;
-  font-weight: 600;
+  font-weight: 420;
 }
 
 // ---------------------------------------------------------------- login
 .template-minimal {
   min-height: 100dvh;
   background:
-    linear-gradient(115deg, rgb(43 29 20 / 0.9) 0%, rgb(43 29 20 / 0.55) 45%, rgb(43 29 20 / 0.25) 100%),
+    linear-gradient(115deg, rgb(26 25 24 / 0.9) 0%, rgb(26 25 24 / 0.55) 45%, rgb(26 25 24 / 0.25) 100%),
     url('/images/hero.jpg') center / cover no-repeat;
-  background-color: $cocoa;
+  background-color: $ink;
 }
 
 .template-minimal__wrap {
   width: min(100% - 32px, 460px);
   padding: clamp(28px, 5vw, 44px);
   border-radius: 28px;
-  background: rgb(255 252 248 / 0.96);
+  background: rgb(252 251 249 / 0.96);
   backdrop-filter: blur(18px);
   box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.55);
   animation: ew-rise 0.9s $ease both;
@@ -913,12 +913,12 @@ a {
   &__word {
     font-family: var(--font-serif);
     font-size: 48px;
-    font-weight: 600;
+    font-weight: 420;
     letter-spacing: -0.02em;
-    color: $cocoa;
+    color: $ink;
 
     em {
-      color: $bronze;
+      color: $graphite;
       font-weight: 500;
     }
   }
@@ -929,7 +929,7 @@ a {
     font-weight: 700;
     letter-spacing: 0.32em;
     text-transform: uppercase;
-    color: $cocoa-soft;
+    color: $ink-soft;
   }
 }
 
@@ -938,7 +938,7 @@ a {
   max-width: 30ch;
   text-align: center;
   font-size: 14px;
-  color: $cocoa-soft;
+  color: $ink-soft;
 }
 
 .login__form .btn--style-primary,
@@ -952,16 +952,16 @@ a {
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.75;
-  color: $cocoa;
-  background: $ivory;
-  border: 1px solid rgb(43 29 20 / 0.14);
+  color: $ink;
+  background: $surface;
+  border: 1px solid rgb(26 25 24 / 0.14);
   border-radius: 16px;
   padding: 8px 4px;
   transition: border-color 0.2s $ease, box-shadow 0.2s $ease;
 
   &:focus-within {
-    border-color: $bronze;
-    box-shadow: 0 0 0 4px rgb(143 96 48 / 0.14);
+    border-color: $graphite;
+    box-shadow: 0 0 0 4px rgb(47 45 42 / 0.14);
   }
 
   h1,
@@ -977,11 +977,11 @@ a {
     font-family: var(--font-serif);
     font-style: italic;
     font-size: 1.25em;
-    border-left-color: $gold;
+    border-left-color: $taupe;
   }
 
   a {
-    color: $bronze;
+    color: $graphite;
   }
 }
 
@@ -992,7 +992,7 @@ $stage-new: #b0244a;
 $stage-contacted: #8a5a12;
 $stage-meeting: #2d5684;
 $stage-signed: #2f6b3a;
-$stage-closed: #8c7a6a;
+$stage-closed: #8a857d;
 $wa: #1f8f4e;
 
 .ew-page {
@@ -1015,7 +1015,7 @@ $wa: #1f8f4e;
     line-height: 1;
 
     em {
-      color: $bronze;
+      color: $graphite;
       font-weight: 500;
     }
   }
@@ -1023,7 +1023,7 @@ $wa: #1f8f4e;
   &__lede {
     margin: 12px 0 0;
     max-width: 68ch;
-    color: $cocoa-soft;
+    color: $ink-soft;
     line-height: 1.6;
   }
 }
@@ -1033,18 +1033,18 @@ $wa: #1f8f4e;
   width: 100%;
   min-height: 40px;
   padding: 8px 12px;
-  border: 1px solid rgb(43 29 20 / 0.14);
+  border: 1px solid rgb(26 25 24 / 0.14);
   border-radius: 12px;
-  background: $ivory;
-  color: $cocoa;
+  background: $surface;
+  color: $ink;
   font: inherit;
   font-size: 14px;
   transition: border-color 0.2s $ease, box-shadow 0.2s $ease;
 
   &:focus {
     outline: none;
-    border-color: $bronze;
-    box-shadow: 0 0 0 3px rgb(143 96 48 / 0.15);
+    border-color: $graphite;
+    box-shadow: 0 0 0 3px rgb(47 45 42 / 0.15);
   }
 
   &--sm {
@@ -1061,10 +1061,10 @@ $wa: #1f8f4e;
   gap: 8px;
   min-height: 40px;
   padding: 0 20px;
-  border: 1px solid $bronze;
+  border: 1px solid $graphite;
   border-radius: 999px;
-  background: $bronze;
-  color: $ivory;
+  background: $graphite;
+  color: $surface;
   font: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -1073,8 +1073,8 @@ $wa: #1f8f4e;
   transition: background 0.2s $ease, transform 0.2s $ease;
 
   &:hover {
-    background: $bronze-dark;
-    color: $ivory;
+    background: $graphite-dark;
+    color: $surface;
   }
 
   &:active {
@@ -1088,11 +1088,11 @@ $wa: #1f8f4e;
 
   &--ghost {
     background: transparent;
-    color: $bronze;
+    color: $graphite;
 
     &:hover {
-      background: rgb(143 96 48 / 0.08);
-      color: $bronze-dark;
+      background: rgb(47 45 42 / 0.08);
+      color: $graphite-dark;
     }
   }
 
@@ -1107,14 +1107,14 @@ $wa: #1f8f4e;
   display: inline-flex;
   padding: 3px;
   border-radius: 999px;
-  background: rgb(43 29 20 / 0.06);
+  background: rgb(26 25 24 / 0.06);
 
   button {
     padding: 6px 14px;
     border: 0;
     border-radius: 999px;
     background: transparent;
-    color: $cocoa-soft;
+    color: $ink-soft;
     font: inherit;
     font-size: 13px;
     font-weight: 600;
@@ -1122,9 +1122,9 @@ $wa: #1f8f4e;
     transition: background 0.2s $ease, color 0.2s $ease;
 
     &[aria-pressed='true'] {
-      background: $ivory;
-      color: $cocoa;
-      box-shadow: 0 1px 3px rgb(43 29 20 / 0.12);
+      background: $surface;
+      color: $ink;
+      box-shadow: 0 1px 3px rgb(26 25 24 / 0.12);
     }
   }
 }
@@ -1178,25 +1178,25 @@ $wa: #1f8f4e;
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: $cocoa-soft;
+    color: $ink-soft;
   }
 
   &__link {
     padding: 7px 12px;
     margin: 0 -12px;
     border-radius: 10px;
-    color: $cocoa;
+    color: $ink;
     font-weight: 600;
     text-decoration: none;
     transition: background 0.2s $ease, color 0.2s $ease;
 
     &:hover {
-      background: rgb(143 96 48 / 0.08);
+      background: rgb(47 45 42 / 0.08);
     }
 
     &.is-active {
-      background: rgb(143 96 48 / 0.12);
-      color: $bronze-dark;
+      background: rgb(47 45 42 / 0.12);
+      color: $graphite-dark;
     }
   }
 }
@@ -1235,14 +1235,14 @@ $wa: #1f8f4e;
   min-height: 420px;
   padding: 12px;
   border-radius: 20px;
-  background: rgb(43 29 20 / 0.04);
+  background: rgb(26 25 24 / 0.04);
   border: 1px solid transparent;
   scroll-snap-align: start;
   transition: background 0.2s $ease, border-color 0.2s $ease;
 
   &.is-over {
-    background: rgb(143 96 48 / 0.1);
-    border-color: rgb(143 96 48 / 0.35);
+    background: rgb(47 45 42 / 0.1);
+    border-color: rgb(47 45 42 / 0.35);
   }
 
   &__head {
@@ -1276,7 +1276,7 @@ $wa: #1f8f4e;
     min-width: 24px;
     padding: 1px 8px;
     border-radius: 999px;
-    background: $ivory;
+    background: $surface;
     font-size: 12px;
     font-weight: 700;
     text-align: center;
@@ -1301,9 +1301,9 @@ $wa: #1f8f4e;
   &__empty {
     margin: 0;
     padding: 24px 12px;
-    border: 1px dashed rgb(43 29 20 / 0.15);
+    border: 1px dashed rgb(26 25 24 / 0.15);
     border-radius: 14px;
-    color: rgb(107 86 70 / 0.7);
+    color: rgb(93 90 85 / 0.7);
     font-size: 13px;
     text-align: center;
   }
@@ -1315,7 +1315,7 @@ $wa: #1f8f4e;
   border-radius: 16px;
 
   &:focus-visible {
-    outline: 2px solid $bronze;
+    outline: 2px solid $graphite;
     outline-offset: 2px;
   }
 
@@ -1330,9 +1330,9 @@ $wa: #1f8f4e;
   gap: 6px;
   padding: 14px;
   border-radius: 16px;
-  background: $ivory;
+  background: $surface;
   border: 1px solid $hairline;
-  box-shadow: 0 1px 2px rgb(43 29 20 / 0.05);
+  box-shadow: 0 1px 2px rgb(26 25 24 / 0.05);
   transition: box-shadow 0.25s $ease, transform 0.25s $ease;
 
   .ew-card-wrap:hover & {
@@ -1340,11 +1340,11 @@ $wa: #1f8f4e;
   }
 
   &.is-overdue {
-    box-shadow: inset 3px 0 0 $stage-new, 0 1px 2px rgb(43 29 20 / 0.05);
+    box-shadow: inset 3px 0 0 $stage-new, 0 1px 2px rgb(26 25 24 / 0.05);
   }
 
   &.is-today {
-    box-shadow: inset 3px 0 0 $gold, 0 1px 2px rgb(43 29 20 / 0.05);
+    box-shadow: inset 3px 0 0 $taupe, 0 1px 2px rgb(26 25 24 / 0.05);
   }
 
   &.is-overlay {
@@ -1362,26 +1362,26 @@ $wa: #1f8f4e;
 
   &__age {
     font-size: 11px;
-    color: rgb(107 86 70 / 0.75);
+    color: rgb(93 90 85 / 0.75);
   }
 
   &__name {
     font-family: var(--font-serif);
     font-size: 1.3rem;
-    font-weight: 600;
+    font-weight: 420;
     line-height: 1.15;
-    color: $cocoa;
+    color: $ink;
     text-decoration: none;
 
     &:hover {
-      color: $bronze;
+      color: $graphite;
     }
   }
 
   &__detail {
     margin: 0;
     font-size: 13px;
-    color: $cocoa-soft;
+    color: $ink-soft;
     line-height: 1.4;
   }
 
@@ -1409,7 +1409,7 @@ $wa: #1f8f4e;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: $bronze;
+  color: $graphite;
 
   &--enquiries {
     color: $stage-meeting;
@@ -1420,7 +1420,7 @@ $wa: #1f8f4e;
   padding: 3px 0;
   border: 0;
   background: none;
-  color: $cocoa-soft;
+  color: $ink-soft;
   font: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -1428,7 +1428,7 @@ $wa: #1f8f4e;
   font-variant-numeric: lining-nums;
 
   &:hover {
-    color: $bronze;
+    color: $graphite;
   }
 
   &--overdue {
@@ -1450,16 +1450,16 @@ $wa: #1f8f4e;
   padding: 0 10px;
   border-radius: 999px;
   border: 1px solid $hairline;
-  background: $ivory;
-  color: $cocoa;
+  background: $surface;
+  color: $ink;
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
   transition: background 0.2s $ease, color 0.2s $ease, border-color 0.2s $ease;
 
   &:hover {
-    border-color: rgb(43 29 20 / 0.2);
-    background: #f8f2ea;
+    border-color: rgb(26 25 24 / 0.2);
+    background: #f4f3ef;
   }
 
   &--wa {
@@ -1482,8 +1482,8 @@ $wa: #1f8f4e;
   padding: 0 8px;
   border: 1px solid $hairline;
   border-radius: 10px;
-  background: $ivory;
-  color: $cocoa;
+  background: $surface;
+  color: $ink;
   font: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -1498,7 +1498,7 @@ $wa: #1f8f4e;
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgb(26 17 11 / 0.45);
+  background: rgb(15 14 14 / 0.45);
   backdrop-filter: blur(3px);
   animation: ew-fade 0.2s $ease;
 
@@ -1506,7 +1506,7 @@ $wa: #1f8f4e;
     width: min(420px, 100%);
     padding: 28px;
     border-radius: 24px;
-    background: $ivory;
+    background: $surface;
     box-shadow: $shadow-lg;
     animation: ew-rise 0.35s $ease;
 
@@ -1527,7 +1527,7 @@ $wa: #1f8f4e;
     margin: 10px 0 0;
     font-size: 12px;
     line-height: 1.5;
-    color: $cocoa-soft;
+    color: $ink-soft;
   }
 
   &__btns {
@@ -1551,7 +1551,7 @@ $wa: #1f8f4e;
   margin-bottom: 20px;
   padding: 14px;
   border-radius: 16px;
-  background: $ivory;
+  background: $surface;
   border: 1px solid $hairline;
 }
 
@@ -1563,7 +1563,7 @@ $wa: #1f8f4e;
   &__label {
     font-size: 12px;
     font-weight: 600;
-    color: $cocoa-soft;
+    color: $ink-soft;
   }
 
   &__btns {
@@ -1576,15 +1576,15 @@ $wa: #1f8f4e;
     padding: 8px 10px;
     border-radius: 999px;
     border: 1px solid $hairline;
-    background: $ivory;
-    color: $cocoa;
+    background: $surface;
+    color: $ink;
     font-size: 13px;
     font-weight: 700;
     text-align: center;
     text-decoration: none;
 
     &:hover {
-      background: #f8f2ea;
+      background: #f4f3ef;
     }
 
     &--wa {
@@ -1605,10 +1605,10 @@ $wa: #1f8f4e;
     display: block;
     width: 100%;
     padding: 10px 14px;
-    border: 1px solid $bronze;
+    border: 1px solid $graphite;
     border-radius: 999px;
     background: transparent;
-    color: $bronze;
+    color: $graphite;
     font: inherit;
     font-size: 13px;
     font-weight: 700;
@@ -1618,8 +1618,8 @@ $wa: #1f8f4e;
     transition: background 0.2s $ease, color 0.2s $ease;
 
     &:hover {
-      background: $bronze;
-      color: $ivory;
+      background: $graphite;
+      color: $surface;
     }
 
     &:disabled {
@@ -1631,7 +1631,7 @@ $wa: #1f8f4e;
   &__hint {
     margin: 0;
     font-size: 12px;
-    color: $cocoa-soft;
+    color: $ink-soft;
   }
 
   &__error {
@@ -1653,18 +1653,18 @@ $wa: #1f8f4e;
     align-items: center;
     gap: 8px;
     padding: 8px 16px;
-    border: 1px solid rgb(43 29 20 / 0.14);
+    border: 1px solid rgb(26 25 24 / 0.14);
     border-radius: 999px;
-    background: $ivory;
-    color: $cocoa;
+    background: $surface;
+    color: $ink;
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
     transition: border-color 0.2s $ease, color 0.2s $ease;
 
     &:hover {
-      border-color: $bronze;
-      color: $bronze;
+      border-color: $graphite;
+      color: $graphite;
     }
   }
 }
@@ -1688,7 +1688,7 @@ $wa: #1f8f4e;
     gap: 16px;
     padding: 20px;
     border-radius: 22px;
-    background: $ivory;
+    background: $surface;
     border: 1px solid $hairline;
     box-shadow: $shadow;
 
@@ -1706,14 +1706,14 @@ $wa: #1f8f4e;
     > span {
       font-size: 12px;
       font-weight: 700;
-      color: $cocoa-soft;
+      color: $ink-soft;
     }
   }
 
   &__subject {
     padding: 12px 14px;
     border-radius: 14px;
-    background: rgb(143 96 48 / 0.08);
+    background: rgb(47 45 42 / 0.08);
     font-size: 13px;
     line-height: 1.5;
 
@@ -1722,21 +1722,21 @@ $wa: #1f8f4e;
     }
 
     a {
-      color: $bronze;
+      color: $graphite;
       font-weight: 600;
     }
   }
 
   &__wish {
     margin-top: 6px !important;
-    color: $cocoa-soft;
+    color: $ink-soft;
     font-style: italic;
   }
 
   &__links {
     margin-top: 6px !important;
     font-size: 12px;
-    color: $cocoa-soft;
+    color: $ink-soft;
     font-variant-numeric: lining-nums;
   }
 
@@ -1761,7 +1761,7 @@ $wa: #1f8f4e;
       margin-bottom: 6px;
       font-size: 12px;
       font-weight: 700;
-      color: $cocoa-soft;
+      color: $ink-soft;
     }
   }
 
@@ -1808,7 +1808,7 @@ $wa: #1f8f4e;
   input {
     width: 16px;
     height: 16px;
-    accent-color: $bronze;
+    accent-color: $graphite;
   }
 }
 
@@ -1818,7 +1818,7 @@ $wa: #1f8f4e;
   gap: 12px;
   padding: 18px;
   border-radius: 20px;
-  background: $ivory;
+  background: $surface;
   border: 1px solid $hairline;
   box-shadow: $shadow;
   animation: ew-rise 0.45s $ease both;
@@ -1839,30 +1839,30 @@ $wa: #1f8f4e;
     &--empty {
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, #c9a25e, $bronze);
-      color: $ivory;
+      background: linear-gradient(135deg, #a69b8b, $graphite);
+      color: $surface;
       font-family: var(--font-serif);
       font-size: 1.5rem;
-      font-weight: 600;
+      font-weight: 420;
     }
   }
 
   &__name {
     font-family: var(--font-serif);
     font-size: 1.35rem;
-    font-weight: 600;
-    color: $cocoa;
+    font-weight: 420;
+    color: $ink;
     text-decoration: none;
 
     &:hover {
-      color: $bronze;
+      color: $graphite;
     }
   }
 
   &__sub {
     margin: 2px 0 0;
     font-size: 13px;
-    color: $cocoa-soft;
+    color: $ink-soft;
     font-variant-numeric: lining-nums;
   }
 
@@ -1874,7 +1874,7 @@ $wa: #1f8f4e;
     font-size: 13px;
 
     dt {
-      color: $cocoa-soft;
+      color: $ink-soft;
     }
 
     dd {
@@ -1928,14 +1928,14 @@ $wa: #1f8f4e;
     height: 36px;
     border-radius: 50%;
     border: 1px solid $hairline;
-    background: $ivory;
-    color: $cocoa;
+    background: $surface;
+    color: $ink;
     text-decoration: none;
   }
 
   a:hover {
-    border-color: $bronze;
-    color: $bronze;
+    border-color: $graphite;
+    color: $graphite;
   }
 
   .is-disabled {
@@ -1949,7 +1949,7 @@ div.ew-stat:hover {
 }
 
 div.ew-stat--accent:hover .ew-stat__hint {
-  color: rgb(255 252 248 / 0.55);
+  color: rgb(252 251 249 / 0.55);
 }
 
 .ew-stat__delta {
@@ -1989,7 +1989,7 @@ div.ew-stat--accent:hover .ew-stat__hint {
   thead th {
     font-size: 12px;
     font-weight: 700;
-    color: $cocoa-soft;
+    color: $ink-soft;
   }
 
   th:first-child,
@@ -1998,17 +1998,17 @@ div.ew-stat--accent:hover .ew-stat__hint {
   }
 
   tbody th a {
-    color: $cocoa;
+    color: $ink;
     font-weight: 600;
     text-decoration: none;
 
     &:hover {
-      color: $bronze;
+      color: $graphite;
     }
   }
 
   tr.is-current {
-    background: rgb(143 96 48 / 0.07);
+    background: rgb(47 45 42 / 0.07);
   }
 
   &__bar-col {
@@ -2017,7 +2017,7 @@ div.ew-stat--accent:hover .ew-stat__hint {
   }
 
   &__note {
-    color: $cocoa-soft;
+    color: $ink-soft;
     font-size: 12px;
   }
 }
@@ -2032,7 +2032,7 @@ div.ew-stat--accent:hover .ew-stat__hint {
     min-width: 2px;
     max-width: calc(100% - 40px);
     border-radius: 0 4px 4px 0;
-    background: $bronze;
+    background: $graphite;
     transition: width 0.6s $ease;
   }
 
@@ -2064,7 +2064,7 @@ div.ew-stat--accent:hover .ew-stat__hint {
     flex-direction: column;
     gap: 2px;
     min-width: 0;
-    color: $cocoa;
+    color: $ink;
     text-decoration: none;
   }
 
@@ -2074,7 +2074,7 @@ div.ew-stat--accent:hover .ew-stat__hint {
 
   &__meta {
     font-size: 12px;
-    color: $cocoa-soft;
+    color: $ink-soft;
     font-variant-numeric: lining-nums;
   }
 

@@ -15,7 +15,7 @@ export function Intro() {
           <SplitText
             as="h2"
             text={intro.statement}
-            className="mt-6 text-[clamp(2.1rem,1.4rem+2.6vw,3.6rem)] leading-[1.08] text-cocoa"
+            className="mt-6 text-[clamp(2.1rem,1.4rem+2.6vw,3.6rem)] leading-[1.08] text-ink"
             stagger={0.025}
           />
         </div>
@@ -25,16 +25,16 @@ export function Intro() {
             const Icon = icons[p.icon];
             return (
               <RevealItem as="li" key={p.title} className="group flex gap-5 py-7">
-                <span className="font-serif text-sm italic text-bronze/70">0{i + 1}</span>
+                <span className="font-serif text-sm italic text-graphite/70">0{i + 1}</span>
                 <div>
-                  <h3 className="flex items-center gap-3 font-serif text-2xl text-cocoa">
+                  <h3 className="flex items-center gap-3 font-serif text-2xl text-ink">
                     <Icon
-                      className="size-5 text-bronze transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110"
+                      className="size-5 text-graphite transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110"
                       strokeWidth={1.4}
                     />
                     {p.title}
                   </h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-cocoa-soft">{p.body}</p>
+                  <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{p.body}</p>
                 </div>
               </RevealItem>
             );

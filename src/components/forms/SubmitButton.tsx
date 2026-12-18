@@ -15,7 +15,7 @@ export function SubmitButton({ state, label }: { state: SubmitState; label: stri
       type="submit"
       disabled={state !== "idle"}
       aria-live="polite"
-      className="relative flex h-14 items-center justify-center overflow-hidden rounded-full bg-bronze text-[15px] font-semibold text-ivory shadow-[0_8px_20px_-8px_rgb(169_116_58/0.8)] transition-colors hover:bg-bronze-dark disabled:cursor-default"
+      className="relative flex h-14 items-center justify-center overflow-hidden rounded-full bg-graphite text-[15px] font-semibold text-surface shadow-[0_10px_24px_-12px_rgb(26_25_24/0.55)] transition-colors hover:bg-graphite-dark disabled:cursor-default"
       style={{ width: compact ? 56 : "auto", paddingInline: compact ? 0 : 32 }}
       whileTap={{ scale: 0.97 }}
       transition={{ layout: { duration: 0.45, ease: EASE_OUT } }}
@@ -35,7 +35,7 @@ export function SubmitButton({ state, label }: { state: SubmitState; label: stri
         {state === "sending" && (
           <m.span
             key="sending"
-            className="block size-5 rounded-full border-2 border-ivory/30 border-t-ivory"
+            className="block size-5 rounded-full border-2 border-surface/30 border-t-surface"
             initial={{ opacity: 0, scale: 0.6 }}
             animate={{ opacity: 1, scale: 1, rotate: 360 }}
             exit={{ opacity: 0, scale: 0.6 }}

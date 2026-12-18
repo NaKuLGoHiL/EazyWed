@@ -10,7 +10,6 @@ import { nav } from "@/content/site";
 import { EASE_OUT } from "@/lib/motion";
 import { Button } from "@/components/ui/Button";
 import { Wordmark } from "@/components/ui/Wordmark";
-import { LanguageChip } from "./LanguageChip";
 import { MobileMenu } from "./MobileMenu";
 import { useContact } from "@/components/layout/ContactProvider";
 
@@ -82,7 +81,7 @@ export function Navbar() {
             {/* Glass background fades in on scroll (opacity only — cheap to animate) */}
             <m.div
               aria-hidden
-              className="absolute inset-0 -z-10 rounded-full border border-hairline bg-ivory/75 shadow-[var(--shadow-warm)] backdrop-blur-xl"
+              className="absolute inset-0 -z-10 rounded-full border border-hairline bg-surface/75 shadow-[var(--shadow-soft)] backdrop-blur-xl"
               initial={false}
               animate={{ opacity: scrolled ? 1 : 0 }}
               transition={{ duration: 0.4, ease: EASE_OUT }}
@@ -103,14 +102,14 @@ export function Navbar() {
                         aria-current={active ? "page" : undefined}
                         onPointerEnter={() => setHovered(item.label)}
                         className={`relative flex items-center gap-2 rounded-full px-4 py-2 text-[14px] font-medium transition-colors duration-300 ${
-                          active ? "text-cocoa" : "text-cocoa-soft hover:text-cocoa"
+                          active ? "text-ink" : "text-ink-soft hover:text-ink"
                         }`}
                       >
                         <span className="relative flex size-1.5 items-center justify-center">
                           {active && (
                             <m.span
                               layoutId="nav-dot"
-                              className="absolute size-1.5 rounded-full bg-bronze"
+                              className="absolute size-1.5 rounded-full bg-clay"
                               transition={{ type: "spring", stiffness: 380, damping: 32 }}
                             />
                           )}
@@ -119,7 +118,7 @@ export function Navbar() {
                           {item.label}
                           <span
                             aria-hidden
-                            className="absolute -bottom-0.5 left-0 h-px w-full origin-center scale-x-0 bg-bronze/60 transition-transform duration-500 ease-[var(--ease-out-quint)]"
+                            className="absolute -bottom-0.5 left-0 h-px w-full origin-center scale-x-0 bg-graphite/60 transition-transform duration-500 ease-[var(--ease-out-quint)]"
                             style={{ transform: hovered === item.label && !active ? "scaleX(1)" : undefined }}
                           />
                         </span>
@@ -131,9 +130,6 @@ export function Navbar() {
             </nav>
 
             <div className="flex items-center gap-2">
-              <div className="hidden md:block">
-                <LanguageChip />
-              </div>
               <div className="hidden xl:block">
                 <Button
                   href={contact.whatsappMessageHref}
@@ -157,7 +153,7 @@ export function Navbar() {
                 aria-label="Open menu"
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"
-                className="flex size-11 items-center justify-center rounded-full border border-hairline bg-ivory/70 text-cocoa transition-colors hover:bg-ivory lg:hidden"
+                className="flex size-11 items-center justify-center rounded-full border border-hairline bg-surface/70 text-ink transition-colors hover:bg-surface lg:hidden"
               >
                 <Menu className="size-5" strokeWidth={1.6} />
               </button>

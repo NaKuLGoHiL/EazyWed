@@ -94,18 +94,18 @@ export function RegisterForm({ services }: { services: Pick<Service, "slug" | "s
       ref={form}
       noValidate
       onSubmit={onSubmit}
-      className="rounded-[var(--radius-frame)] border border-hairline bg-ivory/70 p-6 shadow-[var(--shadow-warm)] backdrop-blur sm:p-10"
+      className="rounded-[var(--radius-frame)] border border-hairline bg-surface/70 p-6 shadow-[var(--shadow-soft)] backdrop-blur sm:p-10"
     >
       {/* Progress */}
       <div>
         <div className="flex items-baseline justify-between">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-graphite">
             Step {step + 1} of {STEPS.length}
           </p>
           <AnimatePresence mode="wait" initial={false}>
             <m.p
               key={step}
-              className="font-serif text-2xl text-cocoa"
+              className="font-serif text-2xl text-ink"
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
@@ -116,7 +116,7 @@ export function RegisterForm({ services }: { services: Pick<Service, "slug" | "s
           </AnimatePresence>
         </div>
         <div
-          className="mt-4 h-1.5 overflow-hidden rounded-full bg-sand"
+          className="mt-4 h-1.5 overflow-hidden rounded-full bg-mist"
           role="progressbar"
           aria-valuemin={1}
           aria-valuemax={STEPS.length}
@@ -124,15 +124,15 @@ export function RegisterForm({ services }: { services: Pick<Service, "slug" | "s
           aria-label="Registration progress"
         >
           <m.div
-            className="h-full origin-left rounded-full bg-gradient-to-r from-gold to-bronze"
+            className="h-full origin-left rounded-full bg-gradient-to-r from-taupe to-graphite"
             initial={false}
             animate={{ scaleX: progress }}
             transition={{ type: "spring", stiffness: 160, damping: 26 }}
           />
         </div>
-        <ol className="mt-3 hidden grid-cols-4 gap-2 text-[12px] text-cocoa-soft sm:grid">
+        <ol className="mt-3 hidden grid-cols-4 gap-2 text-[12px] text-ink-soft sm:grid">
           {STEPS.map((s, i) => (
-            <li key={s} className={i <= step ? "text-cocoa" : ""}>
+            <li key={s} className={i <= step ? "text-ink" : ""}>
               {s}
             </li>
           ))}
@@ -230,34 +230,34 @@ export function RegisterForm({ services }: { services: Pick<Service, "slug" | "s
             />
           </div>
           <div>
-            <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-cocoa-soft">
+            <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-ink-soft">
               <input
                 type="checkbox"
                 name="consent"
                 value="yes"
                 required
                 aria-invalid={Boolean(errors.consent)}
-                className="mt-1 size-4 shrink-0 accent-bronze"
+                className="mt-1 size-4 shrink-0 accent-graphite"
               />
               <span>
                 I agree to EazyWed’s{" "}
-                <Link href="/privacy-policy" className="text-cocoa underline underline-offset-2">
+                <Link href="/privacy-policy" className="text-ink underline underline-offset-2">
                   Privacy Policy
                 </Link>{" "}
                 and{" "}
-                <Link href="/terms-and-conditions" className="text-cocoa underline underline-offset-2">
+                <Link href="/terms-and-conditions" className="text-ink underline underline-offset-2">
                   Terms
                 </Link>
                 , and to be contacted about my registration.
               </span>
             </label>
-            {errors.consent && <p className="mt-1.5 pl-7 text-[13px] text-rose">{errors.consent}</p>}
+            {errors.consent && <p className="mt-1.5 pl-7 text-[13px] text-clay">{errors.consent}</p>}
           </div>
         </Step>
       </div>
 
       {serverError && (
-        <p role="alert" className="mt-6 rounded-2xl bg-rose/10 px-4 py-3 text-sm text-rose">
+        <p role="alert" className="mt-6 rounded-2xl bg-clay/10 px-4 py-3 text-sm text-clay">
           {serverError}
         </p>
       )}
@@ -267,7 +267,7 @@ export function RegisterForm({ services }: { services: Pick<Service, "slug" | "s
           <button
             type="button"
             onClick={() => go(step - 1)}
-            className="group inline-flex h-12 items-center gap-2 rounded-full px-4 text-sm font-semibold text-cocoa transition-colors hover:bg-cream"
+            className="group inline-flex h-12 items-center gap-2 rounded-full px-4 text-sm font-semibold text-ink transition-colors hover:bg-paper"
           >
             <ArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-0.5" /> Back
           </button>
@@ -277,7 +277,7 @@ export function RegisterForm({ services }: { services: Pick<Service, "slug" | "s
         {step < STEPS.length - 1 ? (
           <button
             type="submit"
-            className="group inline-flex h-14 items-center gap-2 rounded-full bg-cocoa px-8 text-[15px] font-semibold text-ivory transition-[background-color,transform] hover:bg-cocoa/90 active:scale-[0.97]"
+            className="group inline-flex h-14 items-center gap-2 rounded-full bg-ink px-8 text-[15px] font-semibold text-surface transition-[background-color,transform] hover:bg-ink/90 active:scale-[0.97]"
           >
             Continue <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
           </button>

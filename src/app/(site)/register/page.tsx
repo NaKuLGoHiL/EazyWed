@@ -31,36 +31,36 @@ export default async function RegisterPage() {
       <section className="container-page pb-10">
         <div className="grid items-start gap-6 lg:grid-cols-[1fr_1.6fr]">
           <Reveal className="space-y-6 lg:sticky lg:top-28">
-            <div className="rounded-[var(--radius-frame)] bg-cocoa p-8 text-ivory sm:p-10">
+            <div className="on-dark rounded-[var(--radius-frame)] bg-ink p-8 text-surface sm:p-10">
               <h2 className="font-serif text-3xl">What happens next</h2>
               <ol className="mt-8 space-y-6">
                 {next.map((n, i) => (
                   <li key={n.title} className="flex gap-4">
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-gold/40 font-serif text-gold">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-taupe/40 font-serif text-taupe">
                       {i + 1}
                     </span>
                     <span>
                       <span className="block font-serif text-xl">{n.title}</span>
-                      <span className="mt-1 block text-sm text-ivory/60">{n.body}</span>
+                      <span className="mt-1 block text-sm text-surface/60">{n.body}</span>
                     </span>
                   </li>
                 ))}
               </ol>
             </div>
-            <div className="rounded-[var(--radius-card)] border border-hairline bg-ivory p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">{signature.shortTitle}</p>
+            <div className="rounded-[var(--radius-card)] border border-hairline bg-surface p-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-graphite">{signature.shortTitle}</p>
               <p className="mt-2 flex items-baseline gap-2">
-                <span className="font-serif text-4xl font-semibold text-cocoa">{signature.price}</span>
-                <span className="text-sm text-cocoa-soft">{signature.priceUnit}</span>
+                <span className="font-serif text-4xl font-normal tracking-[-0.03em] text-ink lining">{signature.price}</span>
+                <span className="text-sm text-ink-soft">{signature.priceUnit}</span>
               </p>
-              <p className="mt-2 text-sm text-cocoa-soft">
+              <p className="mt-2 text-sm text-ink-soft">
                 {signature.priceNote && `${signature.priceNote}. `}
-                <Link href="/pricing" className="font-semibold text-cocoa underline underline-offset-2">
+                <Link href="/pricing" className="font-semibold text-ink underline underline-offset-2">
                   See all services
                 </Link>
               </p>
-              <p className="mt-5 flex items-center gap-2 border-t border-hairline pt-5 text-xs text-cocoa-soft">
-                <Lock className="size-3.5 text-bronze" /> Your details stay private and are never sold.
+              <p className="mt-5 flex items-center gap-2 border-t border-hairline pt-5 text-xs text-ink-soft">
+                <Lock className="size-3.5 text-graphite" /> Your details stay private and are never sold.
               </p>
             </div>
           </Reveal>

@@ -46,8 +46,8 @@ export default async function PricingPage() {
                   id={s.slug}
                   className={`group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-frame)] ${
                     s.recommended
-                      ? "shimmer-border animate-shimmer shadow-[var(--shadow-warm-lg)]"
-                      : "border border-hairline bg-ivory"
+                      ? "shimmer-border animate-shimmer shadow-[var(--shadow-soft-lg)]"
+                      : "border border-hairline bg-surface"
                   }`}
                 >
                   <ViewTransition name={`service-art-${s.slug}`} share="morph" default="none">
@@ -56,31 +56,31 @@ export default async function PricingPage() {
                     </div>
                   </ViewTransition>
                   {s.recommended && (
-                    <span className="absolute left-6 top-6 rounded-full bg-cocoa px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+                    <span className="absolute left-6 top-6 rounded-full bg-ink px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-taupe">
                       Recommended
                     </span>
                   )}
                   <div className="flex flex-1 flex-col px-7 pb-8 pt-5">
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">{s.tagline}</p>
-                    <h2 className="mt-3 font-serif text-[32px] leading-[1.05] text-cocoa">{s.title}</h2>
-                    <p className="mt-4 text-[15px] leading-relaxed text-cocoa-soft">{s.description}</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-graphite">{s.tagline}</p>
+                    <h2 className="mt-3 font-serif text-[32px] leading-[1.05] text-ink">{s.title}</h2>
+                    <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">{s.description}</p>
 
                     <p className="mt-7 flex items-baseline gap-2">
-                      <span className="font-serif text-5xl font-semibold tracking-[-0.02em] text-cocoa">{s.price}</span>
-                      <span className="text-sm text-cocoa-soft">{s.priceUnit}</span>
+                      <span className="font-serif text-5xl font-normal tracking-[-0.035em] text-ink lining">{s.price}</span>
+                      <span className="text-sm text-ink-soft">{s.priceUnit}</span>
                     </p>
-                    {s.priceNote && <p className="mt-1 text-xs text-bronze">{s.priceNote}</p>}
+                    {s.priceNote && <p className="mt-1 text-xs text-graphite">{s.priceNote}</p>}
 
-                    <ul className="mt-7 flex-1 space-y-3 border-t border-hairline pt-7 text-[15px] text-cocoa">
+                    <ul className="mt-7 flex-1 space-y-3 border-t border-hairline pt-7 text-[15px] text-ink">
                       {[...s.features, ...(s.details ?? [])].map((f) => (
                         <li key={f} className="flex gap-3">
-                          <Check className="mt-0.5 size-4 shrink-0 text-bronze" strokeWidth={2} />
+                          <Check className="mt-0.5 size-4 shrink-0 text-graphite" strokeWidth={2} />
                           {f}
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-6 rounded-2xl bg-cream px-4 py-3 text-sm text-cocoa-soft">
-                      <span className="font-semibold text-cocoa">Best for:</span> {s.bestFor}
+                    <p className="mt-6 rounded-2xl bg-paper px-4 py-3 text-sm text-ink-soft">
+                      <span className="font-semibold text-ink">Best for:</span> {s.bestFor}
                     </p>
                     <div className="mt-7">
                       <Button
@@ -101,11 +101,11 @@ export default async function PricingPage() {
         </RevealGroup>
 
         <Reveal>
-          <p className="mx-auto mt-10 flex max-w-3xl items-start gap-3 rounded-2xl border border-hairline bg-ivory px-5 py-4 text-sm text-cocoa-soft">
-            <Info className="mt-0.5 size-4 shrink-0 text-bronze" />
+          <p className="mx-auto mt-10 flex max-w-3xl items-start gap-3 rounded-2xl border border-hairline bg-surface px-5 py-4 text-sm text-ink-soft">
+            <Info className="mt-0.5 size-4 shrink-0 text-graphite" />
             <span>
               {pricingPage.refundNote}{" "}
-              <Link href="/refund-policy" className="font-semibold text-cocoa underline underline-offset-2">
+              <Link href="/refund-policy" className="font-semibold text-ink underline underline-offset-2">
                 Read the policy
               </Link>
             </span>
@@ -120,13 +120,13 @@ export default async function PricingPage() {
             <RevealItem
               as="li"
               key={title}
-              className="rounded-[var(--radius-card)] border border-hairline bg-ivory p-6 transition-[box-shadow,transform] duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-warm)]"
+              className="rounded-[var(--radius-card)] border border-hairline bg-surface p-6 transition-[box-shadow,transform] duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-soft)]"
             >
-              <span className="flex size-11 items-center justify-center rounded-xl bg-sand/70 text-bronze">
+              <span className="flex size-11 items-center justify-center rounded-xl bg-mist/70 text-graphite">
                 <Icon className="size-5" strokeWidth={1.5} />
               </span>
-              <h3 className="mt-5 font-serif text-xl text-cocoa">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-cocoa-soft">{body}</p>
+              <h3 className="mt-5 font-serif text-xl text-ink">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{body}</p>
             </RevealItem>
           ))}
         </RevealGroup>

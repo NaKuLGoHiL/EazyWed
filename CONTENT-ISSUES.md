@@ -53,4 +53,4 @@ This text is new: the client didn't provide it, so they should confirm it is acc
 - **Real numbers:** successful marriages, active members and similar counts would strengthen the stat cards.
 - **Photos:** real photos are needed for the services and for testimonials (with consent). Art-directed placeholders are used for now.
 - **Logo:** only a white, AI-generated PNG exists. A vector (SVG) logo in dark and light versions is needed. The header uses a text wordmark in the meantime.
-- **Language options:** Hindi and Gujarati appear as "coming soon" in the language picker. Remove them, or plan translations.
+- **Language options:** resolved. The site is English only; the language picker and the Gujarati/Sanskrit lines were removed (the founder quote and "Made in Heaven" motto are shown in English).
