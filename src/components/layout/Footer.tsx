@@ -19,7 +19,7 @@ const legal = [
 ];
 
 const linkClass =
-  "group inline-flex items-center gap-1 text-surface/70 transition-colors duration-300 hover:text-surface";
+  "group inline-flex min-h-10 items-center gap-1 text-surface/70 transition-colors duration-300 hover:text-surface lg:min-h-0";
 
 export async function Footer() {
   const [year, services, { contact, social }] = await Promise.all([currentYear(), getServices(), getSiteSettings()]);
@@ -38,7 +38,7 @@ export async function Footer() {
 
           <Reveal delay={0.05}>
             <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.25em] text-taupe">Explore</h2>
-            <ul className="mt-5 space-y-3 text-sm">
+            <ul className="mt-4 space-y-0.5 text-sm lg:mt-5 lg:space-y-3">
               {nav.map((n) => (
                 <li key={n.label}>
                   <Link href={n.href} className={linkClass}>
@@ -51,7 +51,7 @@ export async function Footer() {
 
           <Reveal delay={0.1}>
             <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.25em] text-taupe">Services</h2>
-            <ul className="mt-5 space-y-3 text-sm">
+            <ul className="mt-4 space-y-0.5 text-sm lg:mt-5 lg:space-y-3">
               {services.map((s) => (
                 <li key={s.slug}>
                   <Link href={`/pricing#${s.slug}`} className={linkClass}>
@@ -69,7 +69,7 @@ export async function Footer() {
 
           <Reveal delay={0.15}>
             <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.25em] text-taupe">Visit & talk</h2>
-            <ul className="mt-5 space-y-4 text-sm">
+            <ul className="mt-4 space-y-1 text-sm lg:mt-5 lg:space-y-4">
               <li>
                 <a href={contact.phoneHref} className={linkClass}>
                   <Phone className="mr-1 size-4 text-taupe" strokeWidth={1.5} /> {contact.phone}

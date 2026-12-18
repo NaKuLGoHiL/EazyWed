@@ -69,6 +69,18 @@
     text-rendering: optimizeLegibility;
   }
 
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  @supports (overflow: clip) {
+    html,
+    body {
+      overflow-x: clip;
+    }
+  }
+
   body {
     background: var(--color-paper);
     color: var(--color-ink);

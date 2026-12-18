@@ -62,7 +62,7 @@ export async function Services() {
                     </Button>
                     <Link
                       href={`/pricing#${s.slug}`}
-                      className="group/link inline-flex items-center gap-1.5 text-sm font-semibold text-ink"
+                      className="group/link inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ink"
                     >
                       View details
                       <ArrowRight className="size-4 transition-transform duration-500 group-hover/link:translate-x-1" />

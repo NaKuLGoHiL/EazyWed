@@ -30,6 +30,13 @@ export function Stats({ stats }: { stats: Stat[] }) {
   );
 }
 
+/** Big for short values ("2015"), smaller for long words so they never spill out of the card. */
+function valueSize(stat: Stat) {
+  const text = stat.countTo !== undefined ? `${stat.countTo}${stat.suffix ?? ""}` : String(stat.value ?? "");
+  const fit = Math.floor(100 / (Math.max(text.length, 4) * 0.58));
+  return `min(2.9rem, ${fit}cqi)`;
+}
+
 function StatCard({ stat, inverted }: { stat: Stat; inverted: boolean }) {
   const Icon = icons[stat.icon];
   const base = inverted
@@ -38,7 +45,7 @@ function StatCard({ stat, inverted }: { stat: Stat; inverted: boolean }) {
 
   return (
     <div
-      className={`group relative flex h-full min-h-[148px] flex-col justify-between rounded-[var(--radius-card)] border p-5 transition-[box-shadow,transform] duration-500 ease-[var(--ease-out-quint)] hover:-translate-y-1 ${base}`}
+      className={`@container group relative flex h-full min-h-[148px] flex-col justify-between rounded-[var(--radius-card)] border p-5 transition-[box-shadow,transform] duration-500 ease-[var(--ease-out-quint)] hover:-translate-y-1 ${base}`}
     >
       <div className="flex items-start justify-between">
         <span
@@ -60,7 +67,10 @@ function StatCard({ stat, inverted }: { stat: Stat; inverted: boolean }) {
       </div>
       <div className="mt-5">
         <p className={`text-[13px] ${inverted ? "text-surface/60" : "text-ink-soft"}`}>{stat.label}</p>
-        <p className="mt-2 font-serif text-[clamp(2.25rem,1.6rem+1.6vw,2.9rem)] font-light leading-none tracking-[-0.035em] lining">
+        <p
+          className="mt-2 font-serif font-light leading-none tracking-[-0.035em] lining"
+          style={{ fontSize: valueSize(stat) }}
+        >
           {stat.countTo !== undefined ? <CountUp to={stat.countTo} suffix={stat.suffix} /> : stat.value}
         </p>
       </div>

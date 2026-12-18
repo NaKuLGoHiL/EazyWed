@@ -52,7 +52,7 @@ export function MatchFinder() {
         onSubmit={submit}
         role="search"
         aria-label="Start your match search"
-        className="hidden h-[78px] items-center rounded-full border border-surface/60 bg-surface p-2 shadow-[var(--shadow-soft-lg)] md:flex"
+        className="hidden h-[78px] items-center rounded-full border border-surface/60 bg-surface p-2 shadow-[var(--shadow-soft-lg)] lg:flex"
         initial={{ opacity: 0, y: 60 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 140, damping: 20, delay: 0.75 }}
@@ -89,7 +89,7 @@ export function MatchFinder() {
               value={values.city}
               onChange={(e) => setValues((s) => ({ ...s, city: e.target.value }))}
               placeholder={matchFinder.city.placeholder}
-              className="w-full bg-transparent text-[15px] text-ink outline-none placeholder:text-ink-soft/60"
+              className="w-full bg-transparent text-[16px] text-ink outline-none placeholder:text-ink-soft/60"
             />
           </span>
         </label>
@@ -115,7 +115,7 @@ export function MatchFinder() {
       <m.button
         type="button"
         onClick={() => setSheetOpen(true)}
-        className="flex h-16 w-full items-center gap-3 rounded-full bg-surface pl-5 pr-2 text-left shadow-[var(--shadow-soft-lg)] md:hidden"
+        className="flex h-16 w-full items-center gap-3 rounded-full bg-surface pl-5 pr-2 text-left shadow-[var(--shadow-soft-lg)] lg:hidden"
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 140, damping: 20, delay: 0.75 }}
@@ -188,7 +188,7 @@ function MatchSheet({
   }
 
   return (
-    <div className="fixed inset-0 z-[70] md:hidden" role="dialog" aria-modal="true" aria-label="Find your match">
+    <div className="fixed inset-0 z-[70] lg:hidden" role="dialog" aria-modal="true" aria-label="Find your match">
       <m.div
         className="absolute inset-0 bg-ink/50 backdrop-blur-sm"
         initial={{ opacity: 0 }}

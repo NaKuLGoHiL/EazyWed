@@ -91,7 +91,7 @@ export function Navbar() {
               <Wordmark />
             </Link>
 
-            <nav aria-label="Main" className="hidden lg:block">
+            <nav aria-label="Main" className="hidden xl:block">
               <ul className="flex items-center gap-1" onPointerLeave={() => setHovered(null)}>
                 {nav.map((item) => {
                   const active = isActive(item.href, pathname, section);
@@ -153,7 +153,7 @@ export function Navbar() {
                 aria-label="Open menu"
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"
-                className="flex size-11 items-center justify-center rounded-full border border-hairline bg-surface/70 text-ink transition-colors hover:bg-surface lg:hidden"
+                className="flex size-11 items-center justify-center rounded-full border border-hairline bg-surface/70 text-ink transition-colors hover:bg-surface xl:hidden"
               >
                 <Menu className="size-5" strokeWidth={1.6} />
               </button>
