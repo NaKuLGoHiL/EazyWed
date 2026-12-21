@@ -6,6 +6,7 @@ import { useRef } from "react";
 import { founder as founderStatic } from "@/content/site";
 import { Reveal } from "@/components/motion/Reveal";
 import { Eyebrow } from "@/components/ui/SectionHeading";
+import { Pillars } from "./Intro";
 
 export function Founder({ paragraphs }: { paragraphs: string[] }) {
   const founder = { ...founderStatic, paragraphs };
@@ -19,7 +20,7 @@ export function Founder({ paragraphs }: { paragraphs: string[] }) {
   const imageScale = useTransform(scrollYProgress, [0, 1], [1.18, 1.04]);
 
   return (
-    <section id="about" ref={ref} className="scroll-mt-28 overflow-hidden bg-surface py-16 sm:py-24 md:py-36">
+    <section id="about" ref={ref} className="scroll-mt-28 overflow-hidden bg-surface py-16 sm:py-20 md:py-24">
       <div className="container-page grid items-center gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
         {/* Arch portrait */}
         <div className="relative mx-auto w-full max-w-[420px]">
@@ -74,6 +75,11 @@ export function Founder({ paragraphs }: { paragraphs: string[] }) {
             </figure>
           </Reveal>
         </div>
+      </div>
+
+      {/* Why EazyWed: the three pillars, part of the About section */}
+      <div className="container-page mt-16 md:mt-24">
+        <Pillars />
       </div>
     </section>
   );

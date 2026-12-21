@@ -109,7 +109,7 @@ export function Navbar() {
                           {active && (
                             <m.span
                               layoutId="nav-dot"
-                              className="absolute size-1.5 rounded-full bg-clay"
+                              className="absolute size-1.5 rounded-full bg-blush"
                               transition={{ type: "spring", stiffness: 380, damping: 32 }}
                             />
                           )}

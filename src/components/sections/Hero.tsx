@@ -1,14 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { m } from "motion/react";
 import { Flower2, Gem, Heart, Sparkles } from "lucide-react";
 import { founder, hero as heroStatic } from "@/content/site";
 import type { HomepageContent } from "@/lib/cms";
 import { EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
 import { SplitText } from "@/components/motion/SplitText";
-import { SCROLL_FX_QUERY, useMediaQuery } from "@/lib/useMediaQuery";
 import { MatchFinder } from "./MatchFinder";
 import { PetalFall } from "@/components/fx/PetalFall";
 
@@ -16,31 +14,19 @@ const avatars = [{ Icon: Heart }, { Icon: Gem }, { Icon: Flower2 }, { Icon: Spar
 
 export function Hero({ content }: { content: HomepageContent["hero"] }) {
   const hero = { ...heroStatic, ...content };
-  const ref = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
-  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "-18%"]);
-  // Desktop: the photo starts edge to edge and tucks into the rounded card
-  const fx = useMediaQuery(SCROLL_FX_QUERY);
-  const tuck = useTransform(scrollYProgress, [0, 0.3], [0, 1]);
-
   return (
-    <section ref={ref} aria-label="Introduction" className={fx ? "pt-[92px]" : "container-page pt-[92px]"}>
-      {/* Framed hero card. Desktop: full-bleed photo that tucks into the frame on scroll.
-          Elsewhere: opens from an inset, rounded rectangle on load. */}
+    <section aria-label="Introduction" className="pt-[92px]">
+      {/* Full-bleed hero photo, edge to edge on every screen and steady while
+          scrolling (--tuck fixed at 0). Content stays in the page container. */}
       <m.div
-        key={fx ? "fx" : "static"}
-        className={`relative isolate h-[calc(100svh-110px)] max-h-[880px] min-h-[600px] overflow-hidden bg-wine-deep md:min-h-[640px] ${
-          fx ? "hero-tuck" : "rounded-[var(--radius-frame)]"
-        }`}
-        style={fx ? ({ "--tuck": tuck } as unknown as React.CSSProperties) : undefined}
-        initial={fx ? { opacity: 0 } : { clipPath: "inset(6% 4% 6% 4% round 48px)", scale: 0.96 }}
-        animate={fx ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0% round 32px)", scale: 1 }}
-        transition={{ duration: fx ? 0.8 : 1.1, ease: EASE_IN_OUT }}
+        className="hero-tuck relative isolate h-[calc(100svh-110px)] max-h-[880px] min-h-[600px] overflow-hidden bg-wine-deep md:min-h-[640px]"
+        style={{ "--tuck": 0 } as React.CSSProperties}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, ease: EASE_IN_OUT }}
       >
-        {/* Photo: slow Ken Burns on load + scroll parallax */}
-        <m.div className="absolute inset-0 -z-20" style={reduced ? undefined : { y: imageY }}>
+        {/* Photo: slow Ken Burns on load */}
+        <m.div className="absolute inset-0 -z-20">
           <m.div
             className="absolute inset-0"
             initial={{ scale: 1.12 }}
@@ -52,7 +38,7 @@ export function Hero({ content }: { content: HomepageContent["hero"] }) {
               alt={hero.image.alt}
               fill
               priority
-              sizes="(min-width: 1320px) 1240px, 100vw"
+              sizes="100vw"
               className="object-cover object-[60%_center]"
             />
           </m.div>
@@ -61,7 +47,7 @@ export function Hero({ content }: { content: HomepageContent["hero"] }) {
         {/* Readability gradients */}
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(46_12_22/0.8)_0%,rgb(56_14_26/0.5)_38%,rgb(56_14_26/0.04)_70%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(59_24_53/0.8)_0%,rgb(59_24_53/0.5)_38%,rgb(59_24_53/0.04)_70%)]"
         />
         <div
           aria-hidden
@@ -72,11 +58,10 @@ export function Hero({ content }: { content: HomepageContent["hero"] }) {
         <PetalFall className="z-[1]" />
 
         {/* Everything on top of the photo sits in the card's final frame */}
-        <div className={fx ? "hero-frame" : "absolute inset-0"}>
+        <div className="hero-frame">
         {/* Headline block */}
         <m.div
           className="relative z-10 flex h-full flex-col px-5 pt-8 sm:px-10 sm:pt-14 lg:px-16 lg:pt-20"
-          style={reduced ? undefined : { y: contentY }}
         >
           <m.p
             className="inline-flex w-fit items-center gap-2 whitespace-nowrap rounded-full border border-surface/20 bg-surface/10 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-surface/90 backdrop-blur-md sm:text-[11px] sm:tracking-[0.28em]"

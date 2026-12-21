@@ -1,17 +1,19 @@
-// EazyWed admin theme — matches the website (src/app/globals.css).
+// EazyWed admin theme — matches the website palette (src/app/globals.css):
+// Wine Red #9D174D, Dusty Rose #E8A0A8, Champagne Gold #C6A15B, Warm Ivory #FFFAF6,
+// White #FFFFFF, Deep Plum #3B1835, Charcoal #484048, Dark Wine #831843, Pale Rose #F0DFE3.
 // Payload's own styles live in a lower cascade layer, so these win.
 
-$paper: #f4f3ef;
-$surface: #fcfbf9;
-$mist: #e6e3dd;
-$graphite: #2f2d2a;
-$graphite-dark: #151413;
-$taupe: #a69b8b;
-$ink: #1a1918;
-$ink-soft: #5d5a55;
-$hairline: rgb(26 25 24 / 0.09);
-$shadow: 0 1px 2px rgb(26 25 24 / 0.04), 0 12px 32px -12px rgb(26 25 24 / 0.12);
-$shadow-lg: 0 2px 4px rgb(26 25 24 / 0.05), 0 24px 48px -16px rgb(26 25 24 / 0.22);
+$paper: #fffaf6;          // Warm Ivory
+$surface: #ffffff;        // Pure White
+$mist: #f0dfe3;           // Pale Rose
+$graphite: #9d174d;       // Wine Red (primary)
+$graphite-dark: #831843;  // Dark Wine (hover)
+$taupe: #c6a15b;          // Champagne Gold (accent)
+$ink: #3b1835;            // Deep Plum (headings)
+$ink-soft: #484048;       // Charcoal (body)
+$hairline: #f0dfe3;       // Pale Rose (borders)
+$shadow: 0 1px 2px rgb(59 24 53 / 0.04), 0 12px 32px -12px rgb(59 24 53 / 0.12);
+$shadow-lg: 0 2px 4px rgb(59 24 53 / 0.05), 0 24px 48px -16px rgb(59 24 53 / 0.22);
 $ease: cubic-bezier(0.22, 1, 0.36, 1);
 
 // ---------------------------------------------------------------- tokens
@@ -19,37 +21,37 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
 html[data-theme='light'] {
   // Warm neutral scale (ivory → cocoa) replacing Payload's greys
   --color-base-0: #{$surface};
-  --color-base-50: #f6f5f2;
-  --color-base-100: #efeeea;
-  --color-base-150: #e6e4df;
-  --color-base-200: #dcd9d3;
-  --color-base-250: #cfccc5;
-  --color-base-300: #c1bdb5;
-  --color-base-350: #b2aea5;
-  --color-base-400: #a29e95;
-  --color-base-450: #918d85;
-  --color-base-500: #807c75;
-  --color-base-550: #6f6b65;
-  --color-base-600: #5f5c57;
-  --color-base-650: #514e4a;
-  --color-base-700: #45423f;
-  --color-base-750: #3a3835;
-  --color-base-800: #302e2c;
-  --color-base-850: #262423;
-  --color-base-900: #1e1d1c;
-  --color-base-950: #171615;
-  --color-base-1000: #0f0e0e;
+  --color-base-50: #f8f2ef;
+  --color-base-100: #f1ebe8;
+  --color-base-150: #e7e1df;
+  --color-base-200: #ddd6d5;
+  --color-base-250: #d0c8c8;
+  --color-base-300: #c2b9ba;
+  --color-base-350: #b3aaac;
+  --color-base-400: #a49a9d;
+  --color-base-450: #94898e;
+  --color-base-500: #84787e;
+  --color-base-550: #74686f;
+  --color-base-600: #665961;
+  --color-base-650: #594b54;
+  --color-base-700: #4e3f49;
+  --color-base-750: #443540;
+  --color-base-800: #3b2b37;
+  --color-base-850: #31212e;
+  --color-base-900: #2a1a27;
+  --color-base-950: #241320;
+  --color-base-1000: #1c0b19;
 
   --theme-bg: #{$paper};
   --theme-input-bg: #{$surface};
   --theme-text: #{$ink};
   --theme-border-color: #{$hairline};
 
-  --theme-success-50: #f2f1ee;
-  --theme-success-100: #e8e6e1;
-  --theme-success-150: #dcd9d3;
-  --theme-success-200: #cfcbc4;
-  --theme-success-250: #c1bcb4;
+  --theme-success-50: #fdf3f5;
+  --theme-success-100: #fbecee;
+  --theme-success-150: #f5dde2;
+  --theme-success-200: #f0cfd6;
+  --theme-success-250: #e8b8c2;
   --theme-success-500: #{$graphite};
   --theme-success-750: #{$graphite-dark};
 
@@ -68,7 +70,7 @@ body {
 }
 
 ::selection {
-  background: rgb(166 155 139 / 0.35);
+  background: rgb(198 161 91 / 0.35);
 }
 
 // Lining figures for counts and prices
@@ -80,7 +82,7 @@ body {
 }
 
 .ew-muted {
-  color: rgb(93 90 85 / 0.6);
+  color: rgb(72 64 72 / 0.6);
 }
 
 // Headings in the website's serif
@@ -109,7 +111,7 @@ a {
 
 // ---------------------------------------------------------------- header + nav
 .app-header__bg {
-  background: rgb(244 243 239 / 0.82);
+  background: rgb(255 250 246 / 0.82);
   backdrop-filter: saturate(1.4) blur(14px);
   border-bottom: 1px solid $hairline;
 }
@@ -136,14 +138,14 @@ a {
   transition: background 0.25s $ease, color 0.25s $ease;
 
   &:hover {
-    background: rgb(166 155 139 / 0.12);
+    background: rgb(198 161 91 / 0.12);
     color: $ink;
   }
 
   // Payload marks the current page with an indicator element; style the whole row
   &:has(.nav__link-indicator),
   &.active {
-    background: rgb(47 45 42 / 0.1);
+    background: rgb(157 23 77 / 0.1);
     color: $ink;
     font-weight: 600;
   }
@@ -195,13 +197,13 @@ a {
   background: $graphite;
   color: $surface;
   border-radius: 999px;
-  box-shadow: 0 8px 20px -10px rgb(47 45 42 / 0.6);
+  box-shadow: 0 8px 20px -10px rgb(157 23 77 / 0.6);
   transition: background 0.25s $ease, transform 0.25s $ease, box-shadow 0.25s $ease;
 
   &:hover:not(:disabled) {
     background: $graphite-dark;
     transform: translateY(-1px);
-    box-shadow: 0 12px 24px -10px rgb(21 20 19 / 0.6);
+    box-shadow: 0 12px 24px -10px rgb(131 24 67 / 0.6);
   }
 
   &:disabled,
@@ -234,26 +236,26 @@ a {
 .field-type .react-select .rs__control,
 .search-filter__input {
   border-radius: 12px;
-  border: 1px solid rgb(26 25 24 / 0.14);
+  border: 1px solid rgb(59 24 53 / 0.14);
   background: $surface;
   box-shadow: none;
   transition: border-color 0.2s $ease, box-shadow 0.2s $ease;
 
   &:hover {
-    border-color: rgb(26 25 24 / 0.28);
+    border-color: rgb(59 24 53 / 0.28);
   }
 
   &:focus,
   &:focus-within {
     border-color: $graphite;
-    box-shadow: 0 0 0 4px rgb(47 45 42 / 0.14);
+    box-shadow: 0 0 0 4px rgb(157 23 77 / 0.14);
     outline: none;
   }
 }
 
 .field-type .react-select .rs__control--is-focused {
   border-color: $graphite;
-  box-shadow: 0 0 0 4px rgb(47 45 42 / 0.14);
+  box-shadow: 0 0 0 4px rgb(157 23 77 / 0.14);
 }
 
 // Submitted lead values are read-only: show them as calm text, not disabled grey boxes
@@ -263,7 +265,7 @@ a {
 .field-type textarea:disabled {
   &,
   &:hover {
-    background: rgb(230 227 221 / 0.45);
+    background: rgb(240 223 227 / 0.45);
     color: $ink;
     -webkit-text-fill-color: $ink;
     border-color: transparent;
@@ -310,7 +312,7 @@ a {
 }
 
 .doc-controls {
-  background: rgb(244 243 239 / 0.88);
+  background: rgb(255 250 246 / 0.88);
   backdrop-filter: blur(12px);
   border-color: $hairline;
 }
@@ -372,7 +374,7 @@ a {
     transition: background 0.2s $ease;
 
     &:hover {
-      background: rgb(166 155 139 / 0.08) !important;
+      background: rgb(198 161 91 / 0.08) !important;
     }
 
     td {
@@ -415,8 +417,8 @@ a {
   }
 
   &--new {
-    background: #fbe3e9;
-    color: #b0244a;
+    background: #fbecee;
+    color: #9d174d;
   }
 
   &--contacted {
@@ -437,8 +439,8 @@ a {
 
   &--closed,
   &--inactive {
-    background: #e9e7e3;
-    color: #5d5a55;
+    background: #f7eef0;
+    color: #484048;
   }
 
   &--active {
@@ -447,13 +449,13 @@ a {
   }
 
   &--on-hold {
-    background: #ebe9e5;
-    color: #5d5a55;
+    background: #f7eef0;
+    color: #484048;
   }
 
   &--draft {
-    background: #ebe9e5;
-    color: #5d5a55;
+    background: #f7eef0;
+    color: #484048;
   }
 
   &--published {
@@ -494,8 +496,8 @@ a {
     padding: clamp(28px, 4vw, 48px);
     border-radius: 28px;
     background:
-      radial-gradient(120% 140% at 100% 0%, rgb(166 155 139 / 0.35), transparent 55%),
-      linear-gradient(135deg, #3a3734 0%, #211f1d 48%, $ink 100%);
+      radial-gradient(120% 140% at 100% 0%, rgb(198 161 91 / 0.35), transparent 55%),
+      linear-gradient(135deg, #9d174d 0%, #831843 48%, $ink 100%);
     color: $surface;
     box-shadow: $shadow-lg;
 
@@ -507,10 +509,10 @@ a {
       width: 420px;
       height: 420px;
       border-radius: 50%;
-      border: 1px solid rgb(252 251 249 / 0.14);
+      border: 1px solid rgb(255 255 255 / 0.14);
       box-shadow:
-        0 0 0 60px rgb(252 251 249 / 0.03),
-        0 0 0 120px rgb(252 251 249 / 0.02);
+        0 0 0 60px rgb(255 255 255 / 0.03),
+        0 0 0 120px rgb(255 255 255 / 0.02);
       pointer-events: none;
     }
 
@@ -526,7 +528,7 @@ a {
     color: $surface;
 
     em {
-      color: #d6d1c8;
+      color: #f0dfe3;
       font-weight: 500;
     }
   }
@@ -536,7 +538,7 @@ a {
     max-width: 52ch;
     font-size: 16px;
     line-height: 1.6;
-    color: rgb(252 251 249 / 0.78);
+    color: rgb(255 255 255 / 0.78);
   }
 
   &__stats {
@@ -623,7 +625,7 @@ a {
   &__hint {
     font-size: 12px;
     font-weight: 600;
-    color: rgb(93 90 85 / 0.7);
+    color: rgb(72 64 72 / 0.7);
     transition: color 0.25s $ease;
   }
 
@@ -633,15 +635,15 @@ a {
     color: $surface;
 
     .ew-stat__label {
-      color: rgb(252 251 249 / 0.7);
+      color: rgb(255 255 255 / 0.7);
     }
 
     .ew-stat__value {
-      color: #d6d1c8;
+      color: #f0dfe3;
     }
 
     .ew-stat__hint {
-      color: rgb(252 251 249 / 0.55);
+      color: rgb(255 255 255 / 0.55);
     }
 
     &:hover .ew-stat__hint {
@@ -694,7 +696,7 @@ a {
 .ew-empty {
   margin: 8px 0 0;
   padding: 28px;
-  border: 1px dashed rgb(26 25 24 / 0.18);
+  border: 1px dashed rgb(59 24 53 / 0.18);
   border-radius: 16px;
   color: $ink-soft;
   text-align: center;
@@ -722,7 +724,7 @@ a {
   transition: background 0.2s $ease;
 
   &:hover {
-    background: rgb(166 155 139 / 0.1);
+    background: rgb(198 161 91 / 0.1);
   }
 
   &__avatar {
@@ -732,7 +734,7 @@ a {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #efede9, #d6d1c8);
+    background: linear-gradient(135deg, #fbecee, #f0dfe3);
     color: $graphite-dark;
     font-family: var(--font-serif);
     font-size: 1.25rem;
@@ -767,7 +769,7 @@ a {
 
   &__time {
     font-size: 12px;
-    color: rgb(93 90 85 / 0.75);
+    color: rgb(72 64 72 / 0.75);
   }
 }
 
@@ -822,8 +824,8 @@ a {
     display: flex;
     justify-content: space-between;
     padding: 12px 0;
-    border-top: 1px solid rgb(252 251 249 / 0.1);
-    color: rgb(252 251 249 / 0.85);
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    color: rgb(255 255 255 / 0.85);
     font-size: 14px;
     font-weight: 500;
     text-decoration: none;
@@ -859,7 +861,7 @@ a {
 
   &:hover {
     transform: translateY(-2px);
-    border-color: rgb(47 45 42 / 0.3);
+    border-color: rgb(157 23 77 / 0.3);
     box-shadow: $shadow;
   }
 }
@@ -874,7 +876,7 @@ a {
 .template-minimal {
   min-height: 100dvh;
   background:
-    linear-gradient(115deg, rgb(26 25 24 / 0.9) 0%, rgb(26 25 24 / 0.55) 45%, rgb(26 25 24 / 0.25) 100%),
+    linear-gradient(115deg, rgb(59 24 53 / 0.9) 0%, rgb(59 24 53 / 0.55) 45%, rgb(59 24 53 / 0.25) 100%),
     url('/images/hero.jpg') center / cover no-repeat;
   background-color: $ink;
 }
@@ -883,7 +885,7 @@ a {
   width: min(100% - 32px, 460px);
   padding: clamp(28px, 5vw, 44px);
   border-radius: 28px;
-  background: rgb(252 251 249 / 0.96);
+  background: rgb(255 255 255 / 0.96);
   backdrop-filter: blur(18px);
   box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.55);
   animation: ew-rise 0.9s $ease both;
@@ -954,14 +956,14 @@ a {
   line-height: 1.75;
   color: $ink;
   background: $surface;
-  border: 1px solid rgb(26 25 24 / 0.14);
+  border: 1px solid rgb(59 24 53 / 0.14);
   border-radius: 16px;
   padding: 8px 4px;
   transition: border-color 0.2s $ease, box-shadow 0.2s $ease;
 
   &:focus-within {
     border-color: $graphite;
-    box-shadow: 0 0 0 4px rgb(47 45 42 / 0.14);
+    box-shadow: 0 0 0 4px rgb(157 23 77 / 0.14);
   }
 
   h1,
@@ -988,11 +990,11 @@ a {
 // ================================================================ CRM
 // Custom pages: Pipeline, Match finder, Reports (+ sidebar actions)
 
-$stage-new: #b0244a;
+$stage-new: #9d174d;
 $stage-contacted: #8a5a12;
 $stage-meeting: #2d5684;
 $stage-signed: #2f6b3a;
-$stage-closed: #8a857d;
+$stage-closed: #8a7f89;
 $wa: #1f8f4e;
 
 .ew-page {
@@ -1033,7 +1035,7 @@ $wa: #1f8f4e;
   width: 100%;
   min-height: 40px;
   padding: 8px 12px;
-  border: 1px solid rgb(26 25 24 / 0.14);
+  border: 1px solid rgb(59 24 53 / 0.14);
   border-radius: 12px;
   background: $surface;
   color: $ink;
@@ -1044,7 +1046,7 @@ $wa: #1f8f4e;
   &:focus {
     outline: none;
     border-color: $graphite;
-    box-shadow: 0 0 0 3px rgb(47 45 42 / 0.15);
+    box-shadow: 0 0 0 3px rgb(157 23 77 / 0.15);
   }
 
   &--sm {
@@ -1091,7 +1093,7 @@ $wa: #1f8f4e;
     color: $graphite;
 
     &:hover {
-      background: rgb(47 45 42 / 0.08);
+      background: rgb(157 23 77 / 0.08);
       color: $graphite-dark;
     }
   }
@@ -1107,7 +1109,7 @@ $wa: #1f8f4e;
   display: inline-flex;
   padding: 3px;
   border-radius: 999px;
-  background: rgb(26 25 24 / 0.06);
+  background: rgb(59 24 53 / 0.06);
 
   button {
     padding: 6px 14px;
@@ -1124,7 +1126,7 @@ $wa: #1f8f4e;
     &[aria-pressed='true'] {
       background: $surface;
       color: $ink;
-      box-shadow: 0 1px 3px rgb(26 25 24 / 0.12);
+      box-shadow: 0 1px 3px rgb(59 24 53 / 0.12);
     }
   }
 }
@@ -1133,8 +1135,8 @@ $wa: #1f8f4e;
   margin: 0;
   padding: 12px 16px;
   border-radius: 12px;
-  background: #fbe3e9;
-  color: #8c1d3b;
+  background: #fbecee;
+  color: #831843;
   font-weight: 600;
 }
 
@@ -1148,8 +1150,8 @@ $wa: #1f8f4e;
   letter-spacing: 0.02em;
 
   &--overdue {
-    background: #fbe3e9;
-    color: #b0244a;
+    background: #fbecee;
+    color: #9d174d;
   }
 
   &--today {
@@ -1191,11 +1193,11 @@ $wa: #1f8f4e;
     transition: background 0.2s $ease, color 0.2s $ease;
 
     &:hover {
-      background: rgb(47 45 42 / 0.08);
+      background: rgb(157 23 77 / 0.08);
     }
 
     &.is-active {
-      background: rgb(47 45 42 / 0.12);
+      background: rgb(157 23 77 / 0.12);
       color: $graphite-dark;
     }
   }
@@ -1235,14 +1237,14 @@ $wa: #1f8f4e;
   min-height: 420px;
   padding: 12px;
   border-radius: 20px;
-  background: rgb(26 25 24 / 0.04);
+  background: rgb(59 24 53 / 0.04);
   border: 1px solid transparent;
   scroll-snap-align: start;
   transition: background 0.2s $ease, border-color 0.2s $ease;
 
   &.is-over {
-    background: rgb(47 45 42 / 0.1);
-    border-color: rgb(47 45 42 / 0.35);
+    background: rgb(157 23 77 / 0.1);
+    border-color: rgb(157 23 77 / 0.35);
   }
 
   &__head {
@@ -1301,9 +1303,9 @@ $wa: #1f8f4e;
   &__empty {
     margin: 0;
     padding: 24px 12px;
-    border: 1px dashed rgb(26 25 24 / 0.15);
+    border: 1px dashed rgb(59 24 53 / 0.15);
     border-radius: 14px;
-    color: rgb(93 90 85 / 0.7);
+    color: rgb(72 64 72 / 0.7);
     font-size: 13px;
     text-align: center;
   }
@@ -1332,7 +1334,7 @@ $wa: #1f8f4e;
   border-radius: 16px;
   background: $surface;
   border: 1px solid $hairline;
-  box-shadow: 0 1px 2px rgb(26 25 24 / 0.05);
+  box-shadow: 0 1px 2px rgb(59 24 53 / 0.05);
   transition: box-shadow 0.25s $ease, transform 0.25s $ease;
 
   .ew-card-wrap:hover & {
@@ -1340,11 +1342,11 @@ $wa: #1f8f4e;
   }
 
   &.is-overdue {
-    box-shadow: inset 3px 0 0 $stage-new, 0 1px 2px rgb(26 25 24 / 0.05);
+    box-shadow: inset 3px 0 0 $stage-new, 0 1px 2px rgb(59 24 53 / 0.05);
   }
 
   &.is-today {
-    box-shadow: inset 3px 0 0 $taupe, 0 1px 2px rgb(26 25 24 / 0.05);
+    box-shadow: inset 3px 0 0 $taupe, 0 1px 2px rgb(59 24 53 / 0.05);
   }
 
   &.is-overlay {
@@ -1362,7 +1364,7 @@ $wa: #1f8f4e;
 
   &__age {
     font-size: 11px;
-    color: rgb(93 90 85 / 0.75);
+    color: rgb(72 64 72 / 0.75);
   }
 
   &__name {
@@ -1458,8 +1460,8 @@ $wa: #1f8f4e;
   transition: background 0.2s $ease, color 0.2s $ease, border-color 0.2s $ease;
 
   &:hover {
-    border-color: rgb(26 25 24 / 0.2);
-    background: #f4f3ef;
+    border-color: rgb(59 24 53 / 0.2);
+    background: #fffaf6;
   }
 
   &--wa {
@@ -1498,7 +1500,7 @@ $wa: #1f8f4e;
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgb(15 14 14 / 0.45);
+  background: rgb(28 11 25 / 0.45);
   backdrop-filter: blur(3px);
   animation: ew-fade 0.2s $ease;
 
@@ -1584,7 +1586,7 @@ $wa: #1f8f4e;
     text-decoration: none;
 
     &:hover {
-      background: #f4f3ef;
+      background: #fffaf6;
     }
 
     &--wa {
@@ -1638,7 +1640,7 @@ $wa: #1f8f4e;
     margin: 0;
     font-size: 12px;
     font-weight: 600;
-    color: #b0244a;
+    color: #9d174d;
   }
 }
 
@@ -1653,7 +1655,7 @@ $wa: #1f8f4e;
     align-items: center;
     gap: 8px;
     padding: 8px 16px;
-    border: 1px solid rgb(26 25 24 / 0.14);
+    border: 1px solid rgb(59 24 53 / 0.14);
     border-radius: 999px;
     background: $surface;
     color: $ink;
@@ -1713,7 +1715,7 @@ $wa: #1f8f4e;
   &__subject {
     padding: 12px 14px;
     border-radius: 14px;
-    background: rgb(47 45 42 / 0.08);
+    background: rgb(157 23 77 / 0.08);
     font-size: 13px;
     line-height: 1.5;
 
@@ -1839,7 +1841,7 @@ $wa: #1f8f4e;
     &--empty {
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, #a69b8b, $graphite);
+      background: linear-gradient(135deg, #c6a15b, $graphite);
       color: $surface;
       font-family: var(--font-serif);
       font-size: 1.5rem;
@@ -1949,7 +1951,7 @@ div.ew-stat:hover {
 }
 
 div.ew-stat--accent:hover .ew-stat__hint {
-  color: rgb(252 251 249 / 0.55);
+  color: rgb(255 255 255 / 0.55);
 }
 
 .ew-stat__delta {
@@ -2008,7 +2010,7 @@ div.ew-stat--accent:hover .ew-stat__hint {
   }
 
   tr.is-current {
-    background: rgb(47 45 42 / 0.07);
+    background: rgb(157 23 77 / 0.07);
   }
 
   &__bar-col {

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { finalCta } from "@/content/site";
 import { getSiteSettings } from "@/lib/cms";
@@ -9,9 +10,9 @@ import { WeddingRings } from "@/components/fx/WeddingRings";
 export async function FinalCta() {
   const { contact } = await getSiteSettings();
   return (
-    <section className="container-page pt-10">
+    <section id="contact" className="container-page scroll-mt-28 pt-10">
       <Reveal>
-        <div className="relative isolate overflow-hidden rounded-[var(--radius-frame)] on-dark bg-[radial-gradient(120%_90%_at_50%_0%,#8a2c3c_0%,#5a1828_50%,#3a0e18_100%)] px-6 py-14 text-center text-paper sm:px-12 sm:py-20 md:py-28">
+        <div className="relative isolate overflow-hidden rounded-[var(--radius-frame)] on-dark bg-[radial-gradient(120%_90%_at_50%_0%,#9d174d_0%,#831843_50%,#3b1835_100%)] px-6 py-14 text-center text-paper sm:px-12 sm:py-20 md:py-28">
           {/* Slowly turning rings */}
           <div aria-hidden className="absolute left-1/2 top-1/2 -z-10 size-[900px] -translate-x-1/2 -translate-y-1/2">
             <div className="size-full animate-[spin_80s_linear_infinite] rounded-full border border-surface/10" />
@@ -39,6 +40,12 @@ export async function FinalCta() {
                 WhatsApp us
               </Button>
             </div>
+            <p className="mt-8 text-sm text-paper/70">
+              Have a question first?{" "}
+              <Link href="/faq" className="font-semibold text-paper underline underline-offset-4 hover:text-gold">
+                Read the FAQ
+              </Link>
+            </p>
           </Reveal>
         </div>
       </Reveal>

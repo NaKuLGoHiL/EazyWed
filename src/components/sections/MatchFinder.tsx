@@ -96,7 +96,7 @@ export function MatchFinder() {
         <div className="flex items-center gap-1.5 pl-2">
           <button
             type="submit"
-            className="group flex h-[58px] items-center gap-2 rounded-full bg-graphite px-7 text-[15px] font-semibold text-surface shadow-[0_10px_24px_-12px_rgb(94_26_38/0.5)] transition-[background-color,transform] duration-300 hover:bg-graphite-dark active:scale-[0.97]"
+            className="group flex h-[58px] items-center gap-2 rounded-full bg-graphite px-7 text-[15px] font-semibold text-surface shadow-[0_10px_24px_-12px_rgb(157_23_77/0.5)] transition-[background-color,transform] duration-300 hover:bg-graphite-dark active:scale-[0.97]"
           >
             <Search className="size-4" strokeWidth={2} />
             <RollingLabel>{matchFinder.submit}</RollingLabel>

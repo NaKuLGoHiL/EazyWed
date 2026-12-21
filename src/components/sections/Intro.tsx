@@ -31,7 +31,7 @@ const tones = [
 /** "Why EazyWed" as a bento grid: the statement plus three pillar cards. */
 export function Intro() {
   return (
-    <section className="container-page py-12 sm:py-20 md:py-32">
+    <section className="container-page py-12 sm:py-16 md:py-20">
       <RevealGroup as="ul" className="grid gap-4 md:gap-5 lg:grid-cols-6" stagger={0.1}>
         <RevealItem
           as="li"
@@ -71,5 +71,32 @@ export function Intro() {
         })}
       </RevealGroup>
     </section>
+  );
+}
+
+/** The three "Why EazyWed" pillars on their own, as a row (used inside the About section). */
+export function Pillars() {
+  return (
+    <RevealGroup as="ul" className="grid gap-4 md:grid-cols-3 md:gap-5" stagger={0.1}>
+      {intro.pillars.map((p, i) => {
+        const Icon = icons[p.icon];
+        const t = tones[i % tones.length];
+        return (
+          <RevealItem
+            as="li"
+            key={p.title}
+            className={`flex flex-col gap-6 rounded-[var(--radius-frame)] border p-6 sm:p-7 ${t.card.replace(/lg:col-span-\d/, "")}`}
+          >
+            <span className={`flex size-12 items-center justify-center rounded-2xl ${t.icon}`}>
+              <Icon className="size-5" strokeWidth={1.6} />
+            </span>
+            <div>
+              <h3 className="text-[clamp(1.25rem,1.15rem+0.4vw,1.45rem)] leading-tight">{p.title}</h3>
+              <p className={`mt-3 text-[15px] leading-relaxed ${t.body}`}>{p.body}</p>
+            </div>
+          </RevealItem>
+        );
+      })}
+    </RevealGroup>
   );
 }

@@ -44,7 +44,7 @@ export default async function PricingPage() {
               <Tilt className="h-full" max={3}>
                 <article
                   id={s.slug}
-                  className={`group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-frame)] ${
+                  className={`group relative flex h-full scroll-mt-28 flex-col overflow-hidden rounded-[var(--radius-frame)] ${
                     s.recommended
                       ? "shimmer-border animate-shimmer shadow-[var(--shadow-soft-lg)]"
                       : "border border-hairline bg-surface"

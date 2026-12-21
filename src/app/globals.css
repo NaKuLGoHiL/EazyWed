@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "lenis/dist/lenis.css";
 
 /* ------------------------------------------------------------------
  * Design tokens. Change the look of the whole site from here.
@@ -8,22 +7,23 @@
   /* Wedding palette, sampled from the hero photo: ivory and blush grounds,
      deep wine for dark surfaces, marigold gold as the accent.
      Gold (taupe) is never text on light surfaces: use gold-text there. */
-  --color-paper: #fbf6f1;
-  --color-surface: #fffdfa;
-  --color-mist: #f6e8e3;
-  --color-stone: #ecd3c9;
-  --color-graphite: #7a2533;
-  --color-graphite-dark: #5e1a26;
-  --color-wine: #7a2533;
-  --color-wine-deep: #4a1421;
-  --color-taupe: #dcb270;
-  --color-gold: #dcb270;
-  --color-gold-text: #8a5f24;
-  --color-rose: #a3405a;
-  --color-ink: #2b1519;
-  --color-ink-soft: #6b5256;
-  --color-clay: #a3405a;
-  --color-hairline: rgb(74 20 33 / 0.1);
+  --color-paper: #fffaf6;       /* Warm Ivory: page background */
+  --color-surface: #ffffff;     /* Pure White: cards */
+  --color-mist: #fbecee;        /* light Dusty Rose tint */
+  --color-stone: #f0dfe3;
+  --color-graphite: #9d174d;    /* Wine Red: primary */
+  --color-graphite-dark: #831843; /* Dark Wine: button hover */
+  --color-wine: #9d174d;
+  --color-wine-deep: #831843;   /* dark surfaces */
+  --color-taupe: #c6a15b;
+  --color-gold: #c6a15b;        /* Champagne Gold: accent */
+  --color-gold-text: #7f6227;
+  --color-rose: #9d174d;        /* accent words on light surfaces */
+  --color-blush: #e8a0a8;       /* Dusty Rose: secondary, decorative */
+  --color-ink: #3b1835;         /* Deep Plum: headings */
+  --color-ink-soft: #484048;    /* Charcoal: body text */
+  --color-clay: #9d174d;
+  --color-hairline: #f0dfe3;    /* Pale Rose: borders */
 
   /* "serif" is the display role: same family as text, heavier weights */
   --font-serif: var(--font-jakarta), system-ui, sans-serif;
@@ -32,8 +32,8 @@
   --radius-card: 20px;
   --radius-frame: 32px;
 
-  --shadow-soft: 0 1px 2px rgb(74 20 33 / 0.04), 0 12px 32px -14px rgb(74 20 33 / 0.18);
-  --shadow-soft-lg: 0 30px 60px -24px rgb(74 20 33 / 0.26);
+  --shadow-soft: 0 1px 2px rgb(59 24 53 / 0.04), 0 12px 32px -14px rgb(59 24 53 / 0.16);
+  --shadow-soft-lg: 0 30px 60px -24px rgb(59 24 53 / 0.24);
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
@@ -75,6 +75,9 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    /* Native smooth scrolling for in-page links (#about, #services, #faq);
+       turned off under prefers-reduced-motion below */
+    scroll-behavior: smooth;
   }
 
   html,
@@ -222,7 +225,7 @@
   position: absolute;
   inset-block: 0;
   width: 50.5%;
-  background: radial-gradient(120% 80% at 50% 40%, #6a1e2e 0%, var(--color-wine-deep) 60%, #2e0a13 100%);
+  background: radial-gradient(120% 80% at 50% 40%, #9d174d 0%, var(--color-wine-deep) 60%, #3b1835 100%);
   animation: 0.8s cubic-bezier(0.76, 0, 0.24, 1) 0.85s forwards;
 }
 .intro-curtain__panel--l { left: 0; animation-name: curtain-left; }
@@ -374,7 +377,7 @@ body {
   }
 
   .prose-ew p {
-    color: rgb(26 25 24 / 0.86);
+    color: var(--color-ink-soft);
   }
 
   /* Opening paragraph: a larger first line with a serif drop cap */
@@ -418,7 +421,7 @@ body {
     color: var(--color-graphite);
     font-weight: 600;
     text-decoration: underline;
-    text-decoration-color: rgb(26 25 24 / 0.3);
+    text-decoration-color: rgb(157 23 77 / 0.3);
     text-decoration-thickness: 1.5px;
     text-underline-offset: 4px;
     transition: text-decoration-color 0.25s;

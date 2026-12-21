@@ -6,7 +6,7 @@ import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTML
 import { ChevronDown } from "lucide-react";
 
 const shell =
-  "peer block w-full rounded-2xl border bg-surface px-4 pb-2.5 pt-6 text-[16px] text-ink outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-transparent focus:border-graphite focus:shadow-[0_0_0_4px_rgb(201_162_94/0.18)]";
+  "peer block w-full rounded-2xl border bg-surface px-4 pb-2.5 pt-6 text-[16px] text-ink outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-transparent focus:border-graphite focus:shadow-[0_0_0_4px_rgb(198_161_91/0.2)]";
 
 const floatingLabel =
   "pointer-events-none absolute left-4 top-[18px] origin-left text-[15px] text-ink-soft transition-all duration-300 ease-[var(--ease-out-quint)] peer-focus:top-2.5 peer-focus:text-[11px] peer-focus:font-semibold peer-focus:uppercase peer-focus:tracking-[0.14em] peer-focus:text-graphite peer-[:not(:placeholder-shown)]:top-2.5 peer-[:not(:placeholder-shown)]:text-[11px] peer-[:not(:placeholder-shown)]:font-semibold peer-[:not(:placeholder-shown)]:uppercase peer-[:not(:placeholder-shown)]:tracking-[0.14em]";

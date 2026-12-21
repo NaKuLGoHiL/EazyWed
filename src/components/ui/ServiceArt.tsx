@@ -1,9 +1,9 @@
 import { Gem, MessagesSquare, ScrollText } from "lucide-react";
 
 const art = {
-  "signature-match-program": { Icon: Gem, n: "01", from: "#fbeee8", to: "#efcfc6" },
-  "profile-design": { Icon: ScrollText, n: "02", from: "#fbf1e4", to: "#ecd2ad" },
-  "consulting-counselling": { Icon: MessagesSquare, n: "03", from: "#f8ece9", to: "#e3c3c4" },
+  "signature-match-program": { Icon: Gem, n: "01", from: "#fdf3f5", to: "#f0dfe3" },
+  "profile-design": { Icon: ScrollText, n: "02", from: "#fff8ee", to: "#ecdcb9" },
+  "consulting-counselling": { Icon: MessagesSquare, n: "03", from: "#fcf0f2", to: "#efc8cd" },
 } as const;
 
 /**
@@ -28,7 +28,7 @@ export function ServiceArt({
       className={`relative isolate overflow-hidden ${className}`}
       style={{
         background: dark
-          ? "radial-gradient(120% 100% at 85% 0%, #8a2c3c 0%, #5a1828 55%, #3a0e18 100%)"
+          ? "radial-gradient(120% 100% at 85% 0%, #9d174d 0%, #831843 55%, #3b1835 100%)"
           : `radial-gradient(120% 90% at 20% 10%, ${from} 0%, ${to} 100%)`,
       }}
     >

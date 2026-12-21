@@ -41,7 +41,7 @@ export function MobileActionBar() {
       {show && !typing && !formPage && (
         <m.nav
           aria-label="Quick actions"
-          className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-md items-center gap-2 rounded-full border border-hairline bg-surface/90 p-1.5 shadow-[0_18px_40px_-14px_rgb(74_20_33/0.4)] backdrop-blur-xl lg:hidden"
+          className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-md items-center gap-2 rounded-full border border-hairline bg-surface/90 p-1.5 shadow-[0_18px_40px_-14px_rgb(59_24_53/0.35)] backdrop-blur-xl lg:hidden"
           initial={{ y: 90, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 90, opacity: 0 }}

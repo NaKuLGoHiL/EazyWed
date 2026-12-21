@@ -1,8 +1,4 @@
-"use client";
-
-import { m, useScroll, useTransform, type MotionValue } from "motion/react";
-import { useRef, type ElementType } from "react";
-import { useMediaQuery, SCROLL_FX_QUERY } from "@/lib/useMediaQuery";
+import type { ElementType } from "react";
 
 type Token = { word: string; accent: boolean };
 
@@ -21,8 +17,8 @@ function tokenize(text: string): Token[] {
 }
 
 /**
- * Text that starts faint and lights up word by word as it scrolls through the
- * viewport. Static (fully lit) on small screens and for reduced motion.
+ * Statement text with "*word*" accents. It used to light up word by word on
+ * scroll; that effect was removed, so it now renders fully lit.
  */
 export function ScrollLitText({
   text,
@@ -33,40 +29,13 @@ export function ScrollLitText({
   as?: ElementType;
   className?: string;
 }) {
-  const ref = useRef<HTMLElement>(null);
-  const fx = useMediaQuery(SCROLL_FX_QUERY);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 45%"] });
-  const tokens = tokenize(text);
-
   return (
-    <Tag ref={ref} className={className}>
-      {tokens.map((t, i) => (
-        <Word key={i} token={t} index={i} total={tokens.length} progress={scrollYProgress} fx={fx} />
+    <Tag className={className}>
+      {tokenize(text).map((t, i) => (
+        <span key={i}>
+          <span className={t.accent ? "accent-word" : undefined}>{t.word}</span>{" "}
+        </span>
       ))}
     </Tag>
-  );
-}
-
-function Word({
-  token,
-  index,
-  total,
-  progress,
-  fx,
-}: {
-  token: Token;
-  index: number;
-  total: number;
-  progress: MotionValue<number>;
-  fx: boolean;
-}) {
-  const start = index / total;
-  const opacity = useTransform(progress, [start, Math.min(1, start + 1.5 / total)], [0.14, 1]);
-  return (
-    <>
-      <m.span className={token.accent ? "accent-word" : undefined} style={fx ? { opacity } : undefined}>
-        {token.word}
-      </m.span>{" "}
-    </>
   );
 }

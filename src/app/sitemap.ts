@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 import { getPosts } from "@/lib/cms";
 
-const routes = ["", "/pricing", "/register", "/contact", "/blog", "/privacy-policy", "/refund-policy", "/terms-and-conditions"];
+const routes = ["", "/pricing", "/faq", "/register", "/contact", "/blog", "/privacy-policy", "/refund-policy", "/terms-and-conditions"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getPosts();
