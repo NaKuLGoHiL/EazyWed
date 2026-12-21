@@ -34,7 +34,9 @@ export function Hero({ content }: { content: HomepageContent["hero"] }) {
       <Mandala className="pointer-events-none absolute -right-40 -top-24 -z-10 hidden w-[640px] text-graphite opacity-[0.07] lg:block" />
       <Mandala className="pointer-events-none absolute -bottom-48 -left-48 -z-10 w-[420px] text-gold opacity-[0.12]" />
 
-      <div className="container-page grid items-center gap-10 pb-6 pt-8 sm:gap-12 sm:pt-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-12 lg:pb-8 lg:pt-10">
+      <div className="container-page">
+      {/* Grouped into a centred block so copy and photo sit together on wide screens */}
+      <div className="mx-auto grid max-w-[1140px] items-center gap-10 pb-6 pt-8 sm:gap-12 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-16 lg:pb-8 lg:pt-10">
         {/* Copy */}
         <div>
           <m.div {...fade(0.1)}>
@@ -65,7 +67,7 @@ export function Hero({ content }: { content: HomepageContent["hero"] }) {
 
         {/* Photo in an arch with a thin antique-gold outline */}
         <m.div
-          className="relative mx-auto w-full max-w-[280px] sm:max-w-[400px] lg:mr-0 lg:max-w-[400px]"
+          className="relative mx-auto w-full max-w-[280px] sm:max-w-[400px] lg:max-w-[420px]"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: EASE_OUT, delay: 0.2 }}
@@ -110,11 +112,12 @@ export function Hero({ content }: { content: HomepageContent["hero"] }) {
             </span>
           </m.div>
         </m.div>
+        </div>
       </div>
 
       {/* Quick match search, floating just below the hero */}
       <div className="container-page relative z-10 pb-10 pt-6 lg:pb-12">
-        <div className="mx-auto">
+        <div className="mx-auto max-w-[1140px]">
           <MatchFinder />
         </div>
       </div>
