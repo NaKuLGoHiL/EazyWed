@@ -5,27 +5,35 @@
  * Design tokens. Change the look of the whole site from here.
  * ------------------------------------------------------------------ */
 @theme {
-  /* Neutral palette (see docs: taupe is never text on light surfaces) */
-  --color-paper: #f4f3ef;
-  --color-surface: #fcfbf9;
-  --color-mist: #e6e3dd;
-  --color-stone: #cfcac1;
-  --color-graphite: #2f2d2a;
-  --color-graphite-dark: #151413;
-  --color-taupe: #a69b8b;
-  --color-ink: #1a1918;
-  --color-ink-soft: #5d5a55;
-  --color-clay: #8e7b69;
-  --color-hairline: rgb(26 25 24 / 0.09);
+  /* Wedding palette, sampled from the hero photo: ivory and blush grounds,
+     deep wine for dark surfaces, marigold gold as the accent.
+     Gold (taupe) is never text on light surfaces: use gold-text there. */
+  --color-paper: #fbf6f1;
+  --color-surface: #fffdfa;
+  --color-mist: #f6e8e3;
+  --color-stone: #ecd3c9;
+  --color-graphite: #7a2533;
+  --color-graphite-dark: #5e1a26;
+  --color-wine: #7a2533;
+  --color-wine-deep: #4a1421;
+  --color-taupe: #dcb270;
+  --color-gold: #dcb270;
+  --color-gold-text: #8a5f24;
+  --color-rose: #a3405a;
+  --color-ink: #2b1519;
+  --color-ink-soft: #6b5256;
+  --color-clay: #a3405a;
+  --color-hairline: rgb(74 20 33 / 0.1);
 
-  --font-serif: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  /* "serif" is the display role: same family as text, heavier weights */
+  --font-serif: var(--font-jakarta), system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
 
   --radius-card: 20px;
   --radius-frame: 32px;
 
-  --shadow-soft: 0 1px 2px rgb(26 25 24 / 0.04), 0 12px 32px -14px rgb(26 25 24 / 0.16);
-  --shadow-soft-lg: 0 30px 60px -24px rgb(26 25 24 / 0.22);
+  --shadow-soft: 0 1px 2px rgb(74 20 33 / 0.04), 0 12px 32px -14px rgb(74 20 33 / 0.18);
+  --shadow-soft-lg: 0 30px 60px -24px rgb(74 20 33 / 0.26);
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
@@ -87,6 +95,7 @@
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.65;
+    letter-spacing: 0.005em;
     font-optical-sizing: auto;
   }
 
@@ -116,24 +125,29 @@
   h2,
   h3 {
     font-family: var(--font-serif);
-    font-optical-sizing: auto;
-    font-variation-settings: "SOFT" 50;
-    letter-spacing: -0.028em;
-    line-height: 1.04;
-    font-weight: 360;
+    text-wrap: balance;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    font-weight: 650;
   }
 
   h3 {
-    font-weight: 440;
-    letter-spacing: -0.018em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 
-  /* Emphasised word inside headlines (*word* in content) */
-  em.accent {
-    font-style: italic;
-    font-weight: 300;
-    font-variation-settings: "SOFT" 100;
-    color: inherit;
+  /* Emphasised word inside headlines (*word* in content): a quieter tone of
+     the heading colour, no italics or flourishes */
+  em.accent,
+  .accent-word {
+    font-style: normal;
+    font-weight: inherit;
+    color: var(--color-rose);
+  }
+  .on-dark em.accent,
+  .on-dark .accent-word,
+  .accent-light em.accent {
+    color: var(--color-gold);
   }
 
   .tabular,
@@ -144,18 +158,18 @@
 
 /* Fluid display sizes */
 @utility text-display {
-  font-size: clamp(2.3rem, 0.85rem + 5.9vw, 5.9rem);
-  line-height: 1;
-  font-weight: 330;
-  letter-spacing: -0.032em;
+  font-size: clamp(2.3rem, 1.1rem + 4.4vw, 4.75rem);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.045em;
 }
 @utility text-h1 {
-  font-size: clamp(2.35rem, 1.55rem + 3.2vw, 4.25rem);
-  line-height: 1.04;
+  font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.5rem);
+  line-height: 1.06;
 }
 @utility text-h2 {
-  font-size: clamp(2rem, 1.45rem + 2.15vw, 3.35rem);
-  line-height: 1.06;
+  font-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.75rem);
+  line-height: 1.1;
 }
 
 @utility container-page {
@@ -179,6 +193,105 @@
       )
       border-box;
   border: 1.5px solid transparent;
+}
+
+/* Gold sheen sweeping across the hero's accent word */
+.accent-light em.accent {
+  background: linear-gradient(100deg, var(--color-gold) 0%, var(--color-gold) 38%, #fff6e0 50%, var(--color-gold) 62%, var(--color-gold) 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-sheen 5s ease-in-out 1.6s infinite;
+}
+@keyframes gold-sheen {
+  0% { background-position: 100% 0; }
+  45%, 100% { background-position: 0% 0; }
+}
+
+/* Opening curtain (home page, once per session) */
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  animation: curtain-done 0s linear 1.7s forwards;
+}
+.ew-seen .intro-curtain { display: none; }
+.intro-curtain__panel {
+  position: absolute;
+  inset-block: 0;
+  width: 50.5%;
+  background: radial-gradient(120% 80% at 50% 40%, #6a1e2e 0%, var(--color-wine-deep) 60%, #2e0a13 100%);
+  animation: 0.8s cubic-bezier(0.76, 0, 0.24, 1) 0.85s forwards;
+}
+.intro-curtain__panel--l { left: 0; animation-name: curtain-left; }
+.intro-curtain__panel--r { right: 0; animation-name: curtain-right; }
+.intro-curtain__mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--color-gold);
+  animation: curtain-mark 0.4s ease-in 0.75s forwards;
+}
+.intro-curtain__mark svg { width: 7.5rem; }
+.intro-curtain__mark circle {
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-dasharray: 202;
+  stroke-dashoffset: 202;
+  animation: ring-draw 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.intro-curtain__mark circle + circle { animation-delay: 0.2s; }
+.intro-curtain__mark p {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--color-surface);
+  opacity: 0;
+  animation: mark-in 0.5s ease-out 0.35s forwards;
+}
+.intro-curtain__mark p span { color: var(--color-gold); }
+@keyframes ring-draw { to { stroke-dashoffset: 0; } }
+@keyframes mark-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes curtain-mark { to { opacity: 0; transform: scale(1.08); } }
+@keyframes curtain-left { to { transform: translateX(-100%); } }
+@keyframes curtain-right { to { transform: translateX(100%); } }
+@keyframes curtain-done { to { visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-curtain { display: none; }
+  .accent-light em.accent { animation: none; }
+}
+
+/* Hero tuck (desktop): the full-bleed photo is clipped in to the page
+   container as --tuck goes 0 -> 1; content stays inside .hero-frame. */
+.hero-tuck {
+  --hx: calc(max(0px, (100% - 1320px) / 2) + clamp(1rem, 0.5rem + 2.5vw, 2.5rem));
+  clip-path: inset(0 calc(var(--tuck, 1) * var(--hx)) 0 calc(var(--tuck, 1) * var(--hx)) round calc(var(--tuck, 1) * 32px));
+}
+.hero-frame {
+  position: absolute;
+  inset-block: 0;
+  left: var(--hx);
+  right: var(--hx);
+}
+
+/* Marquee: two identical rows slide by exactly one row's width */
+.marquee {
+  animation: marquee 42s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* Subtle paper grain: a tiny tiled PNG (an SVG noise filter here cost
@@ -237,6 +350,7 @@ body {
   /* Decorative loops: stop entirely rather than flash once */
   .animate-shimmer,
   .animate-pulse-ring,
+  .marquee,
   [class*="animate-[spin"] {
     animation: none !important;
   }
@@ -363,9 +477,10 @@ body {
     padding: 0.1em 0 0.1em 24px;
     border-left: 2px solid var(--color-taupe);
     font-family: var(--font-serif);
-    font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
-    font-style: italic;
-    line-height: 1.35;
+    font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
     color: var(--color-ink);
   }
 

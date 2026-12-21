@@ -25,10 +25,10 @@ export async function Footer() {
   const [year, services, { contact, social }] = await Promise.all([currentYear(), getServices(), getSiteSettings()]);
 
   return (
-    <footer className="on-dark relative mt-24 overflow-hidden rounded-t-[var(--radius-frame)] bg-ink text-surface">
-      <div className="container-page pt-20">
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
-          <Reveal>
+    <footer className="on-dark relative mt-12 lg:mt-24 overflow-hidden rounded-t-[var(--radius-frame)] bg-wine-deep text-surface">
+      <div className="container-page pt-14 lg:pt-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr] lg:gap-12">
+          <Reveal className="col-span-2 lg:col-span-1">
             <Image src={site.logoLight} alt={site.fullName} width={132} height={132} className="-ml-3 -mt-6" />
             <p className="mt-2 max-w-xs text-sm leading-relaxed text-surface/60">
               Bespoke, founder-led matchmaking in Mumbai. Where timeless traditions meet intelligent matchmaking.
@@ -67,7 +67,7 @@ export async function Footer() {
             </ul>
           </Reveal>
 
-          <Reveal delay={0.15}>
+          <Reveal delay={0.15} className="col-span-2 lg:col-span-1">
             <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.25em] text-taupe">Visit & talk</h2>
             <ul className="mt-4 space-y-1 text-sm lg:mt-5 lg:space-y-4">
               <li>
@@ -104,23 +104,23 @@ export async function Footer() {
       </div>
 
       {/* Oversized wordmark */}
-      <div aria-hidden className="container-page mt-16 select-none overflow-hidden">
+      <div aria-hidden className="container-page mt-10 select-none overflow-hidden lg:mt-16">
         <Reveal y={60}>
-          <p className="text-center font-serif text-[clamp(5rem,20vw,19rem)] font-light leading-[0.8] tracking-[-0.05em] text-surface/[0.05]">
+          <p className="text-center font-serif text-[clamp(5rem,20vw,19rem)] font-semibold leading-[0.8] tracking-[-0.05em] text-surface/[0.05]">
             Eazy<em className="font-medium">Wed</em>
           </p>
         </Reveal>
       </div>
 
       <div className="border-t border-surface/10">
-        <div className="container-page flex flex-col items-center justify-between gap-4 py-6 text-xs text-surface/50 md:flex-row">
+        <div className="container-page flex flex-col items-center justify-between gap-2 pb-[calc(env(safe-area-inset-bottom)+6.5rem)] pt-5 text-xs text-surface/50 md:flex-row lg:gap-4 lg:py-6">
           <p>
             © {year} {site.fullName}. All rights reserved.
           </p>
-          <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+          <ul className="flex flex-wrap justify-center gap-x-5">
             {legal.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="transition-colors hover:text-surface">
+                <Link href={l.href} className="inline-flex min-h-11 items-center transition-colors hover:text-surface">
                   {l.label}
                 </Link>
               </li>

@@ -3,10 +3,10 @@
  * title's first letter in the serif face.
  */
 const palettes = [
-  ["#f1efeb", "#d6d1c8"],
-  ["#ecebe7", "#cfcac1"],
-  ["#efede9", "#c4beb4"],
-  ["#e9e7e2", "#b9b2a6"],
+  ["#fbeee8", "#efcfc6"],
+  ["#fbf1e4", "#ecd2ad"],
+  ["#f8ece9", "#e3c3c4"],
+  ["#f6e6dc", "#dcbca6"],
 ] as const;
 
 export function CoverArt({ title, className = "" }: { title: string; className?: string }) {
@@ -22,7 +22,7 @@ export function CoverArt({ title, className = "" }: { title: string; className?:
           <circle key={r} cx="320" cy="40" r={r} fill="none" stroke="currentColor" strokeWidth={i % 2 ? 0.6 : 1} />
         ))}
       </svg>
-      <span className="absolute bottom-[8%] left-[7%] font-serif text-[clamp(4rem,10vw,8rem)] italic leading-none text-surface/70">
+      <span className="absolute bottom-[8%] left-[7%] font-serif text-[clamp(4rem,10vw,8rem)] font-bold leading-none text-surface/70">
         {title.trim().charAt(0)}
       </span>
     </div>

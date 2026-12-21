@@ -15,7 +15,7 @@ export function SubmitButton({ state, label }: { state: SubmitState; label: stri
       type="submit"
       disabled={state !== "idle"}
       aria-live="polite"
-      className="relative flex h-14 items-center justify-center overflow-hidden rounded-full bg-graphite text-[15px] font-semibold text-surface shadow-[0_10px_24px_-12px_rgb(26_25_24/0.55)] transition-colors hover:bg-graphite-dark disabled:cursor-default"
+      className="relative flex h-14 items-center justify-center overflow-hidden rounded-full bg-graphite text-[15px] font-semibold text-surface shadow-[0_10px_24px_-12px_rgb(94_26_38/0.5)] transition-colors hover:bg-graphite-dark disabled:cursor-default"
       style={{ width: compact ? 56 : "auto", paddingInline: compact ? 0 : 32 }}
       whileTap={{ scale: 0.97 }}
       transition={{ layout: { duration: 0.45, ease: EASE_OUT } }}

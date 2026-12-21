@@ -53,8 +53,8 @@ html[data-theme='light'] {
   --theme-success-500: #{$graphite};
   --theme-success-750: #{$graphite-dark};
 
-  --ew-serif-fallback: 'Fraunces', Georgia, serif;
-  --font-body: var(--ew-sans, 'DM Sans'), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ew-serif-fallback: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: var(--ew-sans, 'Plus Jakarta Sans'), system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-serif: var(--ew-serif, var(--ew-serif-fallback));
 
   --style-radius-s: 8px;
@@ -92,7 +92,7 @@ h3,
 .collections__label,
 .render-title {
   font-family: var(--font-serif);
-  font-weight: 420;
+  font-weight: 650;
   letter-spacing: -0.01em;
   color: $ink;
 }
@@ -185,7 +185,7 @@ a {
   color: $taupe;
   font-family: var(--font-serif);
   font-style: italic;
-  font-weight: 420;
+  font-weight: 650;
   font-size: 13px;
   line-height: 1;
 }
@@ -296,7 +296,7 @@ a {
 .collapsible__header-wrap {
   font-family: var(--font-serif);
   font-size: 1.25rem;
-  font-weight: 420;
+  font-weight: 650;
 }
 
 .array-field__row,
@@ -465,7 +465,7 @@ a {
 .ew-price {
   font-family: var(--font-serif);
   font-size: 1.15rem;
-  font-weight: 420;
+  font-weight: 650;
 }
 
 // ---------------------------------------------------------------- dashboard
@@ -616,7 +616,7 @@ a {
   &__value {
     font-family: var(--font-serif);
     font-size: 3rem;
-    font-weight: 420;
+    font-weight: 650;
     line-height: 1;
   }
 
@@ -736,7 +736,7 @@ a {
     color: $graphite-dark;
     font-family: var(--font-serif);
     font-size: 1.25rem;
-    font-weight: 420;
+    font-weight: 650;
   }
 
   &__main {
@@ -808,7 +808,7 @@ a {
   &__value {
     font-family: var(--font-serif);
     font-size: 1.5rem;
-    font-weight: 420;
+    font-weight: 650;
     transition: color 0.2s $ease;
   }
 }
@@ -867,7 +867,7 @@ a {
 .card__title {
   font-family: var(--font-serif);
   font-size: 1.3rem;
-  font-weight: 420;
+  font-weight: 650;
 }
 
 // ---------------------------------------------------------------- login
@@ -913,7 +913,7 @@ a {
   &__word {
     font-family: var(--font-serif);
     font-size: 48px;
-    font-weight: 420;
+    font-weight: 650;
     letter-spacing: -0.02em;
     color: $ink;
 
@@ -1368,7 +1368,7 @@ $wa: #1f8f4e;
   &__name {
     font-family: var(--font-serif);
     font-size: 1.3rem;
-    font-weight: 420;
+    font-weight: 650;
     line-height: 1.15;
     color: $ink;
     text-decoration: none;
@@ -1843,14 +1843,14 @@ $wa: #1f8f4e;
       color: $surface;
       font-family: var(--font-serif);
       font-size: 1.5rem;
-      font-weight: 420;
+      font-weight: 650;
     }
   }
 
   &__name {
     font-family: var(--font-serif);
     font-size: 1.35rem;
-    font-weight: 420;
+    font-weight: 650;
     color: $ink;
     text-decoration: none;
 

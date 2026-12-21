@@ -4,13 +4,14 @@ import { getSiteSettings } from "@/lib/cms";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
 import { Button } from "@/components/ui/Button";
+import { WeddingRings } from "@/components/fx/WeddingRings";
 
 export async function FinalCta() {
   const { contact } = await getSiteSettings();
   return (
     <section className="container-page pt-10">
       <Reveal>
-        <div className="relative isolate overflow-hidden rounded-[var(--radius-frame)] on-dark bg-[radial-gradient(120%_90%_at_50%_0%,#3a3734_0%,#211f1d_50%,#151413_100%)] px-6 py-20 text-center text-paper sm:px-12 md:py-28">
+        <div className="relative isolate overflow-hidden rounded-[var(--radius-frame)] on-dark bg-[radial-gradient(120%_90%_at_50%_0%,#8a2c3c_0%,#5a1828_50%,#3a0e18_100%)] px-6 py-14 text-center text-paper sm:px-12 sm:py-20 md:py-28">
           {/* Slowly turning rings */}
           <div aria-hidden className="absolute left-1/2 top-1/2 -z-10 size-[900px] -translate-x-1/2 -translate-y-1/2">
             <div className="size-full animate-[spin_80s_linear_infinite] rounded-full border border-surface/10" />
@@ -18,6 +19,7 @@ export async function FinalCta() {
             <div className="absolute inset-[240px] rounded-full border border-surface/10" />
           </div>
           <div aria-hidden className="absolute inset-0 -z-10 bg-[url('/images/grain.png')] opacity-[0.07] mix-blend-overlay" />
+          <WeddingRings className="mx-auto mb-6 w-24 text-gold sm:w-28" />
           <SplitText as="h2" text={finalCta.title} className="text-[clamp(2.8rem,1.8rem+4vw,5.5rem)] leading-none" />
           <Reveal delay={0.15}>
             <p className="mx-auto mt-6 max-w-md text-[17px] text-paper/75">{finalCta.body}</p>

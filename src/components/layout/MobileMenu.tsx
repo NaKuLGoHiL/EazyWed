@@ -54,7 +54,7 @@ export function MobileMenu({ pathname, onClose }: { pathname: string; onClose: (
       role="dialog"
       aria-modal="true"
       aria-label="Menu"
-      className="on-dark fixed inset-0 z-[70] flex flex-col bg-ink text-surface"
+      className="on-dark fixed inset-0 z-[70] flex flex-col bg-wine-deep text-surface"
       initial={{ clipPath: "inset(0% 0% 100% 0% round 0 0 40px 40px)" }}
       animate={{ clipPath: "inset(0% 0% 0% 0% round 0 0 0px 0px)" }}
       exit={{ clipPath: "inset(0% 0% 100% 0% round 0 0 40px 40px)" }}
@@ -92,7 +92,7 @@ export function MobileMenu({ pathname, onClose }: { pathname: string; onClose: (
                     aria-current={active ? "page" : undefined}
                     className="group flex items-center justify-between py-4 font-serif text-[40px] leading-none"
                   >
-                    <span className={active ? "italic text-taupe" : ""}>{item.label}</span>
+                    <span className={active ? "text-taupe" : ""}>{item.label}</span>
                     <ArrowUpRight
                       className="size-6 text-surface/40 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-taupe"
                       strokeWidth={1.4}

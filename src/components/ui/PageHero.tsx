@@ -15,7 +15,7 @@ export function PageHero({ eyebrow, title, body }: { eyebrow: string; title: str
         <Reveal y={10}>
           <Eyebrow>{eyebrow}</Eyebrow>
         </Reveal>
-        <SplitText as="h1" lines={[title]} trigger="mount" delay={0.1} underline className="text-h1 mt-6 max-w-[18ch] text-ink" />
+        <SplitText as="h1" lines={[title]} trigger="mount" delay={0.1} className="text-h1 mt-6 max-w-[18ch] text-ink" />
         {body && (
           <Reveal delay={0.25}>
             <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-ink-soft">{body}</p>

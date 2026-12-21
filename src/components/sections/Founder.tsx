@@ -19,7 +19,7 @@ export function Founder({ paragraphs }: { paragraphs: string[] }) {
   const imageScale = useTransform(scrollYProgress, [0, 1], [1.18, 1.04]);
 
   return (
-    <section id="about" ref={ref} className="scroll-mt-28 overflow-hidden bg-surface py-28 md:py-36">
+    <section id="about" ref={ref} className="scroll-mt-28 overflow-hidden bg-surface py-16 sm:py-24 md:py-36">
       <div className="container-page grid items-center gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
         {/* Arch portrait */}
         <div className="relative mx-auto w-full max-w-[420px]">
@@ -37,16 +37,12 @@ export function Founder({ paragraphs }: { paragraphs: string[] }) {
               />
             </m.div>
           </m.div>
-          {/* Decorative ring + name tag */}
-          <div
-            aria-hidden
-            className="absolute -left-6 -top-6 -z-0 size-28 rounded-full border border-taupe/40 md:-left-10 md:-top-10 md:size-36"
-          />
+          {/* Name tag */}
           <Reveal
             delay={0.3}
             className="absolute -bottom-6 -right-2 rounded-2xl border border-hairline bg-surface px-5 py-4 shadow-[var(--shadow-soft-lg)] md:-right-10"
           >
-            <p className="font-serif text-xl italic text-ink">{founder.name}</p>
+            <p className="font-serif text-lg font-semibold tracking-[-0.02em] text-ink">{founder.name}</p>
             <p className="text-xs uppercase tracking-[0.2em] text-ink-soft">{founder.role}</p>
           </Reveal>
         </div>
@@ -68,7 +64,7 @@ export function Founder({ paragraphs }: { paragraphs: string[] }) {
 
           <Reveal delay={0.2}>
             <figure className="mt-12 border-l border-ink/25 pl-7">
-              <blockquote className="font-serif text-[clamp(1.5rem,1.2rem+1.2vw,2.1rem)] font-light italic leading-[1.25] tracking-[-0.02em] text-ink">
+              <blockquote className="font-serif text-[clamp(1.3rem,1.1rem+0.8vw,1.7rem)] font-medium leading-[1.35] tracking-[-0.025em] text-ink">
                 “{founder.quote}”
               </blockquote>
               <figcaption className="mt-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-ink-soft">

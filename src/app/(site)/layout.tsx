@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
+import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ContactProvider } from "@/components/layout/ContactProvider";
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f3ef",
+  themeColor: "#fbf6f1",
 };
 
 function localBusinessJsonLd({ contact, social }: SiteSettings) {
@@ -55,7 +56,7 @@ function localBusinessJsonLd({ contact, social }: SiteSettings) {
 export default async function SiteLayout({ children }: LayoutProps<"/">) {
   const settings = await getSiteSettings();
   return (
-    <html lang="en" className={`${fontVariables} antialiased`}>
+    <html lang="en" className={`${fontVariables} antialiased`} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
         <MotionProvider>
           <ContactProvider contact={settings.contact}>
@@ -72,6 +73,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
           </main>
           <Footer />
           <WhatsAppFab />
+          <MobileActionBar />
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd(settings)) }}

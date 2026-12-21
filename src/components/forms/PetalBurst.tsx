@@ -3,7 +3,7 @@
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 
-const COLORS = ["#1a1918", "#a69b8b", "#cfcac1", "#e6e3dd", "#8e7b69"];
+const COLORS = ["#a3405a", "#dcb270", "#ecd3c9", "#f0c8c8", "#c87850"];
 const DURATION = 1200;
 
 /** A brief, gentle shower of petals (canvas). Skipped for reduced motion. */

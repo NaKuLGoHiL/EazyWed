@@ -8,7 +8,7 @@ Phase 1 (the UI revamp) is on `main`. Phase 2 adds an admin panel at **`/admin`*
 
 ### Phase 1: the UI revamp
 
-The site has been redesigned from scratch in a quiet, editorial style: a neutral palette (paper, stone and graphite tones with near-black ink), Fraunces for headings and DM Sans for text. The site is English only. Design tokens live in `src/app/globals.css` (`@theme`); the admin panel uses the same palette and fonts.
+The site has been redesigned from scratch in a quiet, editorial style: a warm wedding palette taken from the hero photo (ivory and blush grounds, deep wine for dark sections, marigold gold accents), Plus Jakarta Sans throughout (heavier weights for headings). The site is English only. Design tokens live in `src/app/globals.css` (`@theme`); the admin panel uses the same fonts with its own neutral palette.
 
 - **Pages:** Home, Pricing, Contact, Register (a 4-step form), Privacy, Refund, Terms and a custom 404.
 - **Motion:**
@@ -30,7 +30,7 @@ The site has been redesigned from scratch in a quiet, editorial style: a neutral
 - Next.js 16 (App Router, Cache Components), React 19, TypeScript
 - Tailwind CSS 4. Design tokens are in `src/app/globals.css` (`@theme`).
 - `motion` (Framer Motion), `lenis` (smooth scroll), `lucide-react` (icons)
-- Fonts via `next/font`: Fraunces (variable, with the optical-size and "soft" axes) and DM Sans
+- Fonts via `next/font`: Plus Jakarta Sans (variable weight)
 - Payload CMS 3 (admin panel), with SQLite for local development
 
 ## Project layout

@@ -94,14 +94,14 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <h1 className="mt-6 font-serif text-[clamp(2.3rem,1.5rem+3.2vw,4.25rem)] font-normal leading-[1.04] tracking-[-0.035em] text-ink">
+              <h1 className="mt-6 font-serif text-[clamp(2.3rem,1.5rem+3.2vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-ink">
                 {post.title}
               </h1>
             </Reveal>
             <Reveal delay={0.18}>
               <p className="mt-6 max-w-2xl text-[19px] leading-relaxed text-ink-soft">{post.excerpt}</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-soft">
-                <span className="flex size-10 items-center justify-center rounded-full bg-ink font-serif text-lg italic text-taupe">
+                <span className="flex size-10 items-center justify-center rounded-full bg-ink font-serif text-lg font-semibold text-taupe">
                   {post.author.charAt(0)}
                 </span>
                 <span className="font-semibold text-ink">{post.author}</span>

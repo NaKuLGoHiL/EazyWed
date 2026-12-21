@@ -31,7 +31,7 @@ export default async function ContactPage() {
       <section className="container-page pb-10">
         <div className="grid gap-6 lg:grid-cols-[1fr_1.25fr]">
           <Reveal className="flex flex-col gap-6">
-            <div className="on-dark rounded-[var(--radius-frame)] bg-ink p-8 text-surface sm:p-10">
+            <div className="on-dark rounded-[var(--radius-frame)] bg-wine-deep p-8 text-surface sm:p-10">
               <h2 className="font-serif text-3xl">Talk to us</h2>
               <ul className="mt-8 divide-y divide-surface/10">
                 {rows.map(({ Icon, label, value, href, external }) => (

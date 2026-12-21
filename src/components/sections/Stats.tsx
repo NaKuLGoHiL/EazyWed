@@ -40,7 +40,7 @@ function valueSize(stat: Stat) {
 function StatCard({ stat, inverted }: { stat: Stat; inverted: boolean }) {
   const Icon = icons[stat.icon];
   const base = inverted
-    ? "on-dark bg-ink text-surface border-ink"
+    ? "on-dark bg-wine-deep text-surface border-wine-deep"
     : "bg-surface text-ink border-hairline hover:shadow-[var(--shadow-soft)]";
 
   return (
@@ -68,7 +68,7 @@ function StatCard({ stat, inverted }: { stat: Stat; inverted: boolean }) {
       <div className="mt-5">
         <p className={`text-[13px] ${inverted ? "text-surface/60" : "text-ink-soft"}`}>{stat.label}</p>
         <p
-          className="mt-2 font-serif font-light leading-none tracking-[-0.035em] lining"
+          className="mt-2 font-serif font-semibold leading-none tracking-[-0.035em] lining"
           style={{ fontSize: valueSize(stat) }}
         >
           {stat.countTo !== undefined ? <CountUp to={stat.countTo} suffix={stat.suffix} /> : stat.value}

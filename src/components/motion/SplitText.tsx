@@ -96,7 +96,7 @@ export function SplitText({
                       >
                         <m.span
                           data-reveal
-                          className={`inline-block will-change-transform ${s.accent ? "accent italic font-medium" : ""}`}
+                          className={`inline-block will-change-transform ${s.accent ? "accent" : ""}`}
                           variants={{
                             hidden: { y: "110%" },
                             shown: {

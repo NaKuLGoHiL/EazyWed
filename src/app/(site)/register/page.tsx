@@ -30,8 +30,8 @@ export default async function RegisterPage() {
 
       <section className="container-page pb-10">
         <div className="grid items-start gap-6 lg:grid-cols-[1fr_1.6fr]">
-          <Reveal className="space-y-6 lg:sticky lg:top-28">
-            <div className="on-dark rounded-[var(--radius-frame)] bg-ink p-8 text-surface sm:p-10">
+          <Reveal className="order-2 space-y-6 lg:sticky lg:top-28 lg:order-1">
+            <div className="on-dark rounded-[var(--radius-frame)] bg-wine-deep p-8 text-surface sm:p-10">
               <h2 className="font-serif text-3xl">What happens next</h2>
               <ol className="mt-8 space-y-6">
                 {next.map((n, i) => (
@@ -50,7 +50,7 @@ export default async function RegisterPage() {
             <div className="rounded-[var(--radius-card)] border border-hairline bg-surface p-6">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-graphite">{signature.shortTitle}</p>
               <p className="mt-2 flex items-baseline gap-2">
-                <span className="font-serif text-4xl font-normal tracking-[-0.03em] text-ink lining">{signature.price}</span>
+                <span className="font-serif text-4xl font-semibold tracking-[-0.03em] text-ink lining">{signature.price}</span>
                 <span className="text-sm text-ink-soft">{signature.priceUnit}</span>
               </p>
               <p className="mt-2 text-sm text-ink-soft">
@@ -65,7 +65,7 @@ export default async function RegisterPage() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="order-1 lg:order-2">
             <Suspense fallback={<FormSkeleton />}>
               <RegisterForm services={services.map(({ slug, shortTitle, price }) => ({ slug, shortTitle, price }))} />
             </Suspense>

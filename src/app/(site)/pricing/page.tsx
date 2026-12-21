@@ -52,11 +52,11 @@ export default async function PricingPage() {
                 >
                   <ViewTransition name={`service-art-${s.slug}`} share="morph" default="none">
                     <div className="relative m-2 overflow-hidden rounded-[24px]">
-                      <ServiceArt slug={s.slug} className="aspect-[16/9]" />
+                      <ServiceArt slug={s.slug} tone={s.recommended ? "dark" : "light"} className="aspect-[16/9]" />
                     </div>
                   </ViewTransition>
                   {s.recommended && (
-                    <span className="absolute left-6 top-6 rounded-full bg-ink px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-taupe">
+                    <span className="absolute left-6 top-6 rounded-full bg-surface px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink">
                       Recommended
                     </span>
                   )}
@@ -66,7 +66,7 @@ export default async function PricingPage() {
                     <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">{s.description}</p>
 
                     <p className="mt-7 flex items-baseline gap-2">
-                      <span className="font-serif text-5xl font-normal tracking-[-0.035em] text-ink lining">{s.price}</span>
+                      <span className="font-serif text-5xl font-semibold tracking-[-0.035em] text-ink lining">{s.price}</span>
                       <span className="text-sm text-ink-soft">{s.priceUnit}</span>
                     </p>
                     {s.priceNote && <p className="mt-1 text-xs text-graphite">{s.priceNote}</p>}

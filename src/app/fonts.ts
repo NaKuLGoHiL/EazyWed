@@ -1,19 +1,15 @@
-import { DM_Sans, Fraunces } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 
-/** Display + headings: variable Fraunces with the optical-size and "soft" axes. */
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
+/**
+ * One family for the whole site: Plus Jakarta Sans. Headings use its heavier
+ * weights with tight tracking; body and UI use the regular weights.
+ * latin-ext carries the ₹ sign.
+ */
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin", "latin-ext"],
   style: ["normal", "italic"],
-  axes: ["opsz", "SOFT"],
-});
-
-/** Body + UI. */
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-  axes: ["opsz"],
 });
 
 /** Font CSS variables for the public site's <html> element. */
-export const fontVariables = `${fraunces.variable} ${dmSans.variable}`;
+export const fontVariables = jakarta.variable;
