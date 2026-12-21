@@ -48,9 +48,9 @@ export default async function RegisterPage() {
               </ol>
             </div>
             <div className="rounded-[var(--radius-card)] border border-hairline bg-surface p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-graphite">{signature.shortTitle}</p>
+              <p className="text-[13px] font-semibold tracking-[0.01em] text-graphite">{signature.shortTitle}</p>
               <p className="mt-2 flex items-baseline gap-2">
-                <span className="font-serif text-4xl font-semibold tracking-[-0.03em] text-ink lining">{signature.price}</span>
+                <span className="font-serif text-4xl font-semibold tracking-[-0.01em] text-ink lining">{signature.price}</span>
                 <span className="text-sm text-ink-soft">{signature.priceUnit}</span>
               </p>
               <p className="mt-2 text-sm text-ink-soft">

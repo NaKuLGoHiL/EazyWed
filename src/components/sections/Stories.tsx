@@ -36,11 +36,11 @@ export async function Stories() {
           <div className="grid items-center gap-10 rounded-[var(--radius-frame)] border border-hairline bg-surface p-7 sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14 lg:p-14">
             <figure>
               <Eyebrow>{stories.eyebrow}</Eyebrow>
-              <blockquote className="mt-6 font-serif text-[clamp(1.3rem,1.1rem+0.8vw,1.75rem)] font-medium leading-[1.35] tracking-[-0.025em] text-ink">
+              <blockquote className="mt-6 font-serif text-[clamp(1.3rem,1.1rem+0.8vw,1.75rem)] font-medium leading-[1.35] tracking-[-0.01em] text-ink">
                 “As we understand the significance of every match made, we have witnessed the joy of countless couples
                 finding their soulmates.”
               </blockquote>
-              <figcaption className="mt-5 text-xs font-semibold uppercase tracking-[0.3em] text-ink-soft">
+              <figcaption className="mt-5 text-[13px] font-semibold tracking-[0.01em] text-ink-soft">
                 EazyWed
               </figcaption>
             </figure>

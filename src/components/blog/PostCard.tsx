@@ -33,7 +33,7 @@ export function PostCard({ post, large = false }: { post: Post; large?: boolean 
       </ViewTransition>
 
       <div className={`flex flex-1 flex-col ${large ? "p-8 md:p-12" : "p-7"}`}>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-semibold uppercase tracking-[0.16em] text-graphite">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-semibold tracking-[0.01em] text-graphite">
           {post.categories[0] && <span>{post.categories[0].title}</span>}
           {post.categories[0] && <span aria-hidden className="size-1 rounded-full bg-taupe" />}
           <span className="text-ink-soft">{post.readingMinutes} min read</span>

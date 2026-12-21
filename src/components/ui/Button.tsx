@@ -1,45 +1,36 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Magnetic } from "@/components/motion/Magnetic";
 
-type Variant = "primary" | "outline" | "light" | "outline-light" | "dark";
+type Variant = "primary" | "outline" | "light" | "outline-light" | "dark" | "premium";
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
+  /** Peacock Teal, Deep Teal on hover */
   primary:
-    "bg-graphite text-paper shadow-[0_10px_24px_-12px_rgb(157_23_77/0.5)] hover:-translate-y-px hover:bg-graphite-dark hover:shadow-[0_14px_28px_-12px_rgb(157_23_77/0.55)]",
-  outline: "border border-ink/15 bg-surface/50 text-ink hover:-translate-y-px hover:border-ink/40 hover:bg-surface",
-  /** For dark sections: paper fill, ink text */
-  light: "bg-paper text-ink hover:-translate-y-px hover:bg-surface",
-  "outline-light": "border border-paper/30 text-paper hover:-translate-y-px hover:border-paper/70 hover:bg-paper/10",
-  dark: "bg-ink text-paper hover:-translate-y-px hover:bg-ink/90",
+    "bg-graphite text-white shadow-[0_8px_20px_-10px_rgb(0_77_80/0.45)] hover:bg-graphite-dark active:bg-graphite-dark",
+  /** Secondary: transparent with a teal border, mint on hover */
+  outline: "border-[1.5px] border-graphite bg-transparent text-graphite hover:bg-mist active:bg-mist",
+  /** For dark sections: white fill, Midnight Green text */
+  light: "bg-white text-ink hover:bg-mist active:bg-mist",
+  "outline-light": "border-[1.5px] border-white/60 text-white hover:border-white hover:bg-white/10",
+  dark: "bg-ink text-white hover:bg-ink/90",
+  /** Antique Gold with Midnight Green text */
+  premium: "bg-gold text-ink hover:bg-gold-light active:bg-gold-light",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-11 px-5 text-[13.5px]",
-  md: "h-12 px-6 text-[14.5px]",
-  lg: "h-14 px-8 text-[15.5px]",
+  sm: "h-11 px-5 text-[15px]",
+  md: "h-12 px-6 text-[15px]",
+  lg: "h-[52px] px-7 text-[16px]",
 };
 
-/** The label rolls up and is replaced by a copy on hover. */
+/** Button label. (Formerly rolled up on hover; kept as a plain wrapper so callers don't change.) */
 export function RollingLabel({ children }: { children: ReactNode }) {
-  return (
-    <span className="relative block overflow-hidden">
-      <span className="block transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:-translate-y-full">
-        {children}
-      </span>
-      <span
-        aria-hidden
-        className="absolute inset-0 block translate-y-full transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:translate-y-0"
-      >
-        {children}
-      </span>
-    </span>
-  );
+  return <span className="block">{children}</span>;
 }
 
 export function buttonClasses(variant: Variant = "primary", size: Size = "md", extra = "") {
-  return `group inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-[0.01em] whitespace-nowrap transition-[background-color,border-color,color,transform] duration-300 active:scale-[0.97] ${variants[variant]} ${sizes[size]} ${extra}`;
+  return `group inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] font-[family-name:var(--font-button)] font-semibold whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-200 disabled:pointer-events-none disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${extra}`;
 }
 
 export function Button({
@@ -49,7 +40,6 @@ export function Button({
   size = "md",
   icon,
   external,
-  magnetic = true,
   className = "",
   ariaLabel,
 }: {
@@ -59,22 +49,21 @@ export function Button({
   size?: Size;
   icon?: ReactNode;
   external?: boolean;
+  /** No longer used (the magnetic hover was removed); accepted so callers don't change. */
   magnetic?: boolean;
   className?: string;
   ariaLabel?: string;
 }) {
   const content = (
     <>
-      <RollingLabel>{children}</RollingLabel>
+      <span>{children}</span>
       {icon && (
-        <span className="transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:translate-x-0.5">
-          {icon}
-        </span>
+        <span className="transition-transform duration-200 group-hover:translate-x-0.5">{icon}</span>
       )}
     </>
   );
 
-  const link = external ? (
+  return external ? (
     <a
       href={href}
       target="_blank"
@@ -89,6 +78,4 @@ export function Button({
       {content}
     </Link>
   );
-
-  return magnetic ? <Magnetic>{link}</Magnetic> : link;
 }

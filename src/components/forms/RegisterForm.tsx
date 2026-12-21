@@ -99,7 +99,7 @@ export function RegisterForm({ services }: { services: Pick<Service, "slug" | "s
       {/* Progress */}
       <div>
         <div className="flex items-baseline justify-between">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-graphite">
+          <p className="text-[13px] font-semibold tracking-[0.01em] text-graphite">
             Step {step + 1} of {STEPS.length}
           </p>
           <AnimatePresence mode="wait" initial={false}>

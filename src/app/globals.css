@@ -4,36 +4,42 @@
  * Design tokens. Change the look of the whole site from here.
  * ------------------------------------------------------------------ */
 @theme {
-  /* Wedding palette, sampled from the hero photo: ivory and blush grounds,
-     deep wine for dark surfaces, marigold gold as the accent.
-     Gold (taupe) is never text on light surfaces: use gold-text there. */
-  --color-paper: #fffaf6;       /* Warm Ivory: page background */
-  --color-surface: #ffffff;     /* Pure White: cards */
-  --color-mist: #fbecee;        /* light Dusty Rose tint */
-  --color-stone: #f0dfe3;
-  --color-graphite: #9d174d;    /* Wine Red: primary */
-  --color-graphite-dark: #831843; /* Dark Wine: button hover */
-  --color-wine: #9d174d;
-  --color-wine-deep: #831843;   /* dark surfaces */
-  --color-taupe: #c6a15b;
-  --color-gold: #c6a15b;        /* Champagne Gold: accent */
-  --color-gold-text: #7f6227;
-  --color-rose: #9d174d;        /* accent words on light surfaces */
-  --color-blush: #e8a0a8;       /* Dusty Rose: secondary, decorative */
-  --color-ink: #3b1835;         /* Deep Plum: headings */
-  --color-ink-soft: #484048;    /* Charcoal: body text */
-  --color-clay: #9d174d;
-  --color-hairline: #f0dfe3;    /* Pale Rose: borders */
+  /* Peacock palette. Token names are kept from earlier palettes so class
+     names stay stable; the comment says what each one is now.
+     Gold is decoration only on light surfaces: use gold-text for text there,
+     gold-light for text on dark teal. */
+  --color-paper: #faf8f3;         /* Pearl Ivory: main background */
+  --color-surface: #ffffff;       /* Pure White: cards and containers */
+  --color-mist: #e6f3ef;          /* Mint Mist: secondary background */
+  --color-stone: #dce7e4;         /* Soft Green Grey */
+  --color-graphite: #006d6f;      /* Peacock Teal: primary */
+  --color-graphite-dark: #004d50; /* Deep Teal: primary hover */
+  --color-wine: #006d6f;          /* Peacock Teal */
+  --color-wine-deep: #004d50;     /* Deep Teal: dark surfaces, footer */
+  --color-taupe: #e4c88d;         /* light gold: gold text and icons on dark teal */
+  --color-gold: #c9a86a;          /* Antique Gold: accent, decoration */
+  --color-gold-light: #e4c88d;    /* light gold: text on dark teal */
+  --color-gold-text: #7a5c22;     /* dark gold: small text on light */
+  --color-rose: #006d6f;          /* accent words on light surfaces */
+  --color-blush: #ffdcc8;         /* Soft Peach: romantic accent */
+  --color-peach: #ffdcc8;         /* Soft Peach */
+  --color-ink: #153b3b;           /* Midnight Green: headings */
+  --color-ink-soft: #475569;      /* Slate Grey: body text */
+  --color-muted: #64748b;         /* Muted Grey: secondary text (on white) */
+  --color-clay: #dc3545;          /* Soft Red: errors and alerts */
+  --color-success: #15803d;       /* Emerald Green: success, verified */
+  --color-hairline: #dce7e4;      /* Soft Green Grey: borders, dividers */
 
-  /* "serif" is the display role: same family as text, heavier weights */
-  --font-serif: var(--font-jakarta), system-ui, sans-serif;
-  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-button: var(--font-poppins), var(--font-dm-sans), system-ui, sans-serif;
 
+  --radius-control: 12px;
   --radius-card: 20px;
-  --radius-frame: 32px;
+  --radius-frame: 24px;
 
-  --shadow-soft: 0 1px 2px rgb(59 24 53 / 0.04), 0 12px 32px -14px rgb(59 24 53 / 0.16);
-  --shadow-soft-lg: 0 30px 60px -24px rgb(59 24 53 / 0.24);
+  --shadow-soft: 0 8px 30px rgb(0 77 80 / 0.07);
+  --shadow-soft-lg: 0 24px 60px -24px rgb(0 77 80 / 0.22);
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
@@ -129,28 +135,28 @@
   h3 {
     font-family: var(--font-serif);
     text-wrap: balance;
-    letter-spacing: -0.035em;
-    line-height: 1.08;
-    font-weight: 650;
+    letter-spacing: -0.005em;
+    line-height: 1.1;
+    font-weight: 600;
+    color: inherit;
   }
 
   h3 {
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
 
-  /* Emphasised word inside headlines (*word* in content): a quieter tone of
-     the heading colour, no italics or flourishes */
+  /* Emphasised word inside headlines (*word* in content): Peacock Teal in
+     Cormorant italic */
   em.accent,
   .accent-word {
-    font-style: normal;
+    font-style: italic;
     font-weight: inherit;
     color: var(--color-rose);
   }
   .on-dark em.accent,
   .on-dark .accent-word,
   .accent-light em.accent {
-    color: var(--color-gold);
+    color: var(--color-gold-light);
   }
 
   .tabular,
@@ -160,24 +166,42 @@
 }
 
 /* Fluid display sizes */
+/* Hero 64-76px, page 48-56px, section 36-44px (smaller on phones) */
 @utility text-display {
-  font-size: clamp(2.3rem, 1.1rem + 4.4vw, 4.75rem);
-  line-height: 1.04;
-  font-weight: 700;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.6rem, 1.2rem + 4.4vw, 4.75rem);
+  line-height: 1.06;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 @utility text-h1 {
-  font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.5rem);
-  line-height: 1.06;
+  font-size: clamp(2.4rem, 1.7rem + 2.4vw, 3.5rem);
+  line-height: 1.08;
 }
 @utility text-h2 {
-  font-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.75rem);
-  line-height: 1.1;
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem);
+  line-height: 1.12;
+}
+
+/* Spec gradients, for heroes, premium cards and special calls to action */
+@utility bg-gradient-primary {
+  background-image: linear-gradient(135deg, #004d50 0%, #008b8b 100%);
+}
+@utility bg-gradient-luxury {
+  background-image: linear-gradient(135deg, #004d50 0%, #006d6f 60%, #258a83 100%);
+}
+@utility bg-gradient-soft {
+  background-image: linear-gradient(135deg, #faf8f3 0%, #e6f3ef 100%);
+}
+@utility bg-gradient-gold {
+  background-image: linear-gradient(135deg, #b8924a 0%, #e4c88d 100%);
+}
+@utility bg-gradient-romantic {
+  background-image: linear-gradient(135deg, #faf8f3 0%, #ffe9dc 100%);
 }
 
 @utility container-page {
   width: 100%;
-  max-width: 1320px;
+  max-width: 1200px;
   margin-inline: auto;
   padding-inline: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
 }
@@ -200,7 +224,7 @@
 
 /* Gold sheen sweeping across the hero's accent word */
 .accent-light em.accent {
-  background: linear-gradient(100deg, var(--color-gold) 0%, var(--color-gold) 38%, #fff6e0 50%, var(--color-gold) 62%, var(--color-gold) 100%);
+  background: linear-gradient(100deg, var(--color-gold) 0%, var(--color-gold) 38%, #f6e7c6 50%, var(--color-gold) 62%, var(--color-gold) 100%);
   background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -225,7 +249,7 @@
   position: absolute;
   inset-block: 0;
   width: 50.5%;
-  background: radial-gradient(120% 80% at 50% 40%, #9d174d 0%, var(--color-wine-deep) 60%, #3b1835 100%);
+  background: radial-gradient(120% 80% at 50% 40%, #006d6f 0%, var(--color-wine-deep) 60%, #153b3b 100%);
   animation: 0.8s cubic-bezier(0.76, 0, 0.24, 1) 0.85s forwards;
 }
 .intro-curtain__panel--l { left: 0; animation-name: curtain-left; }
@@ -274,7 +298,7 @@
 /* Hero tuck (desktop): the full-bleed photo is clipped in to the page
    container as --tuck goes 0 -> 1; content stays inside .hero-frame. */
 .hero-tuck {
-  --hx: calc(max(0px, (100% - 1320px) / 2) + clamp(1rem, 0.5rem + 2.5vw, 2.5rem));
+  --hx: calc(max(0px, (100% - 1200px) / 2) + clamp(1rem, 0.5rem + 2.5vw, 2.5rem));
   clip-path: inset(0 calc(var(--tuck, 1) * var(--hx)) 0 calc(var(--tuck, 1) * var(--hx)) round calc(var(--tuck, 1) * 32px));
 }
 .hero-frame {
@@ -421,7 +445,7 @@ body {
     color: var(--color-graphite);
     font-weight: 600;
     text-decoration: underline;
-    text-decoration-color: rgb(157 23 77 / 0.3);
+    text-decoration-color: rgb(0 109 111 / 0.3);
     text-decoration-thickness: 1.5px;
     text-underline-offset: 4px;
     transition: text-decoration-color 0.25s;

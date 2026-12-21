@@ -22,7 +22,7 @@ export default async function HomePage() {
       <Stats stats={home.stats} />
 
       {/* 2. About */}
-      <div className="pt-16 sm:pt-20 md:pt-24">
+      <div className="pt-4 md:pt-6">
         <Founder paragraphs={home.founderParagraphs} />
       </div>
 

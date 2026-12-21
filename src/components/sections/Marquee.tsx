@@ -27,7 +27,7 @@ function Row({ hidden = false }: { hidden?: boolean }) {
 export function Marquee() {
   return (
     <section aria-label="What we stand for" className="mt-20 overflow-hidden border-y border-hairline py-7 md:mt-28 md:py-9">
-      <div className="marquee group flex w-max font-serif text-[clamp(1.6rem,1.15rem+1.8vw,2.75rem)] font-semibold leading-none tracking-[-0.04em] lining">
+      <div className="marquee group flex w-max font-serif text-[clamp(1.6rem,1.15rem+1.8vw,2.75rem)] font-semibold leading-none tracking-[-0.01em] lining">
         <Row />
         <Row hidden />
       </div>

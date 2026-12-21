@@ -68,7 +68,7 @@ function StatCard({ stat, inverted }: { stat: Stat; inverted: boolean }) {
       <div className="mt-5">
         <p className={`text-[13px] ${inverted ? "text-surface/60" : "text-ink-soft"}`}>{stat.label}</p>
         <p
-          className="mt-2 font-serif font-semibold leading-none tracking-[-0.035em] lining"
+          className="mt-2 font-serif font-semibold leading-none tracking-[-0.01em] lining"
           style={{ fontSize: valueSize(stat) }}
         >
           {stat.countTo !== undefined ? <CountUp to={stat.countTo} suffix={stat.suffix} /> : stat.value}

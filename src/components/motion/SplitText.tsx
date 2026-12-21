@@ -59,7 +59,7 @@ export function SplitText({
           if (byLine) {
             const i = index++;
             return (
-              <span key={li} className="block overflow-hidden pb-[0.08em] -mb-[0.08em] px-[0.1em] -mx-[0.1em]">
+              <span key={li} className="block overflow-hidden pb-[0.22em] -mb-[0.22em] px-[0.14em] -mx-[0.14em]">
                 <m.span
                   data-reveal
                   className="block will-change-transform"
@@ -92,7 +92,7 @@ export function SplitText({
                     return (
                       <span
                         key={`${si}-${wi}`}
-                        className="inline-block overflow-hidden pb-[0.1em] -mb-[0.1em] px-[0.08em] -mx-[0.08em] align-top"
+                        className="inline-block overflow-hidden pb-[0.22em] -mb-[0.22em] px-[0.12em] -mx-[0.12em] align-top"
                       >
                         <m.span
                           data-reveal

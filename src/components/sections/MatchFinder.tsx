@@ -52,7 +52,7 @@ export function MatchFinder() {
         onSubmit={submit}
         role="search"
         aria-label="Start your match search"
-        className="hidden h-[78px] items-center rounded-full border border-surface/60 bg-surface p-2 shadow-[var(--shadow-soft-lg)] lg:flex"
+        className="hidden h-[84px] items-center rounded-[20px] border border-hairline bg-surface p-2 shadow-[var(--shadow-soft)] lg:flex"
         initial={{ opacity: 0, y: 60 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 140, damping: 20, delay: 0.75 }}
@@ -79,24 +79,24 @@ export function MatchFinder() {
           />
         </div>
         <Divider />
-        <label className="group flex h-full flex-[1.2] items-center gap-3 rounded-full px-5 transition-colors hover:bg-paper/70 focus-within:bg-paper/70 has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ink">
+        <label className="group flex h-full flex-[1.2] items-center gap-3 rounded-[var(--radius-control)] px-5 transition-colors hover:bg-mist/60 focus-within:bg-mist/60 has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ink">
           <MapPin className="size-5 text-graphite" strokeWidth={1.5} />
           <span className="min-w-0 flex-1">
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-soft">
+            <span className="block text-[13px] font-medium text-ink-soft">
               {matchFinder.city.label}
             </span>
             <input
               value={values.city}
               onChange={(e) => setValues((s) => ({ ...s, city: e.target.value }))}
               placeholder={matchFinder.city.placeholder}
-              className="w-full bg-transparent text-[16px] text-ink outline-none placeholder:text-ink-soft/60"
+              className="w-full bg-transparent text-[16px] text-ink outline-none placeholder:text-muted"
             />
           </span>
         </label>
         <div className="flex items-center gap-1.5 pl-2">
           <button
             type="submit"
-            className="group flex h-[58px] items-center gap-2 rounded-full bg-graphite px-7 text-[15px] font-semibold text-surface shadow-[0_10px_24px_-12px_rgb(157_23_77/0.5)] transition-[background-color,transform] duration-300 hover:bg-graphite-dark active:scale-[0.97]"
+            className="group flex h-[52px] items-center gap-2 rounded-[var(--radius-control)] bg-graphite px-7 font-[family-name:var(--font-button)] text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-graphite-dark"
           >
             <Search className="size-4" strokeWidth={2} />
             <RollingLabel>{matchFinder.submit}</RollingLabel>
@@ -104,9 +104,9 @@ export function MatchFinder() {
           <button
             type="submit"
             aria-label="Continue to registration"
-            className="group flex size-[58px] items-center justify-center rounded-full border border-graphite/30 text-graphite transition-[background-color,color,transform] duration-300 hover:bg-graphite hover:text-surface active:scale-[0.95]"
+            className="group flex size-[52px] items-center justify-center rounded-[var(--radius-control)] border-[1.5px] border-graphite text-graphite transition-colors duration-200 hover:bg-mist"
           >
-            <ArrowRight className="size-5 transition-transform duration-500 group-hover:-rotate-45" strokeWidth={1.8} />
+            <ArrowRight className="size-5 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={1.8} />
           </button>
         </div>
       </m.form>
@@ -115,17 +115,17 @@ export function MatchFinder() {
       <m.button
         type="button"
         onClick={() => setSheetOpen(true)}
-        className="flex h-16 w-full items-center gap-3 rounded-full bg-surface pl-5 pr-2 text-left shadow-[var(--shadow-soft-lg)] lg:hidden"
+        className="flex h-[68px] w-full items-center gap-3 rounded-[20px] border border-hairline bg-surface pl-5 pr-2 text-left shadow-[var(--shadow-soft)] lg:hidden"
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 140, damping: 20, delay: 0.75 }}
       >
         <Search className="size-5 text-graphite" strokeWidth={1.6} />
         <span className="flex-1">
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-soft">Find your match</span>
+          <span className="block text-[13px] font-medium text-ink-soft">Find your match</span>
           <span className="block text-sm text-ink">Bride or groom · status · city</span>
         </span>
-        <span className="flex size-12 items-center justify-center rounded-full bg-graphite text-surface">
+        <span className="flex size-12 items-center justify-center rounded-[var(--radius-control)] bg-graphite text-white">
           <ArrowRight className="size-5" />
         </span>
       </m.button>
@@ -222,7 +222,7 @@ function MatchSheet({
         </div>
 
         <div className="mt-5 space-y-4">
-          <label className="block text-xs font-semibold uppercase tracking-[0.16em] text-ink-soft">
+          <label className="block text-[13px] font-semibold tracking-[0.01em] text-ink-soft">
             {matchFinder.lookingFor.label}
             <select
               className={selectClass}
@@ -235,7 +235,7 @@ function MatchSheet({
               ))}
             </select>
           </label>
-          <label className="block text-xs font-semibold uppercase tracking-[0.16em] text-ink-soft">
+          <label className="block text-[13px] font-semibold tracking-[0.01em] text-ink-soft">
             {matchFinder.maritalStatus.label}
             <select
               className={selectClass}
@@ -248,7 +248,7 @@ function MatchSheet({
               ))}
             </select>
           </label>
-          <label className="block text-xs font-semibold uppercase tracking-[0.16em] text-ink-soft">
+          <label className="block text-[13px] font-semibold tracking-[0.01em] text-ink-soft">
             {matchFinder.city.label}
             <input
               className={selectClass}
@@ -261,7 +261,7 @@ function MatchSheet({
 
         <button
           type="submit"
-          className="mt-6 flex h-14 w-full items-center justify-center gap-2 rounded-full bg-graphite text-[15px] font-semibold text-surface active:scale-[0.98]"
+          className="mt-6 flex h-[52px] w-full items-center justify-center gap-2 rounded-[var(--radius-control)] bg-graphite font-[family-name:var(--font-button)] text-[15px] font-semibold text-white transition-colors hover:bg-graphite-dark"
         >
           {matchFinder.submit} <ArrowRight className="size-4" />
         </button>

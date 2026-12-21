@@ -22,7 +22,7 @@ export function ShareBar({ title, url }: { title: string; url: string }) {
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="mr-1 text-xs font-semibold uppercase tracking-[0.18em] text-ink-soft">Share</span>
+      <span className="mr-1 text-[13px] font-semibold tracking-[0.01em] text-ink-soft">Share</span>
       <a
         className={btn}
         href={`https://wa.me/?text=${encodeURIComponent(`${title} — ${url}`)}`}

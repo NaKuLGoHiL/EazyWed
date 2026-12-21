@@ -6,7 +6,7 @@ export function FormSkeleton() {
     >
       <div className="h-8 w-1/2 animate-pulse rounded-full bg-mist" />
       {Array.from({ length: 4 }, (_, i) => (
-        <div key={i} className="h-[58px] animate-pulse rounded-2xl bg-mist/60" />
+        <div key={i} className="h-[58px] animate-pulse rounded-[var(--radius-control)] bg-mist/60" />
       ))}
       <div className="ml-auto h-14 w-44 animate-pulse rounded-full bg-mist" />
     </div>

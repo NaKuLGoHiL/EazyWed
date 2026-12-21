@@ -3,10 +3,10 @@
  * title's first letter in the serif face.
  */
 const palettes = [
-  ["#fdf3f5", "#f0dfe3"],
-  ["#fff8ee", "#ecdcb9"],
-  ["#fcf0f2", "#efc8cd"],
-  ["#fbf1ec", "#e8c9b8"],
+  ["#eef7f4", "#cfe6e0"],
+  ["#fbf7ee", "#efe0bf"],
+  ["#fff4ec", "#ffdcc8"],
+  ["#f2f7f6", "#dce7e4"],
 ] as const;
 
 export function CoverArt({ title, className = "" }: { title: string; className?: string }) {

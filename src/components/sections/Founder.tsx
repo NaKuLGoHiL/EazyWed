@@ -20,8 +20,8 @@ export function Founder({ paragraphs }: { paragraphs: string[] }) {
   const imageScale = useTransform(scrollYProgress, [0, 1], [1.18, 1.04]);
 
   return (
-    <section id="about" ref={ref} className="scroll-mt-28 overflow-hidden bg-surface py-16 sm:py-20 md:py-24">
-      <div className="container-page grid items-center gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
+    <section id="about" ref={ref} className="scroll-mt-28 overflow-hidden py-12 sm:py-16 md:py-20">
+      <div className="container-page grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         {/* Arch portrait */}
         <div className="relative mx-auto w-full max-w-[420px]">
           <m.div
@@ -43,8 +43,8 @@ export function Founder({ paragraphs }: { paragraphs: string[] }) {
             delay={0.3}
             className="absolute -bottom-6 -right-2 rounded-2xl border border-hairline bg-surface px-5 py-4 shadow-[var(--shadow-soft-lg)] md:-right-10"
           >
-            <p className="font-serif text-lg font-semibold tracking-[-0.02em] text-ink">{founder.name}</p>
-            <p className="text-xs uppercase tracking-[0.2em] text-ink-soft">{founder.role}</p>
+            <p className="font-serif text-lg font-semibold tracking-[-0.01em] text-ink">{founder.name}</p>
+            <p className="text-[13px] tracking-[0.01em] text-ink-soft">{founder.role}</p>
           </Reveal>
         </div>
 
@@ -65,10 +65,10 @@ export function Founder({ paragraphs }: { paragraphs: string[] }) {
 
           <Reveal delay={0.2}>
             <figure className="mt-12 border-l border-ink/25 pl-7">
-              <blockquote className="font-serif text-[clamp(1.3rem,1.1rem+0.8vw,1.7rem)] font-medium leading-[1.35] tracking-[-0.025em] text-ink">
+              <blockquote className="font-serif text-[clamp(1.3rem,1.1rem+0.8vw,1.7rem)] font-medium leading-[1.35] tracking-[-0.01em] text-ink">
                 “{founder.quote}”
               </blockquote>
-              <figcaption className="mt-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-ink-soft">
+              <figcaption className="mt-5 flex items-center gap-3 text-[13px] font-semibold tracking-[0.01em] text-ink-soft">
                 <span aria-hidden className="h-px w-8 bg-ink/30" />
                 {founder.motto}
               </figcaption>
@@ -78,7 +78,7 @@ export function Founder({ paragraphs }: { paragraphs: string[] }) {
       </div>
 
       {/* Why EazyWed: the three pillars, part of the About section */}
-      <div className="container-page mt-16 md:mt-24">
+      <div className="container-page mt-12 md:mt-16">
         <Pillars />
       </div>
     </section>

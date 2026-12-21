@@ -46,7 +46,7 @@ export default async function ContactPage() {
                           <Icon className="size-5" strokeWidth={1.5} />
                         </span>
                         <span>
-                          <span className="block text-xs uppercase tracking-[0.2em] text-surface/50">{label}</span>
+                          <span className="block text-[13px] tracking-[0.01em] text-white/75">{label}</span>
                           <span className="block text-[15px] transition-colors group-hover:text-taupe">{value}</span>
                         </span>
                       </a>
@@ -56,7 +56,7 @@ export default async function ContactPage() {
                           <Icon className="size-5" strokeWidth={1.5} />
                         </span>
                         <span>
-                          <span className="block text-xs uppercase tracking-[0.2em] text-surface/50">{label}</span>
+                          <span className="block text-[13px] tracking-[0.01em] text-white/75">{label}</span>
                           <span className="block text-[15px]">{value}</span>
                         </span>
                       </div>
@@ -68,7 +68,7 @@ export default async function ContactPage() {
                     <MapPin className="size-5" strokeWidth={1.5} />
                   </span>
                   <span>
-                    <span className="block text-xs uppercase tracking-[0.2em] text-surface/50">Visit</span>
+                    <span className="block text-[13px] tracking-[0.01em] text-white/75">Visit</span>
                     <address className="not-italic text-[15px] leading-relaxed">
                       {contact.address.map((l) => (
                         <span key={l} className="block">

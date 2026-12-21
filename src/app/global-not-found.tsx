@@ -32,7 +32,7 @@ export default function GlobalNotFound() {
               <span className="absolute left-[18%] top-[30%] size-24 rounded-full border-2 border-taupe/70" />
               <span className="absolute right-[18%] top-[30%] size-24 rounded-full border-2 border-graphite/50" />
             </div>
-            <p className="mt-8 text-xs font-semibold uppercase tracking-[0.3em] text-graphite">
+            <p className="mt-8 text-[13px] font-semibold tracking-[0.01em] text-graphite">
               Page not found
             </p>
             <h1 className="text-h1 mt-4 max-w-[16ch] text-ink">

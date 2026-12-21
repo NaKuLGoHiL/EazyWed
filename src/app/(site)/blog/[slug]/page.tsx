@@ -87,14 +87,14 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             <Reveal delay={0.05}>
               <div className="mt-8 flex flex-wrap items-center gap-2">
                 {post.categories.map((c) => (
-                  <span key={c.slug} className="rounded-full bg-mist/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-graphite">
+                  <span key={c.slug} className="rounded-full bg-mist/70 px-3 py-1 text-[13px] font-semibold tracking-[0.01em] text-graphite">
                     {c.title}
                   </span>
                 ))}
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <h1 className="mt-6 font-serif text-[clamp(2.3rem,1.5rem+3.2vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-ink">
+              <h1 className="mt-6 font-serif text-[clamp(2.3rem,1.5rem+3.2vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.01em] text-ink">
                 {post.title}
               </h1>
             </Reveal>

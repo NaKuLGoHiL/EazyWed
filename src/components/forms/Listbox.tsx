@@ -105,14 +105,14 @@ export function Listbox({
         aria-labelledby={`${id}-label ${id}-value`}
         onClick={() => (open ? setOpen(false) : openList())}
         onKeyDown={onButtonKey}
-        className="group flex h-full w-full items-center gap-3 rounded-full px-5 text-left transition-colors hover:bg-paper/70"
+        className="group flex h-full w-full items-center gap-3 rounded-[var(--radius-control)] px-5 text-left transition-colors hover:bg-mist/60"
       >
         {icon && <span className="text-graphite">{icon}</span>}
         <span className="min-w-0 flex-1">
-          <span id={`${id}-label`} className="block truncate whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-soft">
+          <span id={`${id}-label`} className="block truncate whitespace-nowrap text-[13px] font-medium text-ink-soft">
             {label}
           </span>
-          <span id={`${id}-value`} className={`block truncate text-[15px] ${value ? "text-ink" : "text-ink-soft/70"}`}>
+          <span id={`${id}-value`} className={`block truncate text-[15px] ${value ? "text-ink" : "text-muted"}`}>
             {value || placeholder}
           </span>
         </span>

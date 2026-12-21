@@ -6,13 +6,13 @@ import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTML
 import { ChevronDown } from "lucide-react";
 
 const shell =
-  "peer block w-full rounded-2xl border bg-surface px-4 pb-2.5 pt-6 text-[16px] text-ink outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-transparent focus:border-graphite focus:shadow-[0_0_0_4px_rgb(198_161_91/0.2)]";
+  "peer block w-full rounded-[var(--radius-control)] border bg-surface px-4 pb-2.5 pt-6 text-[16px] text-ink outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-transparent focus:border-graphite focus:shadow-[0_0_0_4px_rgb(0_109_111/0.14)]";
 
 const floatingLabel =
-  "pointer-events-none absolute left-4 top-[18px] origin-left text-[15px] text-ink-soft transition-all duration-300 ease-[var(--ease-out-quint)] peer-focus:top-2.5 peer-focus:text-[11px] peer-focus:font-semibold peer-focus:uppercase peer-focus:tracking-[0.14em] peer-focus:text-graphite peer-[:not(:placeholder-shown)]:top-2.5 peer-[:not(:placeholder-shown)]:text-[11px] peer-[:not(:placeholder-shown)]:font-semibold peer-[:not(:placeholder-shown)]:uppercase peer-[:not(:placeholder-shown)]:tracking-[0.14em]";
+  "pointer-events-none absolute left-4 top-[18px] origin-left text-[15px] text-ink-soft transition-all duration-300 ease-[var(--ease-out-quint)] peer-focus:top-2.5 peer-focus:text-[12px] peer-focus:font-medium peer-focus:text-graphite peer-[:not(:placeholder-shown)]:top-2.5 peer-[:not(:placeholder-shown)]:text-[12px] peer-[:not(:placeholder-shown)]:font-medium";
 
 const fixedLabel =
-  "pointer-events-none absolute left-4 top-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft";
+  "pointer-events-none absolute left-4 top-2.5 text-[12px] font-medium text-ink-soft";
 
 /** Wrapper that shakes once when an error appears and renders the message. */
 function FieldShell({
@@ -159,7 +159,7 @@ export function ChoiceGroup({
   const errorId = `f-${name}-error`;
   return (
     <fieldset aria-describedby={error ? errorId : undefined}>
-      <legend className="mb-2 pl-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft">{label}</legend>
+      <legend className="mb-2 pl-1 text-[12px] font-semibold tracking-[0.01em] text-ink-soft">{label}</legend>
       <FieldShell error={error} errorId={errorId}>
         <div className="flex flex-wrap gap-2">
           {options.map((o) => (

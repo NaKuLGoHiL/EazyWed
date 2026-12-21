@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fffaf6",
+  themeColor: "#faf8f3",
 };
 
 function localBusinessJsonLd({ contact, social }: SiteSettings) {

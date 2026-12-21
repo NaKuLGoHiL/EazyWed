@@ -3,7 +3,7 @@
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 
-const COLORS = ["#9d174d", "#e8a0a8", "#f0dfe3", "#c6a15b", "#831843", "#e8a0a8"];
+const COLORS = ["#ffdcc8", "#e4c88d", "#c9a86a", "#ffdcc8", "#258a83", "#f6e7c6"];
 
 type Petal = { x: number; y: number; s: number; vy: number; sway: number; phase: number; rot: number; vr: number; color: string };
 

@@ -24,7 +24,7 @@ export function Toc({ headings }: { headings: { id: string; text: string }[] }) 
 
   return (
     <nav aria-label="On this page">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-graphite">On this page</p>
+      <p className="text-[13px] font-semibold tracking-[0.01em] text-graphite">On this page</p>
       <ul className="mt-5 space-y-1 border-l border-hairline">
         {headings.map((h) => {
           const isActive = h.id === active;

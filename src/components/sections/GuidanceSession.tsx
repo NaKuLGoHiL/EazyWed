@@ -57,7 +57,7 @@ export function GuidanceSession() {
                 <p className="text-[15px] font-semibold tracking-[-0.01em]">{founder.name}</p>
                 <p className="text-xs text-surface/75">{founder.role}</p>
               </div>
-              <span className="rounded-full bg-surface px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
+              <span className="rounded-full bg-surface px-3 py-1 text-[12px] font-semibold tracking-[0.01em] text-ink">
                 1 : 1
               </span>
             </div>

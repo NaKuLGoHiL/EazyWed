@@ -69,13 +69,13 @@ function ServiceCard({ service: s }: { service: Service }) {
         </div>
       </ViewTransition>
       {s.recommended && (
-        <span className="absolute left-5 top-5 rounded-full bg-surface px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink">
+        <span className="absolute left-5 top-5 rounded-full bg-surface px-3 py-1 text-[12px] font-semibold tracking-[0.01em] text-ink">
           Most chosen
         </span>
       )}
 
       <div className="flex flex-1 flex-col p-6 md:p-8">
-        <p className={`text-xs font-semibold uppercase tracking-[0.2em] ${dark ? "text-taupe" : "text-graphite"}`}>
+        <p className={`text-[13px] font-semibold tracking-[0.01em] ${dark ? "text-taupe" : "text-graphite"}`}>
           {s.tagline}
         </p>
         <h3 className="mt-3 text-[clamp(1.6rem,1.4rem+0.8vw,2.1rem)] leading-[1.08]">{s.title}</h3>

@@ -56,17 +56,17 @@ export default async function PricingPage() {
                     </div>
                   </ViewTransition>
                   {s.recommended && (
-                    <span className="absolute left-6 top-6 rounded-full bg-surface px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink">
+                    <span className="absolute left-6 top-6 rounded-full bg-surface px-3 py-1 text-[12px] font-semibold tracking-[0.01em] text-ink">
                       Recommended
                     </span>
                   )}
                   <div className="flex flex-1 flex-col px-7 pb-8 pt-5">
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-graphite">{s.tagline}</p>
+                    <p className="text-[13px] font-semibold tracking-[0.01em] text-graphite">{s.tagline}</p>
                     <h2 className="mt-3 font-serif text-[32px] leading-[1.05] text-ink">{s.title}</h2>
                     <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">{s.description}</p>
 
                     <p className="mt-7 flex items-baseline gap-2">
-                      <span className="font-serif text-5xl font-semibold tracking-[-0.035em] text-ink lining">{s.price}</span>
+                      <span className="font-serif text-5xl font-semibold tracking-[-0.01em] text-ink lining">{s.price}</span>
                       <span className="text-sm text-ink-soft">{s.priceUnit}</span>
                     </p>
                     {s.priceNote && <p className="mt-1 text-xs text-graphite">{s.priceNote}</p>}

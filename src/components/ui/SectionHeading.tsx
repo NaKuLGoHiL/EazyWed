@@ -4,11 +4,15 @@ import { SplitText } from "@/components/motion/SplitText";
 export function Eyebrow({ children, tone = "dark" }: { children: React.ReactNode; tone?: "dark" | "light" }) {
   return (
     <p
-      className={`inline-flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.28em] ${
-        tone === "dark" ? "text-graphite" : "text-taupe"
+      className={`inline-flex items-center gap-2.5 text-[14px] font-medium tracking-[0.01em] ${
+        tone === "dark" ? "text-graphite" : "text-gold-light"
       }`}
     >
-      <span aria-hidden className="h-px w-8 bg-current opacity-60" />
+      {/* Small gold ornament: a thin line and a diamond, like an invitation card */}
+      <span aria-hidden className="flex items-center gap-1 text-gold">
+        <span className="h-px w-5 bg-current" />
+        <span className="size-1.5 rotate-45 border border-current" />
+      </span>
       {children}
     </p>
   );
