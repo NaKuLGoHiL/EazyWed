@@ -34,7 +34,7 @@ export function Hero({ content }: { content: HomepageContent["hero"] }) {
       <Mandala className="pointer-events-none absolute -right-40 -top-24 -z-10 hidden w-[640px] text-graphite opacity-[0.07] lg:block" />
       <Mandala className="pointer-events-none absolute -bottom-48 -left-48 -z-10 w-[420px] text-gold opacity-[0.12]" />
 
-      <div className="container-page grid items-center gap-10 pb-8 pt-8 sm:gap-12 sm:pt-12 lg:grid-cols-[1fr_1fr] lg:gap-14 lg:pb-10 lg:pt-12">
+      <div className="container-page grid items-center gap-10 pb-6 pt-8 sm:gap-12 sm:pt-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-12 lg:pb-8 lg:pt-10">
         {/* Copy */}
         <div>
           <m.div {...fade(0.1)}>
@@ -46,7 +46,7 @@ export function Hero({ content }: { content: HomepageContent["hero"] }) {
             lines={hero.headline}
             trigger="mount"
             delay={0.15}
-            className="text-display mt-5 max-w-[13ch] text-ink"
+            className="text-display mt-5 max-w-[17ch] text-ink"
           />
 
           <m.p className="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-ink-soft sm:text-[19px]" {...fade(0.35)}>
@@ -65,7 +65,7 @@ export function Hero({ content }: { content: HomepageContent["hero"] }) {
 
         {/* Photo in an arch with a thin antique-gold outline */}
         <m.div
-          className="relative mx-auto w-full max-w-[280px] sm:max-w-[400px] lg:mr-0 lg:max-w-[470px]"
+          className="relative mx-auto w-full max-w-[280px] sm:max-w-[400px] lg:mr-0 lg:max-w-[400px]"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: EASE_OUT, delay: 0.2 }}
@@ -77,13 +77,13 @@ export function Hero({ content }: { content: HomepageContent["hero"] }) {
           {/* Gold outline, offset from the photo like an invitation frame */}
           <div aria-hidden className="absolute -inset-3 rounded-t-[999px] rounded-b-[28px] border border-gold" />
 
-          <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[20px] bg-mist">
+          <div className="relative aspect-[4/5] overflow-hidden lg:aspect-[5/6] rounded-t-[999px] rounded-b-[20px] bg-mist">
             <Image
               src={hero.image.src}
               alt={hero.image.alt}
               fill
               priority
-              sizes="(min-width: 1024px) 470px, 90vw"
+              sizes="(min-width: 1024px) 400px, 90vw"
               className="object-cover object-[60%_center]"
             />
             <PetalFall className="z-[1]" />
@@ -113,7 +113,7 @@ export function Hero({ content }: { content: HomepageContent["hero"] }) {
       </div>
 
       {/* Quick match search, floating just below the hero */}
-      <div className="container-page relative z-10 pb-10 pt-8 lg:pb-12">
+      <div className="container-page relative z-10 pb-10 pt-6 lg:pb-12">
         <div className="mx-auto">
           <MatchFinder />
         </div>
