@@ -42,9 +42,9 @@ export function ServiceArt({
         ))}
       </svg>
 
-      {/* Oversized numeral, bleeding off the bottom edge */}
+      {/* Oversized numeral, sitting fully inside the bottom-right corner */}
       <span
-        className={`absolute -bottom-[0.2em] right-3 font-serif text-[clamp(6rem,4.5rem+5vw,9rem)] font-bold leading-none tracking-[-0.07em] transition-transform duration-700 ease-[var(--ease-out-quint)] group-hover:-translate-y-2 lining ${
+        className={`absolute bottom-4 right-5 font-serif text-[clamp(5rem,4rem+4vw,8rem)] font-bold leading-[0.8] tracking-[-0.07em] transition-transform duration-700 ease-[var(--ease-out-quint)] group-hover:-translate-y-2 lining ${
           dark ? "text-gold" : "text-wine/85"
         }`}
       >
