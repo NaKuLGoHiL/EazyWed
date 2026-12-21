@@ -46,8 +46,8 @@ export default buildConfig({
       providers: ["/payload/components/AdminFonts"],
       beforeLogin: ["/payload/components/BeforeLogin"],
       beforeDashboard: ["/payload/components/Dashboard"],
-      beforeNavLinks: ["/payload/components/CrmNav"],
-      afterNavLinks: ["/payload/components/ViewWebsite"],
+      // The left sidebar is replaced by a floating "dynamic island" bar at the top
+      Nav: "/payload/components/IslandNav",
       views: {
         pipeline: { Component: "/payload/views/Pipeline", path: "/pipeline", meta: { title: "Pipeline" } },
         matchFinder: { Component: "/payload/views/MatchFinder", path: "/match-finder", meta: { title: "Match finder" } },

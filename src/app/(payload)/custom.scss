@@ -157,27 +157,6 @@ a {
   border-radius: 2px;
 }
 
-.ew-view-site {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 18px;
-  padding: 9px 14px;
-  border: 1px solid $hairline;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  color: $ink;
-  text-decoration: none;
-  transition: background 0.25s $ease, border-color 0.25s $ease;
-
-  &:hover {
-    background: $ink;
-    border-color: $ink;
-    color: $surface;
-  }
-}
-
 .ew-icon {
   display: grid;
   place-items: center;
@@ -1168,42 +1147,6 @@ $wa: #1f8f4e;
   font-variant-numeric: lining-nums;
 }
 
-// Sidebar nav: Workspace links
-.ew-crm-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-bottom: 18px;
-
-  &__label {
-    margin: 0 0 6px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: $ink-soft;
-  }
-
-  &__link {
-    padding: 7px 12px;
-    margin: 0 -12px;
-    border-radius: 10px;
-    color: $ink;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background 0.2s $ease, color 0.2s $ease;
-
-    &:hover {
-      background: rgb(0 109 111 / 0.08);
-    }
-
-    &.is-active {
-      background: rgb(0 109 111 / 0.12);
-      color: $graphite-dark;
-    }
-  }
-}
-
 // ---------------------------------------------------------------- pipeline
 .ew-board-wrap {
   display: flex;
@@ -2106,4 +2049,279 @@ div.ew-stat--accent:hover .ew-stat__hint {
   .ew-lcard.is-overlay {
     transform: none;
   }
+}
+
+// ---------------------------------------------------------------- dynamic island nav
+// Payload's left sidebar is replaced by IslandNav/IslandBar: a floating dark bar at the
+// top centre that morphs open to show a group's pages, the lead status or the account menu.
+
+$island-h: 64px;
+
+// No sidebar column, no hamburger; push the page down below the island strip
+// (the island renders into <body>, so the grid's first column would swallow the page)
+.template-default,
+.template-default--nav-open,
+.template-default--nav-hydrated.template-default--nav-open {
+  display: block !important;
+}
+.template-default__nav-toggler-wrapper,
+.template-default__nav-overlay {
+  display: none !important;
+}
+.template-default__wrap {
+  width: 100% !important;
+  min-width: 0 !important;
+  padding-top: $island-h;
+}
+
+.ew-island-strip {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: $island-h;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 11px;
+  background: rgb(250 248 243 / 0.82);
+  backdrop-filter: saturate(1.3) blur(12px);
+  pointer-events: none;
+}
+
+.ew-island {
+  --island-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  pointer-events: auto;
+  max-width: calc(100vw - 24px);
+  background: #0d2b2b;
+  color: #fff;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px -10px rgb(0 40 42 / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  font-family: var(--ew-sans), system-ui, sans-serif;
+  transition: border-radius 0.45s var(--island-ease), box-shadow 0.45s var(--island-ease);
+  animation: ew-island-in 0.6s var(--island-ease) both;
+
+  &.is-open {
+    border-radius: 26px;
+    box-shadow: 0 28px 70px -16px rgb(0 40 42 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+}
+
+@keyframes ew-island-in {
+  from { opacity: 0; transform: translateY(-14px) scale(0.8); }
+}
+
+.ew-island__bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 44px;
+  padding: 0 5px;
+  white-space: nowrap;
+}
+
+// Reset Payload's button styling for everything clickable in the bar
+.ew-island button {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+.ew-island a,
+.ew-island button {
+  -webkit-tap-highlight-color: transparent;
+  &:focus-visible { outline: 2px solid #e4c88d; outline-offset: 2px; }
+}
+
+.ew-island__home {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-right: 4px;
+  border-radius: 999px;
+  background: #006d6f;
+  transition: background 0.2s, transform 0.2s;
+  &:hover, &.is-active { background: #0a8486; }
+  &:active { transform: scale(0.92); }
+}
+
+.ew-island__tabs {
+  display: flex;
+  gap: 2px;
+}
+
+.ew-island .ew-island__tab {
+  position: relative;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.7);
+  transition: background 0.2s, color 0.2s;
+
+  &:hover { color: #fff; background: rgb(255 255 255 / 0.07); }
+  &.is-open { color: #0d2b2b; background: #fff; }
+  // A gold dot under the group you're currently in
+  &.is-here:not(.is-open) {
+    color: #fff;
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 3px;
+      width: 4px;
+      height: 4px;
+      margin-left: -2px;
+      border-radius: 999px;
+      background: #e4c88d;
+    }
+  }
+}
+
+.ew-island .ew-island__menu { display: none; }
+
+.ew-island .ew-island__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  margin-left: 6px;
+  padding: 0 13px 0 11px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.07);
+  font-size: 12.5px;
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  transition: background 0.2s;
+  &:hover, &.is-open { background: rgb(255 255 255 / 0.14); }
+}
+
+.ew-island__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #3fbf9b;
+  .has-alert & {
+    background: #e4c88d;
+    animation: ew-island-pulse 1.8s ease-out infinite;
+  }
+}
+
+@keyframes ew-island-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(228 200 141 / 0.7); }
+  100% { box-shadow: 0 0 0 9px rgb(228 200 141 / 0); }
+}
+
+.ew-island .ew-island__avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: #e4c88d;
+  color: #0d2b2b;
+  font-family: var(--ew-serif), Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  transition: transform 0.2s, box-shadow 0.2s;
+  &:hover, &.is-open { box-shadow: 0 0 0 3px rgb(228 200 141 / 0.35); }
+  &:active { transform: scale(0.92); }
+}
+
+// ------- the expanded part
+.ew-island__panel {
+  width: 100%;
+  min-width: min(420px, calc(100vw - 24px));
+  max-height: min(70vh, 560px);
+  overflow-y: auto;
+  padding: 4px 12px 14px;
+  animation: ew-island-open 0.45s var(--island-ease) both;
+  &[hidden] { display: none; }
+}
+
+@keyframes ew-island-open {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+}
+
+.ew-island__section + .ew-island__section { margin-top: 10px; }
+
+.ew-island__heading {
+  margin: 6px 4px 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgb(228 200 141 / 0.9);
+}
+
+.ew-island__links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px 14px;
+    border-radius: 14px;
+    background: rgb(255 255 255 / 0.06);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+
+    span { opacity: 0; transform: translateX(-4px); transition: opacity 0.2s, transform 0.2s; }
+    &:hover {
+      background: rgb(255 255 255 / 0.13);
+      span { opacity: 1; transform: none; }
+    }
+    &.is-active { background: #e4c88d; color: #0d2b2b; }
+  }
+}
+
+.ew-island__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.ew-island__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.06);
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.2s;
+  &:hover { background: rgb(255 255 255 / 0.12); }
+  &.is-due .ew-island__num { color: #e4c88d; }
+}
+
+.ew-island__num {
+  font-family: var(--ew-serif), Georgia, serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+
+.ew-island__label {
+  font-size: 11.5px;
+  color: rgb(255 255 255 / 0.72);
+}
+
+// Narrow screens: group tabs collapse into a single "Menu" that lists every group
+@media (max-width: 900px) {
+  .ew-island__tabs { display: none; }
+  .ew-island .ew-island__menu { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ew-island,
+  .ew-island__panel,
+  .ew-island__dot { animation: none !important; transition: none !important; }
 }

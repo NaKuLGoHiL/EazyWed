@@ -29,12 +29,11 @@ import { default as default_43651ca823c847ee8795df8432b48ef0 } from '../../../pa
 import { default as default_e88b432431bc20049401e1d50abd64ed } from '../../../payload/components/ServiceCell'
 import { default as default_f713070eccfb1fe790a1109e8c813b50 } from '../../../payload/components/ExportButton'
 import { default as default_73e1d58c8789a4d9bef7c0ee372e79d9 } from '../../../payload/components/FindMatchesButton'
+import { default as default_1696636cd0caef34d32fda6bdc3a7dc4 } from '../../../payload/components/IslandNav'
 import { default as default_25a5cf3faf5e08eebe54818d469bcd19 } from '../../../payload/components/Icon'
 import { default as default_c7b97bbbec2f12a09b3a4e5bba180831 } from '../../../payload/components/Logo'
-import { default as default_387d44e01bcbd72d23b90a1201e0f297 } from '../../../payload/components/ViewWebsite'
 import { default as default_85b72bc5c0d30238d51de444df4399a6 } from '../../../payload/components/Dashboard'
 import { default as default_85bc59714294c8b0fddcdba92bbdc31b } from '../../../payload/components/BeforeLogin'
-import { default as default_6d6c922723e398f821f5382e73512aaf } from '../../../payload/components/CrmNav'
 import { default as default_73534cd7a9ba868db13963a42f5a623d } from '../../../payload/components/AdminFonts'
 import { default as default_aede5b9848dd360ec88fe8241301bf1a } from '../../../payload/views/Pipeline'
 import { default as default_a93f0018d576406bcaafe2a1607e5789 } from '../../../payload/views/MatchFinder'
@@ -74,12 +73,11 @@ export const importMap = {
   "/payload/components/ServiceCell#default": default_e88b432431bc20049401e1d50abd64ed,
   "/payload/components/ExportButton#default": default_f713070eccfb1fe790a1109e8c813b50,
   "/payload/components/FindMatchesButton#default": default_73e1d58c8789a4d9bef7c0ee372e79d9,
+  "/payload/components/IslandNav#default": default_1696636cd0caef34d32fda6bdc3a7dc4,
   "/payload/components/Icon#default": default_25a5cf3faf5e08eebe54818d469bcd19,
   "/payload/components/Logo#default": default_c7b97bbbec2f12a09b3a4e5bba180831,
-  "/payload/components/ViewWebsite#default": default_387d44e01bcbd72d23b90a1201e0f297,
   "/payload/components/Dashboard#default": default_85b72bc5c0d30238d51de444df4399a6,
   "/payload/components/BeforeLogin#default": default_85bc59714294c8b0fddcdba92bbdc31b,
-  "/payload/components/CrmNav#default": default_6d6c922723e398f821f5382e73512aaf,
   "/payload/components/AdminFonts#default": default_73534cd7a9ba868db13963a42f5a623d,
   "/payload/views/Pipeline#default": default_aede5b9848dd360ec88fe8241301bf1a,
   "/payload/views/MatchFinder#default": default_a93f0018d576406bcaafe2a1607e5789,
