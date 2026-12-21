@@ -20,12 +20,12 @@ export function Founder({ paragraphs }: { paragraphs: string[] }) {
   const imageScale = useTransform(scrollYProgress, [0, 1], [1.18, 1.04]);
 
   return (
-    <section id="about" ref={ref} className="scroll-mt-28 overflow-hidden py-12 sm:py-16 md:py-20">
+    <section id="about" ref={ref} className="scroll-mt-28 overflow-hidden py-10 sm:py-12 md:py-14">
       <div className="container-page grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         {/* Arch portrait */}
-        <div className="relative mx-auto w-full max-w-[420px]">
+        <div className="relative mx-auto w-full max-w-[340px]">
           <m.div
-            className="relative aspect-[3/4.2] overflow-hidden bg-mist"
+            className="relative aspect-[3/3.8] overflow-hidden bg-mist"
             style={reduced ? { clipPath: "inset(0% round 999px 999px 28px 28px)" } : { clipPath }}
           >
             <m.div className="absolute inset-0" style={reduced ? undefined : { y: imageY, scale: imageScale }}>
@@ -78,7 +78,7 @@ export function Founder({ paragraphs }: { paragraphs: string[] }) {
       </div>
 
       {/* Why EazyWed: the three pillars, part of the About section */}
-      <div className="container-page mt-12 md:mt-16">
+      <div className="container-page mt-10 md:mt-12">
         <Pillars />
       </div>
     </section>

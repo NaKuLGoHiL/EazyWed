@@ -26,7 +26,7 @@ export function ServiceStack({ services }: { services: Service[] }) {
     <>
       <div
         onScroll={onSwipe}
-        className="-mx-[clamp(1rem,0.5rem+2.5vw,2.5rem)] mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-[clamp(1rem,0.5rem+2.5vw,2.5rem)] px-[clamp(1rem,0.5rem+2.5vw,2.5rem)] pb-2 [scrollbar-width:none] md:mx-0 md:mt-14 md:grid md:snap-none md:gap-6 md:overflow-visible md:px-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
+        className="-mx-[clamp(1rem,0.5rem+2.5vw,2.5rem)] mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-[clamp(1rem,0.5rem+2.5vw,2.5rem)] px-[clamp(1rem,0.5rem+2.5vw,2.5rem)] pb-2 [scrollbar-width:none] md:mx-0 md:mt-10 md:grid md:snap-none md:gap-6 md:overflow-visible md:px-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
       >
         {services.map((s, i) => (
           <Reveal
@@ -64,17 +64,17 @@ function ServiceCard({ service: s }: { service: Service }) {
           <ServiceArt
             slug={s.slug}
             tone={dark ? "dark" : "light"}
-            className="aspect-[16/10] h-full w-full transition-transform duration-700 ease-[var(--ease-out-quint)] group-hover:scale-[1.04]"
+            className="aspect-[16/10] h-full w-full lg:aspect-[16/7] transition-transform duration-700 ease-[var(--ease-out-quint)] group-hover:scale-[1.04]"
           />
         </div>
       </ViewTransition>
       {s.recommended && (
         <span className="absolute left-5 top-5 rounded-full bg-surface px-3 py-1 text-[12px] font-semibold tracking-[0.01em] text-ink">
-          Most chosen
+          Recommended
         </span>
       )}
 
-      <div className="flex flex-1 flex-col p-6 md:p-8">
+      <div className="flex flex-1 flex-col p-6 md:p-7">
         <p className={`text-[13px] font-semibold tracking-[0.01em] ${dark ? "text-taupe" : "text-graphite"}`}>
           {s.tagline}
         </p>
